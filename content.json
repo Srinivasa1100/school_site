@@ -3,7 +3,7 @@
   "taglineShort": "Primary School • Tirupati",
   "announcement": {
     "enabled": true,
-    "label": "Admissions Open",
+    "label": "Admissions Open soon",
     "text": "Enrollments are now open for Nursery to Class 5 (Academic Year 2026–27) — Limited seats per class!",
     "linkText": "Apply Now",
     "linkUrl": "#admissions"
@@ -13,7 +13,7 @@
     "heading": "Meta Minds",
     "tagline": "Where Curious Little Minds Grow Bright, Confident & Happy.",
     "subtext": "A warm, joyful, and safe new primary school in Tirupati blending strong State Board foundations with playful discovery and caring mentorship.",
-    "image": "./images/hero-learning.jpg",
+    "image": "images/hero-learning.jpg",
     "imageAlt": "Smiling young children learning together with their teacher in a bright Meta Minds classroom",
     "primaryButtonText": "Apply for Admission",
     "secondaryButtonText": "Chat on WhatsApp",
@@ -116,32 +116,32 @@
     "subtitle": "Take a peek inside our cheerful learning rooms, play spaces, and joyful school moments.",
     "items": [
       {
-        "image": "./images/gallery-classroom.jpg",
+        "image": "images/gallery-classroom.jpg",
         "caption": "Bright & Cheerful Classrooms",
         "alt": "Sunlit primary school classroom with rounded wooden desks and colorful yellow and blue chairs"
       },
       {
-        "image": "./images/gallery-play-area.jpg",
+        "image": "images/gallery-play-area.jpg",
         "caption": "Safe Dedicated Play Area",
         "alt": "Safe outdoor school play area with soft green turf, slide, and swings under a shaded canopy"
       },
       {
-        "image": "./images/gallery-art-activities.jpg",
+        "image": "images/gallery-art-activities.jpg",
         "caption": "Creative Art & Craft Activities",
         "alt": "Young children happily painting and crafting colorful art projects with their teacher"
       },
       {
-        "image": "./images/gallery-smart-board.jpg",
+        "image": "images/gallery-smart-board.jpg",
         "caption": "Interactive Smart Board Learning",
         "alt": "Smiling teacher presenting colorful lessons on an interactive digital smart board to engaged students"
       },
       {
-        "image": "./images/gallery-reading-corner.jpg",
+        "image": "images/gallery-reading-corner.jpg",
         "caption": "Cozy Story & Reading Corner",
         "alt": "Warm reading corner with low bookshelves, picture books, soft cushions, and a circular rug"
       },
       {
-        "image": "./images/gallery-campus.jpg",
+        "image": "images/gallery-campus.jpg",
         "caption": "Welcoming Tirupati Campus",
         "alt": "Exterior view of the clean Meta Minds school building with sunshine-yellow and sky-blue accents in Tirupati"
       }
