@@ -1,23 +1,94 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-palette="sunshine" data-theme="light">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Meta Minds Primary School | Nursery to Class 5 • Tirupati</title>
-  <meta name="description" content="Meta Minds is a warm, joyful, and safe State Board primary school in Tirupati, Andhra Pradesh offering Nursery to Class 5. Admissions open!" />
-  <meta name="theme-color" content="#FFB703" />
+  <title>Meta Minds Primary School | English Medium • Nursery to Class 5 • Tirupati</title>
+  <meta name="description" content="Meta Minds is a warm, joyful, and safe English Medium Andhra Pradesh State Board primary school in Tirupati offering Nursery to Class 5 with Telugu & Hindi. Admissions open for 2027–28!" />
+  <meta name="theme-color" content="#FFB703" id="meta-theme-color" />
+
+  <!-- Canonical & App Icons -->
+  <link rel="canonical" href="https://srinivasa1100.github.io/school_site/" />
+  <link rel="icon" type="image/svg+xml" href="./images/logo-mark.svg" />
+  <link rel="apple-touch-icon" href="./images/logo-mark.svg" />
+
+  <!-- Open Graph / WhatsApp Sharing Tags -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Meta Minds Primary School | English Medium • Tirupati" />
+  <meta property="og:description" content="Admissions Open for 2027–28! Nursery to Class 5 • English Medium • AP State Board with Telugu & Hindi. Safe CCTV campus, smart classrooms & caring teachers in Tirupati." />
+  <meta property="og:url" content="https://srinivasa1100.github.io/school_site/" />
+  <meta property="og:image" content="https://srinivasa1100.github.io/school_site/images/hero-learning.jpg" />
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Meta Minds Primary School | English Medium • Tirupati" />
+  <meta name="twitter:description" content="Admissions Open for 2027–28! Nursery to Class 5 • English Medium • AP State Board in Tirupati, Andhra Pradesh." />
+  <meta name="twitter:image" content="https://srinivasa1100.github.io/school_site/images/hero-learning.jpg" />
+
+  <!-- JSON-LD School Structured Data -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "School",
+    "name": "Meta Minds Primary School",
+    "description": "English Medium Andhra Pradesh State Board primary school in Tirupati offering Nursery to Class 5 with Telugu and Hindi language learning.",
+    "url": "https://srinivasa1100.github.io/school_site/",
+    "image": "https://srinivasa1100.github.io/school_site/images/hero-learning.jpg",
+    "telephone": "+919876543210",
+    "email": "admissions@metamindsschool.example",
+    "openingHours": "Mo-Sa 09:00-16:00",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "Plot No. 12, Near Main Road",
+      "addressLocality": "Tirupati",
+      "addressRegion": "Andhra Pradesh",
+      "postalCode": "517501",
+      "addressCountry": "IN"
+    }
+  }
+  </script>
+
+  <!-- Early theme & splash init (prevents flash of wrong theme/splash) -->
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('mm_theme_mode');
+        var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+        var mode = (saved === 'dark' || saved === 'light') ? saved : (prefersDark ? 'dark' : 'light');
+        document.documentElement.setAttribute('data-theme', mode);
+
+        var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        var seen = sessionStorage.getItem('mm_splash_seen') === 'true';
+        if (reduced || seen) {
+          document.documentElement.classList.add('splash-skip');
+        }
+      } catch (e) {
+        document.documentElement.classList.add('splash-skip');
+      }
+    })();
+  </script>
 
   <!-- Rounded, friendly Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 
-  <!-- Inline SVG Favicon -->
-  <link rel="icon" type="image/svg+xml" href="./images/logo-mark.svg" />
-
   <link rel="stylesheet" href="./styles.css" />
 </head>
 <body>
+  <!-- Gemini-inspired 0.8s Loading Splash (once per session, skipped on reduced motion) -->
+  <div id="splash-loader" class="splash-loader" aria-hidden="true">
+    <div class="splash-aurora"></div>
+    <span class="splash-sparkle sp-1">✦</span>
+    <span class="splash-sparkle sp-2">✦</span>
+    <span class="splash-sparkle sp-3">✦</span>
+    <div class="splash-brand">
+      <img class="splash-logo" src="./images/logo-mark.svg" alt="" width="76" height="76" />
+      <div class="splash-title">Meta Minds</div>
+      <div class="splash-sub">English Medium • Tirupati</div>
+    </div>
+  </div>
+
   <!-- Accessible skip link -->
   <a class="skip-link" href="#main-content">Skip to main content</a>
 
@@ -26,9 +97,9 @@
     <div class="container announcement-inner">
       <div class="announcement-content">
         <span id="announcement-label" class="announcement-pill">Admissions Open</span>
-        <span id="announcement-text" class="announcement-text">Enrollments are now open for Nursery to Class 5 (Academic Year 2026–27) — Limited seats per class!</span>
+        <span id="announcement-text" class="announcement-text">Enrollments open for Academic Year 2027–28 — English Medium • Nursery to Class 5 (Limited seats per class)!</span>
         <a id="announcement-link" class="announcement-link" href="#admissions">
-          Apply Now <span aria-hidden="true">→</span>
+          See Admissions <span aria-hidden="true">→</span>
         </a>
       </div>
       <button id="announcement-dismiss" class="announcement-close" type="button" aria-label="Dismiss announcement">
@@ -39,30 +110,21 @@
     </div>
   </div>
 
-  <!-- Sticky Navigation Header -->
+  <!-- Sticky Liquid-Glass Navigation Header -->
   <header id="site-header" class="site-header">
     <div class="container nav-container">
       <a href="#top" class="brand" aria-label="Meta Minds Home">
-        <!-- Temporary replaceable SVG logo mark -->
-        <svg class="brand-logo" viewBox="0 0 48 48" width="44" height="44" role="img" aria-label="Meta Minds Logo">
-          <rect x="2" y="2" width="44" height="44" rx="14" fill="#FFB703" />
-          <path d="M11 32c5-3 9-3 13 0 4-3 8-3 13 0v4c-5-2.6-9-2.6-13 0-4-2.6-8-2.6-13 0v-4z" fill="#FFFFFF" />
-          <path d="M14 29c3.8-2 7-2 10 .5 3-2.5 6.2-2.5 10-.5v-6c-3.8-1.5-7-1.2-10 1.4-3-2.6-6.2-2.9-10-1.4v6z" fill="#219EBC" />
-          <circle cx="24" cy="14" r="5" fill="#FF6B6B" />
-          <path d="M24 6.5v2M17.2 10l1.4 1.4M30.8 10l-1.4 1.4" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" />
-          <circle cx="34.5" cy="14.5" r="2.6" fill="#2EC4B6" />
-          <circle cx="13.5" cy="14.5" r="2.6" fill="#FFFFFF" />
-        </svg>
+        <img id="nav-logo-img" class="brand-logo" src="./images/logo-mark.svg" alt="Meta Minds Logo" width="44" height="44" onerror="this.style.visibility='hidden'" />
         <span class="brand-text">
           <span id="nav-school-name" class="brand-name">Meta Minds</span>
-          <span id="nav-school-subtitle" class="brand-tagline">Primary School • Tirupati</span>
+          <span id="nav-school-subtitle" class="brand-tagline">English Medium • Tirupati</span>
         </span>
       </a>
 
       <nav id="primary-nav" class="primary-nav" aria-label="Primary navigation">
         <a href="#notices">Updates</a>
         <a href="#about">About</a>
-        <a href="#facilities">Facilities</a>
+        <a href="#timetable">Timetable</a>
         <a href="#gallery">Gallery</a>
         <a href="#admissions">Admissions</a>
         <a href="#contact">Contact</a>
@@ -71,33 +133,44 @@
         </a>
       </nav>
 
-      <button id="menu-toggle" class="menu-toggle" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="primary-nav">
-        <span class="menu-bar"></span>
-        <span class="menu-bar"></span>
-        <span class="menu-bar"></span>
-      </button>
+      <div class="nav-controls">
+        <button id="theme-toggle" class="icon-glass-btn theme-toggle" type="button" aria-label="Switch to dark mode" title="Toggle Light / Dark mode">
+          <svg class="icon-sun" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4" />
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+          </svg>
+        </button>
+
+        <button id="menu-toggle" class="menu-toggle" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="primary-nav">
+          <span class="menu-bar"></span>
+          <span class="menu-bar"></span>
+          <span class="menu-bar"></span>
+        </button>
+      </div>
     </div>
   </header>
 
   <main id="main-content">
     <!-- 2. Hero Section -->
     <section id="top" class="hero">
-      <div class="hero-blob hero-blob-1" aria-hidden="true"></div>
-      <div class="hero-blob hero-blob-2" aria-hidden="true"></div>
-      <div class="hero-sparkle hero-sparkle-1" aria-hidden="true">✦</div>
-      <div class="hero-sparkle hero-sparkle-2" aria-hidden="true">●</div>
+      <div class="ambient-orb orb-1" aria-hidden="true"></div>
+      <div class="ambient-orb orb-2" aria-hidden="true"></div>
+      <div class="ambient-orb orb-3" aria-hidden="true"></div>
 
       <div class="container hero-grid">
         <div class="hero-copy reveal">
-          <div id="hero-badge" class="hero-badge">
+          <div id="hero-badge" class="hero-badge glass-pill">
             <span class="badge-dot" aria-hidden="true"></span>
-            <span>Nursery to Class 5 • State Board</span>
+            <span>English Medium • AP State Board • Nursery to Class 5</span>
           </div>
 
           <h1 id="hero-heading" class="hero-title">Meta Minds</h1>
           <p id="hero-tagline" class="hero-tagline">Where Curious Little Minds Grow Bright, Confident &amp; Happy.</p>
           <p id="hero-subtext" class="hero-subtext">
-            A warm, joyful, and safe new primary school in Tirupati blending strong State Board foundations with playful discovery and caring mentorship.
+            A warm, joyful, and safe English Medium primary school in Tirupati blending strong Andhra Pradesh State Board foundations with Telugu &amp; Hindi, playful discovery, and caring mentorship.
           </p>
 
           <div class="hero-actions">
@@ -111,24 +184,32 @@
               <span id="hero-primary-btn-text">Apply for Admission</span>
             </a>
 
-            <a id="hero-whatsapp-btn" class="btn btn-whatsapp btn-lg" href="https://wa.me/919876543210?text=Hello%20Meta%20Minds!%20I%20would%20like%20to%20know%20more%20about%20admissions%20for%20Nursery%20to%20Class%205." target="_blank" rel="noopener noreferrer">
+            <a id="hero-whatsapp-btn" class="btn btn-whatsapp btn-lg" href="https://wa.me/919876543210?text=Hello%20Meta%20Minds!%20I%20would%20like%20to%20know%20more%20about%202027%E2%80%9328%20English%20Medium%20admissions%20for%20Nursery%20to%20Class%205." target="_blank" rel="noopener noreferrer">
               <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true">
                 <path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.39-1.48-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.21 3.07.15.2 2.1 3.2 5.08 4.49.71.3 1.26.49 1.69.62.71.23 1.36.2 1.87.12.57-.08 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35zM12.05 21.79h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.13 1.03 6.99 2.9a9.83 9.83 0 0 1 2.9 7c0 5.45-4.44 9.88-9.9 9.88zm8.41-18.3A11.82 11.82 0 0 0 12.05 0C5.49 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.88 11.88 0 0 0 5.68 1.45h.01c6.55 0 11.89-5.34 11.89-11.9 0-3.17-1.24-6.16-3.48-8.41z" />
               </svg>
               <span id="hero-secondary-btn-text">Chat on WhatsApp</span>
             </a>
+
+            <button id="hero-fee-btn" class="btn btn-glass btn-lg" type="button" data-open-fee-modal>
+              <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="2" y="5" width="20" height="14" rx="2" />
+                <line x1="2" y1="10" x2="22" y2="10" />
+              </svg>
+              <span id="hero-fee-btn-text">View Fee Structure</span>
+            </button>
           </div>
 
           <div id="hero-quick-stats" class="hero-stats">
-            <div class="stat-chip">
+            <div class="stat-chip glass-card-subtle">
               <strong class="stat-title">Nursery – Class 5</strong>
-              <span class="stat-sub">State Board Curriculum</span>
+              <span class="stat-sub">English Medium • State Board</span>
             </div>
-            <div class="stat-chip">
+            <div class="stat-chip glass-card-subtle">
               <strong class="stat-title">9:00 AM – 4:00 PM</strong>
               <span class="stat-sub">Monday to Saturday</span>
             </div>
-            <div class="stat-chip">
+            <div class="stat-chip glass-card-subtle">
               <strong class="stat-title">Tirupati, AP</strong>
               <span class="stat-sub">Safe CCTV Campus</span>
             </div>
@@ -139,15 +220,15 @@
           <div class="hero-image-frame">
             <img id="hero-image" src="./images/hero-learning.jpg" alt="Smiling young children learning together with their teacher in a bright Meta Minds classroom" loading="eager" />
           </div>
-          <div class="floating-card floating-card-top" aria-hidden="true">
-            <span class="floating-icon bg-mint-soft">🌱</span>
+          <div class="floating-card glass-card floating-card-top" aria-hidden="true">
+            <span class="floating-icon bg-accent-soft">🌱</span>
             <div>
-              <strong>Joyful Start</strong>
+              <strong>2027–28 Batch</strong>
               <small>Play &amp; Learn Daily</small>
             </div>
           </div>
-          <div class="floating-card floating-card-bottom" aria-hidden="true">
-            <span class="floating-icon bg-yellow-soft">🛡️</span>
+          <div class="floating-card glass-card floating-card-bottom" aria-hidden="true">
+            <span class="floating-icon bg-primary-soft">🛡️</span>
             <div>
               <strong>Safe Campus</strong>
               <small>CCTV &amp; Caring Staff</small>
@@ -156,106 +237,220 @@
         </div>
       </div>
 
-      <!-- Cheerful wave transition -->
       <div class="wave-divider" aria-hidden="true">
-        <svg viewBox="0 0 1440 80" preserveAspectRatio="none">
-          <path d="M0,40 C240,88 480,0 720,40 C960,80 1200,12 1440,48 L1440,80 L0,80 Z" fill="#FFFFFF" />
+        <svg viewBox="0 0 1440 70" preserveAspectRatio="none">
+          <path class="wave-surface-alt" d="M0,34 C240,80 480,0 720,34 C960,68 1200,10 1440,42 L1440,70 L0,70 Z" />
         </svg>
       </div>
     </section>
 
-    <!-- 3. Notice Board / Updates Section -->
-    <section id="notices" class="section section-white">
+    <!-- 3. Campus Highlights Slideshow (Carousel) -->
+    <section id="highlights" class="section section-alt">
       <div class="container">
         <div class="section-header reveal">
-          <span class="eyebrow eyebrow-coral">Latest Updates</span>
+          <span class="eyebrow eyebrow-secondary">Inside Meta Minds</span>
+          <h2 id="slideshow-heading" class="section-title">Campus Highlights</h2>
+          <p id="slideshow-subtitle" class="section-subtitle">
+            Swipe through bright classrooms, safe play zones, interactive lessons, and joyful moments at Meta Minds.
+          </p>
+        </div>
+
+        <div id="carousel" class="carousel reveal" role="region" aria-roledescription="carousel" aria-label="Campus Highlights Slideshow" tabindex="0">
+          <div id="carousel-track" class="carousel-track">
+            <figure class="carousel-slide">
+              <img src="./images/hero-learning.jpg" alt="Happy young Indian students exploring wooden blocks and picture books with their teacher" loading="eager" />
+              <figcaption class="carousel-caption glass-caption">Joyful Hands-On Learning Every Morning</figcaption>
+            </figure>
+            <figure class="carousel-slide">
+              <img src="./images/gallery-classroom.jpg" alt="Sunlit primary classroom with rounded wooden tables and sky-blue and sunshine-yellow chairs" loading="lazy" />
+              <figcaption class="carousel-caption glass-caption">Bright, Child-Safe English Medium Classrooms</figcaption>
+            </figure>
+            <figure class="carousel-slide">
+              <img src="./images/gallery-smart-board.jpg" alt="Teacher guiding engaged primary school students beside an interactive digital smart board" loading="lazy" />
+              <figcaption class="carousel-caption glass-caption">Interactive Smart Board Sessions</figcaption>
+            </figure>
+            <figure class="carousel-slide">
+              <img src="./images/gallery-play-area.jpg" alt="Dedicated outdoor primary school play area with soft green turf, slide, and swings" loading="lazy" />
+              <figcaption class="carousel-caption glass-caption">Shaded &amp; Safe Outdoor Play Area</figcaption>
+            </figure>
+            <figure class="carousel-slide">
+              <img src="./images/gallery-art-activities.jpg" alt="Young children painting with watercolors and doing colorful paper craft activities" loading="lazy" />
+              <figcaption class="carousel-caption glass-caption">Creative Art, Craft &amp; Expression Time</figcaption>
+            </figure>
+            <figure class="carousel-slide">
+              <img src="./images/gallery-campus.jpg" alt="Exterior view of the Meta Minds primary school campus in Tirupati with green hills behind" loading="lazy" />
+              <figcaption class="carousel-caption glass-caption">Welcoming Tirupati Campus</figcaption>
+            </figure>
+          </div>
+
+          <button id="carousel-prev" class="carousel-arrow carousel-prev" type="button" aria-label="Previous slide">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6" /></svg>
+          </button>
+          <button id="carousel-next" class="carousel-arrow carousel-next" type="button" aria-label="Next slide">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6" /></svg>
+          </button>
+
+          <div id="carousel-dots" class="carousel-dots" role="tablist" aria-label="Choose slide"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Actionable Notice Board / Updates -->
+    <section id="notices" class="section section-tint">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="eyebrow eyebrow-accent">Latest Updates</span>
           <h2 id="notices-heading" class="section-title">Notice Board &amp; Updates</h2>
           <p id="notices-subtitle" class="section-subtitle">
-            Stay up to date with our latest school dates, campus tours, and admission announcements.
+            Stay up to date with our latest school dates, campus tours, and 2027–28 admission announcements.
           </p>
         </div>
 
         <div id="notices-grid" class="notices-grid">
-          <article class="notice-card reveal">
+          <article class="notice-card surface-card reveal">
             <div class="notice-meta">
               <span class="notice-date">22 Dec 2026</span>
               <span class="notice-tag tag-admissions">Admissions</span>
             </div>
-            <h3>Admissions Open for 2026–27 Academic Year</h3>
-            <p>Applications are now open for Nursery, LKG, UKG, and Classes 1 to 5. Submit your interest online or visit our school office.</p>
+            <h3>Admissions Open for 2027–28 Academic Year</h3>
+            <p>English Medium applications are now open for Nursery, LKG, UKG, and Classes 1 to 5 under the AP State Board curriculum.</p>
+            <a class="notice-action" href="https://docs.google.com/forms/d/e/1FAIpQLSfExampleMetaMindsAdmissionForm/viewform" target="_blank" rel="noopener noreferrer">Submit Inquiry Form →</a>
           </article>
 
-          <article class="notice-card reveal">
+          <article class="notice-card surface-card reveal">
             <div class="notice-meta">
-              <span class="notice-date">05 Jan 2027</span>
+              <span class="notice-date">09 Jan 2027</span>
               <span class="notice-tag tag-event">Event</span>
             </div>
             <h3>Parent Campus Walk-Through &amp; Open House</h3>
-            <p>Meet our caring teachers, explore the smart classrooms and play area, and learn about our daily routine between 10:00 AM and 1:00 PM.</p>
+            <p>Meet our caring teachers, tour the smart classrooms and play area, and review daily routines from 10:00 AM to 1:00 PM.</p>
+            <a class="notice-action" href="https://wa.me/919876543210?text=Hello%20Meta%20Minds!%20I%20would%20like%20to%20book%20a%20campus%20visit%20for%20the%202027-28%20academic%20year." target="_blank" rel="noopener noreferrer">Book a Visit on WhatsApp →</a>
           </article>
 
-          <article class="notice-card reveal">
+          <article class="notice-card surface-card reveal">
             <div class="notice-meta">
-              <span class="notice-date">18 Jan 2027</span>
+              <span class="notice-date">25 Jan 2027</span>
               <span class="notice-tag tag-update">Update</span>
             </div>
-            <h3>Founding Batch Early Inquiry Window</h3>
-            <p>Parents inquiring early receive priority scheduling for friendly student interactions and seat confirmation.</p>
+            <h3>Fee Structure &amp; Age Eligibility Published</h3>
+            <p>Check illustrative 2027–28 tuition details and instantly verify your child's eligible class using our new online tools.</p>
+            <a class="notice-action" href="#admissions">View Admissions Tools →</a>
           </article>
         </div>
       </div>
     </section>
 
-    <!-- 4. About Meta Minds & Academics -->
-    <section id="about" class="section section-sky-soft">
+    <!-- 5. About Meta Minds, English Medium & Languages -->
+    <section id="about" class="section section-alt">
+      <div class="ambient-orb orb-section" aria-hidden="true"></div>
       <div class="container">
         <div class="about-layout">
           <div class="about-copy reveal">
-            <span id="about-eyebrow" class="eyebrow eyebrow-sky">About Meta Minds</span>
+            <span id="about-eyebrow" class="eyebrow eyebrow-secondary">About Meta Minds</span>
             <h2 id="about-heading" class="section-title align-left">A Caring Beginning for Lifelong Learning</h2>
             <p id="about-description" class="about-text">
-              Meta Minds is a newly established primary school in Tirupati created with one simple promise: every child deserves to feel safe, noticed, and excited to walk into school every morning.
+              Meta Minds is a newly established English Medium primary school in Tirupati created with one simple promise: every child deserves to feel safe, noticed, and excited to walk into school every morning.
             </p>
             <p id="about-second" class="about-text">
-              Following the Andhra Pradesh State Board curriculum from Nursery through Class 5, we combine strong reading, writing, and numeracy foundations with storytelling, creative activities, hands-on smart learning, and everyday values.
+              Following the Andhra Pradesh State Board curriculum from Nursery through Class 5, we build strong English communication, reading, writing, and numeracy foundations alongside Telugu &amp; Hindi language learning, storytelling, smart visuals, creative activities, and everyday values.
             </p>
-            <div id="about-curriculum-badge" class="curriculum-pill">
+            <div id="about-curriculum-badge" class="curriculum-pill glass-pill">
               <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <path d="M22 10v6M2 10l10-5 10 5-10 5z" />
                 <path d="M6 12v5c3 3 9 3 12 0v-5" />
               </svg>
-              <span>Andhra Pradesh State Board • Activity-Rich Primary Learning</span>
+              <span>English Medium • Andhra Pradesh State Board • Telugu &amp; Hindi Taught</span>
             </div>
           </div>
 
           <div id="programs-list" class="programs-stack">
-            <div class="program-card program-yellow reveal">
+            <div class="program-card surface-card program-1 reveal">
               <div class="program-badge">Nursery, LKG &amp; UKG</div>
               <h3>Early Years</h3>
-              <p>Play-based phonics, early numbers, rhymes, motor skills, and gentle social confidence in a cozy, joyful setting.</p>
+              <p>Play-based English phonics, early numbers, rhymes, motor skills, gentle Telugu introductions, and happy social confidence.</p>
             </div>
-
-            <div class="program-card program-sky reveal">
+            <div class="program-card surface-card program-2 reveal">
               <div class="program-badge">Classes 1 &amp; 2</div>
               <h3>Foundational Primary</h3>
-              <p>Building fluent reading, expressive language, core mathematics, curiosity about nature, and happy classroom habits.</p>
+              <p>Fluent English reading and speaking, core math, structured Telugu &amp; Hindi basics, curiosity about nature, and joyful habits.</p>
             </div>
-
-            <div class="program-card program-mint reveal">
+            <div class="program-card surface-card program-3 reveal">
               <div class="program-badge">Classes 3, 4 &amp; 5</div>
               <h3>Upper Primary</h3>
-              <p>Strong State Board concepts across subjects, smart board visuals, creative projects, teamwork, and clear communication.</p>
+              <p>Strong AP State Board concepts across English, Telugu, Hindi, Math &amp; EVS with smart board visuals, teamwork, and projects.</p>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- 5. Facilities & Highlights -->
-    <section id="facilities" class="section section-cream">
+    <!-- 6. Founder / Principal's Welcome Note -->
+    <section id="founder" class="section section-base">
+      <div class="container">
+        <div class="founder-card glass-card reveal">
+          <div class="founder-portrait-wrap">
+            <img id="founder-portrait" src="./images/founder-portrait.svg" alt="Warm portrait of the Founder and Principal of Meta Minds Primary School" loading="lazy" onerror="this.src='./images/founder-portrait.svg'" />
+          </div>
+          <div class="founder-content">
+            <span id="founder-eyebrow" class="eyebrow eyebrow-primary">Welcome Message</span>
+            <h2 id="founder-heading" class="section-title align-left">From the Founder &amp; Principal's Desk</h2>
+            <blockquote id="founder-quote" class="founder-quote">
+              “Every child blooms best when warmth comes first and curiosity is welcomed.”
+            </blockquote>
+            <p id="founder-message" class="about-text">
+              As a parent and educator, I know choosing your child's first school is a deeply personal decision. At Meta Minds, we built a calm, sunlit campus where English Medium excellence meets strong Telugu &amp; Hindi roots, caring attention, and joyful discovery—so your little one grows confident, kind, and truly eager to learn every single day.
+            </p>
+            <div class="founder-sig">
+              <strong id="founder-name">Mrs. Lakshmi Devi (Placeholder Name)</strong>
+              <span id="founder-role">Founder &amp; Principal, Meta Minds Primary School</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. Safety & Caregiver Credentials Strip -->
+    <section id="safety" class="section-strip">
+      <div class="container">
+        <div class="safety-header reveal">
+          <h2 id="safety-heading">Safety &amp; Caregiver Standards</h2>
+          <p id="safety-subtitle">Thoughtful everyday safeguards designed for your child's comfort and your complete peace of mind.</p>
+        </div>
+        <div id="safety-grid" class="safety-grid">
+          <div class="safety-item reveal">
+            <div class="safety-icon" aria-hidden="true">🛡️</div>
+            <strong>CCTV-Monitored Zones</strong>
+            <span>Gates, corridors &amp; common spaces</span>
+          </div>
+          <div class="safety-item reveal">
+            <div class="safety-icon" aria-hidden="true">👩‍🏫</div>
+            <strong>Small Class Ratio</strong>
+            <span>Personal attention for every child</span>
+          </div>
+          <div class="safety-item reveal">
+            <div class="safety-icon" aria-hidden="true">🩹</div>
+            <strong>First-Aid Readiness</strong>
+            <span>Trained staff &amp; equipped care kit</span>
+          </div>
+          <div class="safety-item reveal">
+            <div class="safety-icon" aria-hidden="true">✅</div>
+            <strong>Verified Caring Staff</strong>
+            <span>Background-checked educators &amp; helpers</span>
+          </div>
+          <div class="safety-item reveal">
+            <div class="safety-icon" aria-hidden="true">🔐</div>
+            <strong>Secure Pick-Up Protocol</strong>
+            <span>Authorized parent ID verification</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. Facilities & Highlights -->
+    <section id="facilities" class="section section-alt">
       <div class="container">
         <div class="section-header reveal">
-          <span class="eyebrow eyebrow-mint">Why Parents Choose Us</span>
+          <span class="eyebrow eyebrow-primary">Why Parents Choose Us</span>
           <h2 id="facilities-heading" class="section-title">Facilities &amp; Highlights</h2>
           <p id="facilities-subtitle" class="section-subtitle">
             Thoughtfully designed spaces and caring people that help young learners thrive every day.
@@ -263,61 +458,37 @@
         </div>
 
         <div id="facilities-grid" class="facilities-grid">
-          <div class="facility-card accent-coral reveal">
+          <div class="facility-card surface-card accent-1 reveal">
             <div class="facility-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M16.75 12h3.632a1 1 0 0 1 .894 1.447l-2.034 4.069a1 1 0 0 1-1.708.134l-2.124-2.97" />
-                <path d="M17.106 9.053a1 1 0 0 1 .447 1.341l-3.106 6.211a1 1 0 0 1-1.342.447L3.61 12.3a2.92 2.92 0 0 1-1.3-3.91L3.69 5.6a2.92 2.92 0 0 1 3.92-1.3z" />
-                <path d="M2 19h3.76a2 2 0 0 0 1.8-1.1L9 15" />
-                <path d="M2 21v-4" />
-              </svg>
+              <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16.75 12h3.632a1 1 0 0 1 .894 1.447l-2.034 4.069a1 1 0 0 1-1.708.134l-2.124-2.97"/><path d="M17.106 9.053a1 1 0 0 1 .447 1.341l-3.106 6.211a1 1 0 0 1-1.342.447L3.61 12.3a2.92 2.92 0 0 1-1.3-3.91L3.69 5.6a2.92 2.92 0 0 1 3.92-1.3z"/><path d="M2 19h3.76a2 2 0 0 0 1.8-1.1L9 15"/><path d="M2 21v-4"/></svg>
             </div>
             <h3>CCTV-Monitored Campus</h3>
             <p>Round-the-clock camera coverage across entry gates, corridors, and common zones for complete peace of mind.</p>
           </div>
-
-          <div class="facility-card accent-mint reveal">
+          <div class="facility-card surface-card accent-2 reveal">
             <div class="facility-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <circle cx="12" cy="5" r="2.5" />
-                <path d="M5 21V9a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v12" />
-                <path d="M2 21h20" />
-                <path d="M9 14h6" />
-                <path d="M9 10v11M15 10v11" />
-              </svg>
+              <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5" r="2.5"/><path d="M5 21V9a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v12"/><path d="M2 21h20"/><path d="M9 14h6"/><path d="M9 10v11M15 10v11"/></svg>
             </div>
             <h3>Dedicated Play Area</h3>
             <p>A clean, child-safe outdoor play zone that builds strength, balance, friendships, and joyful daily movement.</p>
           </div>
-
-          <div class="facility-card accent-yellow reveal">
+          <div class="facility-card surface-card accent-3 reveal">
             <div class="facility-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" />
-              </svg>
+              <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
             </div>
             <h3>Experienced &amp; Caring Teachers</h3>
             <p>Warm, patient educators who give personal attention and celebrate every small milestone your child achieves.</p>
           </div>
-
-          <div class="facility-card accent-sky reveal">
+          <div class="facility-card surface-card accent-4 reveal">
             <div class="facility-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <rect x="2" y="3" width="20" height="14" rx="2" />
-                <line x1="8" y1="21" x2="16" y2="21" />
-                <line x1="12" y1="17" x2="12" y2="21" />
-                <path d="M7 10l3 2 5-4" />
-              </svg>
+              <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/><path d="M7 10l3 2 5-4"/></svg>
             </div>
             <h3>Smart Classrooms</h3>
             <p>Interactive digital lessons paired with hands-on activities so State Board topics feel vivid and easy to remember.</p>
           </div>
-
-          <div class="facility-card accent-lavender reveal">
+          <div class="facility-card surface-card accent-5 reveal">
             <div class="facility-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z" />
-              </svg>
+              <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg>
             </div>
             <h3>Safe Drinking Water</h3>
             <p>Clean, purified RO drinking water available at child-friendly stations throughout the school day.</p>
@@ -326,11 +497,30 @@
       </div>
     </section>
 
-    <!-- 6. Campus & Activities Photo Gallery -->
-    <section id="gallery" class="section section-white">
+    <!-- 9. Tabbed Daily Timetable -->
+    <section id="timetable" class="section section-tint">
       <div class="container">
         <div class="section-header reveal">
-          <span class="eyebrow eyebrow-yellow">Life at Meta Minds</span>
+          <span class="eyebrow eyebrow-secondary">Mon – Sat • 9 AM to 4 PM</span>
+          <h2 id="timetable-heading" class="section-title">Daily School Timetable</h2>
+          <p id="timetable-subtitle" class="section-subtitle">
+            A balanced 9:00 AM – 4:00 PM rhythm (Monday to Saturday) blending strong academics, movement, creativity, and rest.
+          </p>
+        </div>
+
+        <div class="timetable-shell surface-card reveal">
+          <div id="timetable-tabs" class="tab-bar" role="tablist" aria-label="Daily Timetable Class Groups"></div>
+          <p id="timetable-note" class="timetable-note"></p>
+          <div id="timetable-panel" role="tabpanel" class="timetable-panel"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10. Campus & Activities Photo Gallery -->
+    <section id="gallery" class="section section-alt">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="eyebrow eyebrow-primary">Life at Meta Minds</span>
           <h2 id="gallery-heading" class="section-title">Campus &amp; Activities Gallery</h2>
           <p id="gallery-subtitle" class="section-subtitle">
             Take a peek inside our cheerful learning rooms, play spaces, and joyful school moments.
@@ -338,92 +528,138 @@
         </div>
 
         <div id="gallery-grid" class="gallery-grid">
-          <figure class="gallery-item reveal" tabindex="0" role="button" aria-label="View Bright &amp; Cheerful Classrooms">
-            <div class="gallery-img-wrap">
-              <img src="./images/gallery-classroom.jpg" alt="Sunlit primary school classroom with rounded wooden desks and colorful yellow and blue chairs" loading="lazy" />
-            </div>
-            <figcaption>Bright &amp; Cheerful Classrooms</figcaption>
+          <figure class="gallery-item surface-card reveal">
+            <button class="gallery-card-btn" type="button" data-gallery-index="0" aria-label="View Bright &amp; Cheerful Classrooms">
+              <div class="gallery-img-wrap">
+                <img src="./images/gallery-classroom.jpg" alt="Sunlit primary school classroom with rounded wooden desks and colorful yellow and blue chairs" loading="lazy" />
+              </div>
+              <figcaption>Bright &amp; Cheerful Classrooms</figcaption>
+            </button>
           </figure>
 
-          <figure class="gallery-item reveal" tabindex="0" role="button" aria-label="View Safe Dedicated Play Area">
-            <div class="gallery-img-wrap">
-              <img src="./images/gallery-play-area.jpg" alt="Safe outdoor school play area with soft green turf, slide, and swings under a shaded canopy" loading="lazy" />
-            </div>
-            <figcaption>Safe Dedicated Play Area</figcaption>
+          <figure class="gallery-item surface-card reveal">
+            <button class="gallery-card-btn" type="button" data-gallery-index="1" aria-label="View Safe Dedicated Play Area">
+              <div class="gallery-img-wrap">
+                <img src="./images/gallery-play-area.jpg" alt="Safe outdoor school play area with soft green turf, slide, and swings under a shaded canopy" loading="lazy" />
+              </div>
+              <figcaption>Safe Dedicated Play Area</figcaption>
+            </button>
           </figure>
 
-          <figure class="gallery-item reveal" tabindex="0" role="button" aria-label="View Creative Art &amp; Craft Activities">
-            <div class="gallery-img-wrap">
-              <img src="./images/gallery-art-activities.jpg" alt="Young children happily painting and crafting colorful art projects with their teacher" loading="lazy" />
-            </div>
-            <figcaption>Creative Art &amp; Craft Activities</figcaption>
+          <figure class="gallery-item surface-card reveal">
+            <button class="gallery-card-btn" type="button" data-gallery-index="2" aria-label="View Creative Art &amp; Craft Activities">
+              <div class="gallery-img-wrap">
+                <img src="./images/gallery-art-activities.jpg" alt="Young children happily painting and crafting colorful art projects with their teacher" loading="lazy" />
+              </div>
+              <figcaption>Creative Art &amp; Craft Activities</figcaption>
+            </button>
           </figure>
 
-          <figure class="gallery-item reveal" tabindex="0" role="button" aria-label="View Interactive Smart Board Learning">
-            <div class="gallery-img-wrap">
-              <img src="./images/gallery-smart-board.jpg" alt="Smiling teacher presenting colorful lessons on an interactive digital smart board to engaged students" loading="lazy" />
-            </div>
-            <figcaption>Interactive Smart Board Learning</figcaption>
+          <figure class="gallery-item surface-card reveal">
+            <button class="gallery-card-btn" type="button" data-gallery-index="3" aria-label="View Interactive Smart Board Learning">
+              <div class="gallery-img-wrap">
+                <img src="./images/gallery-smart-board.jpg" alt="Smiling teacher presenting colorful lessons on an interactive digital smart board to engaged students" loading="lazy" />
+              </div>
+              <figcaption>Interactive Smart Board Learning</figcaption>
+            </button>
           </figure>
 
-          <figure class="gallery-item reveal" tabindex="0" role="button" aria-label="View Cozy Story &amp; Reading Corner">
-            <div class="gallery-img-wrap">
-              <img src="./images/gallery-reading-corner.jpg" alt="Warm reading corner with low bookshelves, picture books, soft cushions, and a circular rug" loading="lazy" />
-            </div>
-            <figcaption>Cozy Story &amp; Reading Corner</figcaption>
+          <figure class="gallery-item surface-card reveal">
+            <button class="gallery-card-btn" type="button" data-gallery-index="4" aria-label="View Cozy Story &amp; Reading Corner">
+              <div class="gallery-img-wrap">
+                <img src="./images/gallery-reading-corner.jpg" alt="Warm reading corner with low bookshelves, picture books, soft cushions, and a circular rug" loading="lazy" />
+              </div>
+              <figcaption>Cozy Story &amp; Reading Corner</figcaption>
+            </button>
           </figure>
 
-          <figure class="gallery-item reveal" tabindex="0" role="button" aria-label="View Welcoming Tirupati Campus">
-            <div class="gallery-img-wrap">
-              <img src="./images/gallery-campus.jpg" alt="Exterior view of the clean Meta Minds school building with sunshine-yellow and sky-blue accents in Tirupati" loading="lazy" />
-            </div>
-            <figcaption>Welcoming Tirupati Campus</figcaption>
+          <figure class="gallery-item surface-card reveal">
+            <button class="gallery-card-btn" type="button" data-gallery-index="5" aria-label="View Welcoming Tirupati Campus">
+              <div class="gallery-img-wrap">
+                <img src="./images/gallery-campus.jpg" alt="Exterior view of the clean Meta Minds school building with sunshine-yellow and sky-blue accents in Tirupati" loading="lazy" />
+              </div>
+              <figcaption>Welcoming Tirupati Campus</figcaption>
+            </button>
           </figure>
         </div>
       </div>
     </section>
 
-    <!-- 7. Admissions & Timings -->
-    <section id="admissions" class="section section-yellow-soft">
+    <!-- 11. Academic Calendar & Key Dates (2027–28) -->
+    <section id="calendar" class="section section-base">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="eyebrow eyebrow-accent">Plan Ahead</span>
+          <h2 id="calendar-heading" class="section-title">Academic Calendar &amp; Key Dates (2027–28)</h2>
+          <p id="calendar-subtitle" class="section-subtitle">
+            A quick look at key school reopening dates, celebrations, and declared AP holidays. Dates are subject to final State calendar updates.
+          </p>
+        </div>
+
+        <div id="calendar-grid" class="calendar-grid reveal"></div>
+      </div>
+    </section>
+
+    <!-- 12. Admissions, Age Calculator, Fee Modal Trigger & Timings -->
+    <section id="admissions" class="section section-warm">
       <div class="container">
         <div class="admissions-grid">
           <div class="admissions-steps-wrap reveal">
-            <span id="admissions-badge" class="eyebrow eyebrow-coral">Now Enrolling • Nursery to Class 5</span>
+            <span id="admissions-badge" class="eyebrow eyebrow-accent">Now Enrolling 2027–28 • English Medium</span>
             <h2 id="admissions-heading" class="section-title align-left">Admissions &amp; School Timings</h2>
             <p id="admissions-subtitle" class="about-text">
-              Joining the Meta Minds family is simple, friendly, and transparent. Start your child's application online in under two minutes.
+              Joining the Meta Minds family for 2027–28 is simple, friendly, and transparent. Start your child's application online in under two minutes.
             </p>
 
             <ol id="admissions-steps" class="steps-list">
-              <li class="step-item">
+              <li class="step-item surface-card">
                 <span class="step-num">1</span>
                 <div>
                   <h3>Submit Online Inquiry</h3>
                   <p>Click the button below to share basic student and parent details through our quick Google Form.</p>
                 </div>
               </li>
-              <li class="step-item">
+              <li class="step-item surface-card">
                 <span class="step-num">2</span>
                 <div>
                   <h3>Campus Visit &amp; Friendly Chat</h3>
                   <p>Our admissions team calls to invite you for a relaxed tour of our classrooms, play area, and facilities.</p>
                 </div>
               </li>
-              <li class="step-item">
+              <li class="step-item surface-card">
                 <span class="step-num">3</span>
                 <div>
                   <h3>Confirm Enrollment</h3>
-                  <p>Complete simple documentation and welcome your child to Meta Minds for an exciting year ahead.</p>
+                  <p>Complete simple documentation and welcome your child to Meta Minds for an exciting 2027–28 year ahead.</p>
                 </div>
               </li>
             </ol>
 
             <p id="admissions-note" class="eligibility-note">
-              Required documents at enrollment: Child's Birth Certificate, Aadhaar copy (if available), Passport-size photos, and previous school Transfer Certificate for Classes 1–5.
+              Required documents at enrollment: Child's Birth Certificate, Passport-size photographs, Address proof, and Transfer Certificate (for Classes 1–5).
             </p>
+
+            <!-- Interactive Admission Age Calculator -->
+            <div class="age-calc surface-card">
+              <div class="age-calc-header">
+                <h3 id="age-calc-heading">Check Eligible Class (2027–28)</h3>
+                <p id="age-calc-subtitle">Select your child's Date of Birth to instantly see the suggested class for the 2027–28 academic year.</p>
+              </div>
+              <form id="age-calc-form" class="age-calc-form" novalidate>
+                <div class="age-input-group">
+                  <label for="child-dob">Child's Date of Birth</label>
+                  <input id="child-dob" type="date" name="dob" max="2027-03-31" />
+                </div>
+                <button class="btn btn-secondary btn-md" type="submit">Check Eligible Class</button>
+              </form>
+              <div id="age-calc-result" class="age-calc-result" role="status" aria-live="polite" hidden></div>
+              <p id="age-calc-note" class="age-calc-note">
+                Note: Age guidelines shown above are indicative. Please confirm final Andhra Pradesh State Board age-cutoff rules at the school office.
+              </p>
+            </div>
           </div>
 
-          <div class="timings-card reveal">
+          <div class="timings-card glass-card reveal">
             <div class="timings-icon" aria-hidden="true">
               <svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                 <circle cx="12" cy="12" r="10" />
@@ -435,6 +671,11 @@
             <div id="timings-days" class="timings-days">Monday to Saturday</div>
 
             <div class="timings-divider"></div>
+
+            <div class="timings-detail">
+              <span class="timings-label">Medium &amp; Board</span>
+              <span class="timings-value">English Medium • AP State Board</span>
+            </div>
 
             <div class="timings-detail">
               <span class="timings-label">Admissions Office</span>
@@ -450,30 +691,55 @@
               Closed on Sundays and declared State Government public holidays.
             </p>
 
-            <a id="admissions-apply-btn" class="btn btn-primary btn-lg btn-block" href="https://docs.google.com/forms/d/e/1FAIpQLSfExampleMetaMindsAdmissionForm/viewform" target="_blank" rel="noopener noreferrer">
-              <span id="admissions-cta-text">Fill Admission Google Form</span>
-              <span aria-hidden="true">→</span>
-            </a>
+            <div class="timings-actions">
+              <a id="admissions-apply-btn" class="btn btn-primary btn-lg btn-block" href="https://docs.google.com/forms/d/e/1FAIpQLSfExampleMetaMindsAdmissionForm/viewform" target="_blank" rel="noopener noreferrer">
+                <span id="admissions-cta-text">Fill Admission Google Form</span>
+                <span aria-hidden="true">→</span>
+              </a>
+
+              <button id="admissions-fee-btn" class="btn btn-glass btn-lg btn-block" type="button" data-open-fee-modal>
+                <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="2" y="5" width="20" height="14" rx="2" />
+                  <line x1="2" y1="10" x2="22" y2="10" />
+                </svg>
+                <span id="admissions-fee-btn-text">View Fee Structure</span>
+              </button>
+            </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- 8. Contact & Location -->
-    <section id="contact" class="section section-white">
+    <!-- 13. Collapsible Parent FAQ Accordion -->
+    <section id="faq" class="section section-alt">
+      <div class="container faq-container">
+        <div class="section-header reveal">
+          <span class="eyebrow eyebrow-secondary">Parents Ask</span>
+          <h2 id="faq-heading" class="section-title">Frequently Asked Questions</h2>
+          <p id="faq-subtitle" class="section-subtitle">
+            Quick answers to the questions Tirupati parents ask us most often.
+          </p>
+        </div>
+
+        <div id="faq-list" class="faq-list reveal"></div>
+      </div>
+    </section>
+
+    <!-- 14. Contact & Location -->
+    <section id="contact" class="section section-base">
       <div class="container">
         <div class="section-header reveal">
-          <span class="eyebrow eyebrow-sky">Say Hello</span>
+          <span class="eyebrow eyebrow-primary">Say Hello</span>
           <h2 id="contact-heading" class="section-title">Contact &amp; Location</h2>
           <p id="contact-subtitle" class="section-subtitle">
-            Have a question about classes, admissions, or school timings? Call us, drop a message on WhatsApp, or visit our campus in Tirupati.
+            Have a question about classes, 2027–28 admissions, or school timings? Call us, drop a message on WhatsApp, or visit our campus in Tirupati.
           </p>
         </div>
 
         <div class="contact-grid">
           <div class="contact-info reveal">
-            <div class="contact-card">
-              <div class="contact-icon bg-yellow-soft" aria-hidden="true">
+            <div class="contact-card surface-card">
+              <div class="contact-icon bg-primary-soft" aria-hidden="true">
                 <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                   <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
                 </svg>
@@ -484,8 +750,8 @@
               </div>
             </div>
 
-            <div class="contact-card">
-              <div class="contact-icon bg-sky-soft" aria-hidden="true">
+            <div class="contact-card surface-card">
+              <div class="contact-icon bg-secondary-soft" aria-hidden="true">
                 <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                   <rect width="20" height="16" x="2" y="4" rx="2" />
                   <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
@@ -497,8 +763,8 @@
               </div>
             </div>
 
-            <div class="contact-card">
-              <div class="contact-icon bg-coral-soft" aria-hidden="true">
+            <div class="contact-card surface-card">
+              <div class="contact-icon bg-accent-soft" aria-hidden="true">
                 <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                   <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" />
                   <circle cx="12" cy="10" r="3" />
@@ -517,7 +783,7 @@
             </div>
 
             <div class="contact-cta-row">
-              <a id="contact-whatsapp-btn" class="btn btn-whatsapp btn-lg btn-block" href="https://wa.me/919876543210?text=Hello%20Meta%20Minds!%20I%20would%20like%20to%20know%20more%20about%20admissions%20for%20Nursery%20to%20Class%205." target="_blank" rel="noopener noreferrer">
+              <a id="contact-whatsapp-btn" class="btn btn-whatsapp btn-lg btn-block" href="https://wa.me/919876543210?text=Hello%20Meta%20Minds!%20I%20would%20like%20to%20know%20more%20about%202027%E2%80%9328%20English%20Medium%20admissions%20for%20Nursery%20to%20Class%205." target="_blank" rel="noopener noreferrer">
                 <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true">
                   <path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.39-1.48-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.21 3.07.15.2 2.1 3.2 5.08 4.49.71.3 1.26.49 1.69.62.71.23 1.36.2 1.87.12.57-.08 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35zM12.05 21.79h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.13 1.03 6.99 2.9a9.83 9.83 0 0 1 2.9 7c0 5.45-4.44 9.88-9.9 9.88zm8.41-18.3A11.82 11.82 0 0 0 12.05 0C5.49 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.88 11.88 0 0 0 5.68 1.45h.01c6.55 0 11.89-5.34 11.89-11.9 0-3.17-1.24-6.16-3.48-8.41z" />
                 </svg>
@@ -544,45 +810,38 @@
     </section>
   </main>
 
-  <!-- 9. Footer -->
+  <!-- 15. Footer -->
   <footer class="site-footer">
     <div class="wave-divider wave-footer" aria-hidden="true">
       <svg viewBox="0 0 1440 60" preserveAspectRatio="none">
-        <path d="M0,24 C360,72 1080,-16 1440,32 L1440,60 L0,60 Z" fill="#133C55" />
+        <path class="wave-footer-fill" d="M0,24 C360,72 1080,-16 1440,32 L1440,60 L0,60 Z" />
       </svg>
     </div>
 
     <div class="container footer-grid">
       <div class="footer-brand">
         <a href="#top" class="brand brand-footer" aria-label="Meta Minds Home">
-          <!-- Temporary replaceable SVG logo mark -->
-          <svg class="brand-logo" viewBox="0 0 48 48" width="44" height="44" role="img" aria-label="Meta Minds Logo">
-            <rect x="2" y="2" width="44" height="44" rx="14" fill="#FFB703" />
-            <path d="M11 32c5-3 9-3 13 0 4-3 8-3 13 0v4c-5-2.6-9-2.6-13 0-4-2.6-8-2.6-13 0v-4z" fill="#FFFFFF" />
-            <path d="M14 29c3.8-2 7-2 10 .5 3-2.5 6.2-2.5 10-.5v-6c-3.8-1.5-7-1.2-10 1.4-3-2.6-6.2-2.9-10-1.4v6z" fill="#219EBC" />
-            <circle cx="24" cy="14" r="5" fill="#FF6B6B" />
-            <path d="M24 6.5v2M17.2 10l1.4 1.4M30.8 10l-1.4 1.4" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" />
-            <circle cx="34.5" cy="14.5" r="2.6" fill="#2EC4B6" />
-            <circle cx="13.5" cy="14.5" r="2.6" fill="#FFFFFF" />
-          </svg>
+          <img id="footer-logo-img" class="brand-logo" src="./images/logo-mark.svg" alt="Meta Minds Logo" width="44" height="44" onerror="this.style.visibility='hidden'" />
           <span class="brand-text">
             <span id="footer-school-name" class="brand-name">Meta Minds</span>
-            <span id="footer-school-subtitle" class="brand-tagline">Primary School • Tirupati</span>
+            <span id="footer-school-subtitle" class="brand-tagline">English Medium • Tirupati</span>
           </span>
         </a>
         <p id="footer-summary" class="footer-summary">
-          A warm, joyful, and safe State Board primary school in Tirupati nurturing curious learners from Nursery to Class 5.
+          A warm, joyful, and safe English Medium AP State Board primary school in Tirupati nurturing curious learners from Nursery to Class 5.
         </p>
       </div>
 
       <div class="footer-col">
         <h4>Quick Links</h4>
         <ul class="footer-links">
+          <li><a href="#highlights">Campus Highlights</a></li>
           <li><a href="#notices">Notice Board</a></li>
           <li><a href="#about">About &amp; Academics</a></li>
-          <li><a href="#facilities">Facilities</a></li>
+          <li><a href="#timetable">Daily Timetable</a></li>
           <li><a href="#gallery">Photo Gallery</a></li>
-          <li><a href="#admissions">Admissions</a></li>
+          <li><a href="#admissions">Admissions &amp; Fees</a></li>
+          <li><a href="#faq">Parent FAQs</a></li>
           <li><a href="#contact">Contact &amp; Map</a></li>
         </ul>
       </div>
@@ -591,8 +850,9 @@
         <h4>School Timings</h4>
         <p class="footer-info"><strong id="footer-days">Monday to Saturday</strong></p>
         <p class="footer-info" id="footer-hours">9:00 AM – 4:00 PM</p>
-        <p class="footer-info footer-muted">Classes: Nursery to Class 5 (State Board)</p>
-        <p class="footer-info footer-muted">Location: Tirupati, Andhra Pradesh</p>
+        <p class="footer-info footer-muted">English Medium • Nursery to Class 5</p>
+        <p class="footer-info footer-muted">AP State Board (Telugu &amp; Hindi)</p>
+        <p class="footer-info footer-muted">Tirupati, Andhra Pradesh</p>
       </div>
     </div>
 
@@ -603,34 +863,91 @@
   </footer>
 
   <!-- Floating WhatsApp Quick Button -->
-  <a id="floating-whatsapp" class="floating-whatsapp" href="https://wa.me/919876543210?text=Hello%20Meta%20Minds!%20I%20would%20like%20to%20know%20more%20about%20admissions%20for%20Nursery%20to%20Class%205." target="_blank" rel="noopener noreferrer" aria-label="Chat with Meta Minds on WhatsApp">
+  <a id="floating-whatsapp" class="floating-whatsapp" href="https://wa.me/919876543210?text=Hello%20Meta%20Minds!%20I%20would%20like%20to%20know%20more%20about%202027%E2%80%9328%20English%20Medium%20admissions%20for%20Nursery%20to%20Class%205." target="_blank" rel="noopener noreferrer" aria-label="Chat with Meta Minds on WhatsApp">
     <svg viewBox="0 0 24 24" width="28" height="28" fill="currentColor" aria-hidden="true">
       <path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.39-1.48-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.21 3.07.15.2 2.1 3.2 5.08 4.49.71.3 1.26.49 1.69.62.71.23 1.36.2 1.87.12.57-.08 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35zM12.05 21.79h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.13 1.03 6.99 2.9a9.83 9.83 0 0 1 2.9 7c0 5.45-4.44 9.88-9.9 9.88zm8.41-18.3A11.82 11.82 0 0 0 12.05 0C5.49 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.88 11.88 0 0 0 5.68 1.45h.01c6.55 0 11.89-5.34 11.89-11.9 0-3.17-1.24-6.16-3.48-8.41z" />
     </svg>
   </a>
 
+  <!-- In-Page Fee Structure Liquid-Glass Modal (NO Google Sheets link) -->
+  <div id="fee-modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="fee-modal-title" hidden>
+    <div class="modal-backdrop" data-close-fee-modal></div>
+    <div class="modal-dialog glass-modal">
+      <div class="modal-header">
+        <div>
+          <span id="fee-disclaimer-badge" class="disclaimer-badge">Illustrative Demo Figures — Final fees confirmed at the school office</span>
+          <h2 id="fee-modal-title">Fee Structure (2027–28)</h2>
+        </div>
+        <button id="fee-modal-close" class="icon-glass-btn modal-close" type="button" aria-label="Close fee structure">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12" /></svg>
+        </button>
+      </div>
+
+      <div class="modal-tabs" role="tablist" aria-label="Fee Structure Sections">
+        <button id="fee-tab-tuition" class="tab-btn is-active" type="button" role="tab" aria-selected="true" aria-controls="fee-panel-tuition">
+          Tuition &amp; Annual Fees (2027–28)
+        </button>
+        <button id="fee-tab-transport" class="tab-btn" type="button" role="tab" aria-selected="false" aria-controls="fee-panel-transport">
+          Transport &amp; Notes
+        </button>
+      </div>
+
+      <div class="modal-body">
+        <div id="fee-panel-tuition" role="tabpanel" aria-labelledby="fee-tab-tuition">
+          <div class="table-scroll">
+            <table class="fee-table">
+              <thead>
+                <tr>
+                  <th>Class</th>
+                  <th>Admission<br /><small>(One-Time)</small></th>
+                  <th>Annual Tuition</th>
+                  <th>3-Term Split<br /><small id="fee-term-sub">(Jun / Oct / Jan)</small></th>
+                  <th>Books &amp; Uniform</th>
+                  <th>Activity Fee</th>
+                  <th>Est. 1st Year Total</th>
+                </tr>
+              </thead>
+              <tbody id="fee-table-body"></tbody>
+            </table>
+          </div>
+          <p class="fee-table-hint">Scroll horizontally on smaller screens to see all columns.</p>
+        </div>
+
+        <div id="fee-panel-transport" role="tabpanel" aria-labelledby="fee-tab-transport" hidden>
+          <h3 id="transport-title" class="modal-subhead">Optional School Transport Slabs (Annual Estimate)</h3>
+          <div id="transport-slabs" class="transport-grid"></div>
+          <h3 class="modal-subhead">Important Fee &amp; Discount Notes</h3>
+          <ul id="fee-notes-list" class="fee-notes-list"></ul>
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <a id="modal-apply-btn" class="btn btn-primary btn-md" href="https://docs.google.com/forms/d/e/1FAIpQLSfExampleMetaMindsAdmissionForm/viewform" target="_blank" rel="noopener noreferrer">
+          Apply for Admission →
+        </a>
+        <a id="modal-whatsapp-btn" class="btn btn-whatsapp btn-md" href="https://wa.me/919876543210?text=Hello%20Meta%20Minds!%20I%20have%20a%20question%20about%20the%202027-28%20fee%20structure." target="_blank" rel="noopener noreferrer">
+          Ask on WhatsApp
+        </a>
+      </div>
+    </div>
+  </div>
+
   <!-- Gallery Lightbox Modal -->
-  <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="Gallery photo viewer" hidden>
-    <div class="lightbox-backdrop" data-close-lightbox></div>
+  <div id="lightbox" class="modal lightbox" role="dialog" aria-modal="true" aria-label="Gallery photo viewer" hidden>
+    <div class="modal-backdrop" data-close-lightbox></div>
     <div class="lightbox-dialog">
       <button id="lightbox-close" class="lightbox-btn lightbox-close" type="button" aria-label="Close photo viewer">
-        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
-          <path d="M18 6L6 18M6 6l12 12" />
-        </svg>
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12" /></svg>
       </button>
       <button id="lightbox-prev" class="lightbox-btn lightbox-prev" type="button" aria-label="Previous photo">
-        <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M15 18l-6-6 6-6" />
-        </svg>
+        <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6" /></svg>
       </button>
-      <figure class="lightbox-figure">
+      <figure class="lightbox-figure glass-modal">
         <img id="lightbox-img" src="" alt="" />
         <figcaption id="lightbox-caption"></figcaption>
       </figure>
       <button id="lightbox-next" class="lightbox-btn lightbox-next" type="button" aria-label="Next photo">
-        <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M9 18l6-6-6-6" />
-        </svg>
+        <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6" /></svg>
       </button>
     </div>
   </div>

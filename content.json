@@ -1,26 +1,33 @@
 {
   "schoolName": "Meta Minds",
-  "taglineShort": "Primary School • Tirupati",
+  "taglineShort": "English Medium • Tirupati",
+  "theme": {
+    "palette": "sunshine",
+    "customPrimary": "",
+    "customSecondary": "",
+    "customAccent": ""
+  },
   "announcement": {
     "enabled": true,
     "label": "Admissions Open soon",
-    "text": "Enrollments are now open for Nursery to Class 5 (Academic Year 2026–27) — Limited seats per class!",
-    "linkText": "Apply Now",
+    "text": "Enrollments open for Academic Year 2027–28 — English Medium • Nursery to Class 5 (Limited seats per class)!",
+    "linkText": "See Admissions",
     "linkUrl": "#admissions"
   },
   "hero": {
-    "badge": "Nursery to Class 5 • State Board",
+    "badge": "English Medium • AP State Board • Nursery to Class 5",
     "heading": "Meta Minds",
     "tagline": "Where Curious Little Minds Grow Bright, Confident & Happy.",
-    "subtext": "A warm, joyful, and safe new primary school in Tirupati blending strong State Board foundations with playful discovery and caring mentorship.",
-    "image": "images/hero-learning.jpg",
+    "subtext": "A warm, joyful, and safe English Medium primary school in Tirupati blending strong Andhra Pradesh State Board foundations with Telugu & Hindi, playful discovery, and caring mentorship.",
+    "image": "./images/hero-learning.jpg",
     "imageAlt": "Smiling young children learning together with their teacher in a bright Meta Minds classroom",
     "primaryButtonText": "Apply for Admission",
     "secondaryButtonText": "Chat on WhatsApp",
+    "feeButtonText": "View Fee Structure",
     "quickStats": [
       {
         "title": "Nursery – Class 5",
-        "subtitle": "State Board Curriculum"
+        "subtitle": "English Medium • State Board"
       },
       {
         "title": "9:00 AM – 4:00 PM",
@@ -32,51 +39,134 @@
       }
     ]
   },
+  "slideshow": {
+    "heading": "Campus Highlights",
+    "subtitle": "Swipe through bright classrooms, safe play zones, interactive lessons, and joyful moments at Meta Minds.",
+    "slides": [
+      {
+        "image": "./images/hero-learning.jpg",
+        "alt": "Happy young Indian students exploring wooden blocks and picture books with their teacher",
+        "caption": "Joyful Hands-On Learning Every Morning"
+      },
+      {
+        "image": "./images/gallery-classroom.jpg",
+        "alt": "Sunlit primary classroom with rounded wooden tables and sky-blue and sunshine-yellow chairs",
+        "caption": "Bright, Child-Safe English Medium Classrooms"
+      },
+      {
+        "image": "./images/gallery-smart-board.jpg",
+        "alt": "Teacher guiding engaged primary school students beside an interactive digital smart board",
+        "caption": "Interactive Smart Board Sessions"
+      },
+      {
+        "image": "./images/gallery-play-area.jpg",
+        "alt": "Dedicated outdoor primary school play area with soft green turf, slide, and swings",
+        "caption": "Shaded & Safe Outdoor Play Area"
+      },
+      {
+        "image": "./images/gallery-art-activities.jpg",
+        "alt": "Young children painting with watercolors and doing colorful paper craft activities",
+        "caption": "Creative Art, Craft & Expression Time"
+      },
+      {
+        "image": "./images/gallery-campus.jpg",
+        "alt": "Exterior view of the Meta Minds primary school campus in Tirupati with green hills behind",
+        "caption": "Welcoming Tirupati Campus"
+      }
+    ]
+  },
   "noticeBoard": {
     "heading": "Notice Board & Updates",
-    "subtitle": "Stay up to date with our latest school dates, campus tours, and admission announcements.",
+    "subtitle": "Stay up to date with our latest school dates, campus tours, and 2027–28 admission announcements.",
     "notices": [
       {
         "date": "22 Dec 2026",
-        "category": "Admissions",
-        "title": "Admissions Open for 2026–27 Academic Year",
-        "description": "Applications are now open for Nursery, LKG, UKG, and Classes 1 to 5. Submit your interest online or visit our school office."
+        "tag": "Admissions",
+        "title": "Admissions Open for 2027–28 Academic Year",
+        "summary": "English Medium applications are now open for Nursery, LKG, UKG, and Classes 1 to 5 under the AP State Board curriculum.",
+        "actionLabel": "Submit Inquiry Form",
+        "actionUrl": "https://docs.google.com/forms/d/e/1FAIpQLSfExampleMetaMindsAdmissionForm/viewform"
       },
       {
-        "date": "05 Jan 2027",
-        "category": "Event",
+        "date": "09 Jan 2027",
+        "tag": "Event",
         "title": "Parent Campus Walk-Through & Open House",
-        "description": "Meet our caring teachers, explore the smart classrooms and play area, and learn about our daily routine between 10:00 AM and 1:00 PM."
+        "summary": "Meet our caring teachers, tour the smart classrooms and play area, and review daily routines from 10:00 AM to 1:00 PM.",
+        "actionLabel": "Book a Visit on WhatsApp",
+        "actionUrl": "https://wa.me/919876543210?text=Hello%20Meta%20Minds!%20I%20would%20like%20to%20book%20a%20campus%20visit%20for%20the%202027-28%20academic%20year."
       },
       {
-        "date": "18 Jan 2027",
-        "category": "Update",
-        "title": "Founding Batch Early Inquiry Window",
-        "description": "Parents inquiring early receive priority scheduling for friendly student interactions and seat confirmation."
+        "date": "25 Jan 2027",
+        "tag": "Update",
+        "title": "Fee Structure & Age Eligibility Published",
+        "summary": "Check illustrative 2027–28 tuition details and instantly verify your child's eligible class using our new online tools.",
+        "actionLabel": "View Admissions Tools",
+        "actionUrl": "#admissions"
       }
     ]
   },
   "about": {
     "eyebrow": "About Meta Minds",
     "heading": "A Caring Beginning for Lifelong Learning",
-    "description": "Meta Minds is a newly established primary school in Tirupati created with one simple promise: every child deserves to feel safe, noticed, and excited to walk into school every morning.",
-    "secondParagraph": "Following the Andhra Pradesh State Board curriculum from Nursery through Class 5, we combine strong reading, writing, and numeracy foundations with storytelling, creative activities, hands-on smart learning, and everyday values.",
-    "curriculumBadge": "Andhra Pradesh State Board • Activity-Rich Primary Learning",
+    "description": "Meta Minds is a newly established English Medium primary school in Tirupati created with one simple promise: every child deserves to feel safe, noticed, and excited to walk into school every morning.",
+    "secondParagraph": "Following the Andhra Pradesh State Board curriculum from Nursery through Class 5, we build strong English communication, reading, writing, and numeracy foundations alongside Telugu & Hindi language learning, storytelling, smart visuals, creative activities, and everyday values.",
+    "curriculumBadge": "English Medium • Andhra Pradesh State Board • Telugu & Hindi Taught",
     "programs": [
       {
         "title": "Early Years",
         "grades": "Nursery, LKG & UKG",
-        "description": "Play-based phonics, early numbers, rhymes, motor skills, and gentle social confidence in a cozy, joyful setting."
+        "description": "Play-based English phonics, early numbers, rhymes, motor skills, gentle Telugu introductions, and happy social confidence."
       },
       {
         "title": "Foundational Primary",
         "grades": "Classes 1 & 2",
-        "description": "Building fluent reading, expressive language, core mathematics, curiosity about nature, and happy classroom habits."
+        "description": "Fluent English reading and speaking, core math, structured Telugu & Hindi basics, curiosity about nature, and joyful habits."
       },
       {
         "title": "Upper Primary",
         "grades": "Classes 3, 4 & 5",
-        "description": "Strong State Board concepts across subjects, smart board visuals, creative projects, teamwork, and clear communication."
+        "description": "Strong AP State Board concepts across English, Telugu, Hindi, Math & EVS with smart board visuals, teamwork, and projects."
+      }
+    ]
+  },
+  "founder": {
+    "eyebrow": "Welcome Message",
+    "heading": "From the Founder & Principal's Desk",
+    "portrait": "./images/founder-portrait.svg",
+    "portraitAlt": "Warm portrait of the Founder and Principal of Meta Minds Primary School",
+    "name": "Mrs. Lakshmi Devi (Placeholder Name)",
+    "role": "Founder & Principal, Meta Minds Primary School",
+    "quote": "Every child blooms best when warmth comes first and curiosity is welcomed.",
+    "message": "As a parent and educator, I know choosing your child's first school is a deeply personal decision. At Meta Minds, we built a calm, sunlit campus where English Medium excellence meets strong Telugu & Hindi roots, caring attention, and joyful discovery—so your little one grows confident, kind, and truly eager to learn every single day."
+  },
+  "safety": {
+    "heading": "Safety & Caregiver Standards",
+    "subtitle": "Thoughtful everyday safeguards designed for your child's comfort and your complete peace of mind.",
+    "items": [
+      {
+        "icon": "cctv",
+        "title": "CCTV-Monitored Zones",
+        "detail": "Gates, corridors & common spaces"
+      },
+      {
+        "icon": "ratio",
+        "title": "Small Class Ratio",
+        "detail": "Personal attention for every child"
+      },
+      {
+        "icon": "firstaid",
+        "title": "First-Aid Readiness",
+        "detail": "Trained staff & equipped care kit"
+      },
+      {
+        "icon": "verified",
+        "title": "Verified Caring Staff",
+        "detail": "Background-checked educators & helpers"
+      },
+      {
+        "icon": "pickup",
+        "title": "Secure Pick-Up Protocol",
+        "detail": "Authorized parent ID verification"
       }
     ]
   },
@@ -111,40 +201,111 @@
       }
     ]
   },
+  "timetable": {
+    "heading": "Daily School Timetable",
+    "subtitle": "A balanced 9:00 AM – 4:00 PM rhythm (Monday to Saturday) blending strong academics, movement, creativity, and rest.",
+    "tabs": [
+      {
+        "id": "early",
+        "label": "Nursery – UKG",
+        "note": "Gentle play-first pace with extra snack breaks, rhymes, motor skills, and story time.",
+        "rows": [
+          { "time": "9:00 – 9:20 AM", "subject": "Morning Welcome & Prayer Assembly", "type": "Assembly" },
+          { "time": "9:20 – 10:15 AM", "subject": "Circle Time, Phonics & English Rhymes", "type": "Academics" },
+          { "time": "10:15 – 10:35 AM", "subject": "Short Fruit Snack & Water Break", "type": "Break / Lunch" },
+          { "time": "10:35 – 11:30 AM", "subject": "Numbers, Shapes & Hands-On Sorting", "type": "Academics" },
+          { "time": "11:30 – 12:15 PM", "subject": "Outdoor Play & Motor Games", "type": "Activity / Play" },
+          { "time": "12:15 – 1:00 PM", "subject": "Lunch Break & Quiet Reset", "type": "Break / Lunch" },
+          { "time": "1:00 – 1:50 PM", "subject": "Art, Craft, Clay & Music Time", "type": "Activity / Play" },
+          { "time": "1:50 – 2:45 PM", "subject": "Storytelling, Telugu Songs & Picture Talk", "type": "Academics" },
+          { "time": "2:45 – 3:05 PM", "subject": "Afternoon Break", "type": "Break / Lunch" },
+          { "time": "3:05 – 4:00 PM", "subject": "Smart Board Fun & Supervised Dismissal", "type": "Activity / Play" }
+        ]
+      },
+      {
+        "id": "primary-low",
+        "label": "Classes 1 & 2",
+        "note": "Foundational AP State Board literacy and numeracy with active breaks and visual smart lessons.",
+        "rows": [
+          { "time": "9:00 – 9:25 AM", "subject": "Morning Assembly, Thought & Values", "type": "Assembly" },
+          { "time": "9:25 – 10:20 AM", "subject": "English Reading, Phonics & Writing", "type": "Academics" },
+          { "time": "10:20 – 10:40 AM", "subject": "Morning Snack & Water Break", "type": "Break / Lunch" },
+          { "time": "10:40 – 11:35 AM", "subject": "Mathematics & Mental Puzzles", "type": "Academics" },
+          { "time": "11:35 – 12:25 PM", "subject": "Telugu Language & Oral Expression", "type": "Academics" },
+          { "time": "12:25 – 1:10 PM", "subject": "Lunch Break", "type": "Break / Lunch" },
+          { "time": "1:10 – 2:00 PM", "subject": "EVS (Nature & Surroundings) + Smart Board", "type": "Academics" },
+          { "time": "2:00 – 2:45 PM", "subject": "Hindi Basics / Reading Corner", "type": "Academics" },
+          { "time": "2:45 – 3:00 PM", "subject": "Short Rest & Water Break", "type": "Break / Lunch" },
+          { "time": "3:00 – 4:00 PM", "subject": "Games, Art & Diary Wrap-Up", "type": "Activity / Play" }
+        ]
+      },
+      {
+        "id": "primary-high",
+        "label": "Classes 3 – 5",
+        "note": "Structured English Medium AP State Board learning preparing confident, curious learners.",
+        "rows": [
+          { "time": "9:00 – 9:25 AM", "subject": "Morning Assembly & Current Affairs", "type": "Assembly" },
+          { "time": "9:25 – 10:15 AM", "subject": "English Grammar & Comprehension", "type": "Academics" },
+          { "time": "10:15 – 10:30 AM", "subject": "Short Break & Water", "type": "Break / Lunch" },
+          { "time": "10:30 – 11:25 AM", "subject": "Mathematics & Problem Solving", "type": "Academics" },
+          { "time": "11:25 – 12:20 PM", "subject": "Science / EVS with Smart Board Visuals", "type": "Academics" },
+          { "time": "12:20 – 1:05 PM", "subject": "Lunch Break", "type": "Break / Lunch" },
+          { "time": "1:05 – 1:55 PM", "subject": "Telugu Literature & Writing", "type": "Academics" },
+          { "time": "1:55 – 2:45 PM", "subject": "Hindi Language & Conversation", "type": "Academics" },
+          { "time": "2:45 – 3:00 PM", "subject": "Afternoon Break", "type": "Break / Lunch" },
+          { "time": "3:00 – 4:00 PM", "subject": "Sports, Library, Projects & Revision", "type": "Activity / Play" }
+        ]
+      }
+    ]
+  },
   "gallery": {
     "heading": "Campus & Activities Gallery",
     "subtitle": "Take a peek inside our cheerful learning rooms, play spaces, and joyful school moments.",
     "items": [
       {
-        "image": "images/gallery-classroom.jpg",
+        "image": "./images/gallery-classroom.jpg",
         "caption": "Bright & Cheerful Classrooms",
         "alt": "Sunlit primary school classroom with rounded wooden desks and colorful yellow and blue chairs"
       },
       {
-        "image": "images/gallery-play-area.jpg",
+        "image": "./images/gallery-play-area.jpg",
         "caption": "Safe Dedicated Play Area",
         "alt": "Safe outdoor school play area with soft green turf, slide, and swings under a shaded canopy"
       },
       {
-        "image": "images/gallery-art-activities.jpg",
+        "image": "./images/gallery-art-activities.jpg",
         "caption": "Creative Art & Craft Activities",
         "alt": "Young children happily painting and crafting colorful art projects with their teacher"
       },
       {
-        "image": "images/gallery-smart-board.jpg",
+        "image": "./images/gallery-smart-board.jpg",
         "caption": "Interactive Smart Board Learning",
         "alt": "Smiling teacher presenting colorful lessons on an interactive digital smart board to engaged students"
       },
       {
-        "image": "images/gallery-reading-corner.jpg",
+        "image": "./images/gallery-reading-corner.jpg",
         "caption": "Cozy Story & Reading Corner",
         "alt": "Warm reading corner with low bookshelves, picture books, soft cushions, and a circular rug"
       },
       {
-        "image": "images/gallery-campus.jpg",
+        "image": "./images/gallery-campus.jpg",
         "caption": "Welcoming Tirupati Campus",
         "alt": "Exterior view of the clean Meta Minds school building with sunshine-yellow and sky-blue accents in Tirupati"
       }
+    ]
+  },
+  "calendar": {
+    "heading": "Academic Calendar & Key Dates (2027–28)",
+    "subtitle": "A quick look at key school reopening dates, celebrations, and declared AP holidays. Dates are subject to final State calendar updates.",
+    "items": [
+      { "date": "12 Jun 2027", "title": "School Reopening — Academic Year 2027–28", "type": "School Date" },
+      { "date": "15 Aug 2027", "title": "Independence Day Celebration", "type": "Celebration" },
+      { "date": "05 Sep 2027", "title": "Teachers' Day Activities", "type": "Event" },
+      { "date": "Oct 2027", "title": "Dasara / Dussehra Holidays (Term 1 Break)", "type": "Holiday" },
+      { "date": "14 Nov 2027", "title": "Children's Day & Annual Fun Fair", "type": "Celebration" },
+      { "date": "Jan 2028", "title": "Sankranti Festival Holidays", "type": "Holiday" },
+      { "date": "26 Jan 2028", "title": "Republic Day Celebration", "type": "Celebration" },
+      { "date": "Apr 2028", "title": "Annual Day & Summer Vacation Begins", "type": "School Date" }
     ]
   },
   "timings": {
@@ -153,11 +314,46 @@
     "officeHours": "9:00 AM – 3:30 PM (Monday to Saturday)",
     "note": "Closed on Sundays and declared State Government public holidays."
   },
+  "feeStructure": {
+    "modalTitle": "Fee Structure (2027–28)",
+    "disclaimer": "Illustrative Demo Figures — Final fees confirmed at the school office",
+    "currencySymbol": "₹",
+    "termLabels": "Term 1 (Jun) / Term 2 (Oct) / Term 3 (Jan)",
+    "tuitionRows": [
+      { "grade": "Nursery", "admissionFee": 5000, "annualTuition": 18000, "booksUniform": 4500, "activityFee": 1500 },
+      { "grade": "LKG", "admissionFee": 5000, "annualTuition": 21000, "booksUniform": 5000, "activityFee": 1800 },
+      { "grade": "UKG", "admissionFee": 5000, "annualTuition": 22500, "booksUniform": 5200, "activityFee": 2000 },
+      { "grade": "Class 1", "admissionFee": 6000, "annualTuition": 25500, "booksUniform": 5800, "activityFee": 2200 },
+      { "grade": "Class 2", "admissionFee": 6000, "annualTuition": 27000, "booksUniform": 6000, "activityFee": 2200 },
+      { "grade": "Class 3", "admissionFee": 6000, "annualTuition": 28500, "booksUniform": 6400, "activityFee": 2500 },
+      { "grade": "Class 4", "admissionFee": 6000, "annualTuition": 30000, "booksUniform": 6600, "activityFee": 2500 },
+      { "grade": "Class 5", "admissionFee": 6000, "annualTuition": 31500, "booksUniform": 6800, "activityFee": 2500 }
+    ],
+    "transportTitle": "Optional School Transport Slabs (Annual Estimate)",
+    "transportSlabs": [
+      { "distance": "0 – 3 km radius", "monthly": "₹900 / month", "annual": "₹9,000 (10 months)" },
+      { "distance": "3 – 6 km radius", "monthly": "₹1,200 / month", "annual": "₹12,000 (10 months)" },
+      { "distance": "6 – 10 km radius", "monthly": "₹1,500 / month", "annual": "₹15,000 (10 months)" }
+    ],
+    "notes": [
+      "Tuition fee is payable comfortably in 3 equal terms: June, October, and January.",
+      "Sibling Concession: 10% waiver on Annual Tuition Fee for the second child enrolled together.",
+      "One-time Admission Fee applies only to new enrollments in the joining year.",
+      "Books, workbooks, and uniforms are estimated amounts and confirmed at the school office before reopening."
+    ]
+  },
+  "ageCalculator": {
+    "heading": "Check Eligible Class (2027–28)",
+    "subtitle": "Select your child's Date of Birth to instantly see the suggested class for the 2027–28 academic year.",
+    "cutoffDate": "2027-03-31",
+    "cutoffNote": "Note: Age guidelines shown above are indicative. Please confirm final Andhra Pradesh State Board age-cutoff rules at the school office."
+  },
   "admissions": {
     "heading": "Admissions & School Timings",
-    "subtitle": "Joining the Meta Minds family is simple, friendly, and transparent. Start your child's application online in under two minutes.",
-    "badge": "Now Enrolling • Nursery to Class 5",
+    "subtitle": "Joining the Meta Minds family for 2027–28 is simple, friendly, and transparent. Start your child's application online in under two minutes.",
+    "badge": "Now Enrolling 2027–28 • English Medium",
     "ctaText": "Fill Admission Google Form",
+    "feeBtnText": "View Fee Structure",
     "steps": [
       {
         "title": "Submit Online Inquiry",
@@ -169,18 +365,48 @@
       },
       {
         "title": "Confirm Enrollment",
-        "description": "Complete simple documentation and welcome your child to Meta Minds for an exciting year ahead."
+        "description": "Complete simple documentation and welcome your child to Meta Minds for an exciting 2027–28 year ahead."
       }
     ],
-    "eligibilityNote": "Required documents at enrollment: Child's Birth Certificate, Aadhaar copy (if available), Passport-size photos, and previous school Transfer Certificate for Classes 1–5."
+    "eligibilityNote": "Required documents at enrollment: Child's Birth Certificate, Passport-size photographs, Address proof, and Transfer Certificate (for Classes 1–5)."
+  },
+  "faqs": {
+    "heading": "Frequently Asked Questions",
+    "subtitle": "Quick answers to the questions Tirupati parents ask us most often.",
+    "items": [
+      {
+        "question": "What medium of instruction and languages are taught?",
+        "answer": "Meta Minds is an English Medium school following the Andhra Pradesh State Board curriculum from Nursery to Class 5. Along with strong spoken and written English, children learn Telugu and Hindi in a supportive, age-appropriate way."
+      },
+      {
+        "question": "Is school transport available across Tirupati?",
+        "answer": "Yes, optional safe school van/bus routes are planned around nearby Tirupati residential areas (up to a 10 km radius). Final routes and stops are confirmed during admission based on family locations."
+      },
+      {
+        "question": "How are uniforms, books, and notebooks arranged?",
+        "answer": "A neat, breathable uniform set and curriculum-aligned textbooks/workbooks are coordinated through the school office ahead of the June reopening so parents don't have to run around multiple stores."
+      },
+      {
+        "question": "What is the daily snack and lunch routine?",
+        "answer": "Parents pack healthy home-cooked snacks and lunch in labeled boxes. Children enjoy a short fruit/water break in the morning and a supervised, cheerful lunch break around midday with clean purified RO water available all day."
+      },
+      {
+        "question": "How do you keep children safe inside the campus?",
+        "answer": "Entry gates, corridors, and common zones are CCTV-monitored. All teachers and support staff are verified, a stocked first-aid kit is always on hand, and children are released only to authorized parents or guardians."
+      },
+      {
+        "question": "How does the 3-term fee payment schedule work?",
+        "answer": "Annual tuition can be paid easily across three equal installments in June, October, and January. Click 'View Fee Structure' in the Admissions section to see illustrative 2027–28 estimates."
+      }
+    ]
   },
   "contact": {
     "heading": "Contact & Location",
-    "subtitle": "Have a question about classes, admissions, or school timings? Call us, drop a message on WhatsApp, or visit our campus in Tirupati.",
+    "subtitle": "Have a question about classes, 2027–28 admissions, or school timings? Call us, drop a message on WhatsApp, or visit our campus in Tirupati.",
     "phoneDisplay": "+91 98765 43210",
     "phoneHref": "+919876543210",
     "whatsappNumber": "919876543210",
-    "whatsappMessage": "Hello Meta Minds! I would like to know more about admissions for Nursery to Class 5.",
+    "whatsappMessage": "Hello Meta Minds! I would like to know more about 2027–28 English Medium admissions for Nursery to Class 5.",
     "email": "admissions@metamindsschool.example",
     "formUrl": "https://docs.google.com/forms/d/e/1FAIpQLSfExampleMetaMindsAdmissionForm/viewform",
     "addressLine1": "Plot No. 12, Near Main Road (Replace with Exact Landmark)",
@@ -189,7 +415,7 @@
     "mapDirectionsUrl": "https://www.google.com/maps/search/?api=1&query=Tirupati,+Andhra+Pradesh,+India"
   },
   "footer": {
-    "summary": "A warm, joyful, and safe State Board primary school in Tirupati nurturing curious learners from Nursery to Class 5.",
-    "copyright": "© 2026 Meta Minds Primary School, Tirupati. All rights reserved."
+    "summary": "A warm, joyful, and safe English Medium AP State Board primary school in Tirupati nurturing curious learners from Nursery to Class 5.",
+    "copyrightHolder": "Meta Minds Primary School, Tirupati. All rights reserved."
   }
 }

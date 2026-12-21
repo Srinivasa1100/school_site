@@ -18,9 +18,48 @@ content:
         required: true
 
       - name: taglineShort
-        label: Short Header/Logo Subtitle
+        label: Short Logo Subtitle
         type: string
-        description: Shown subtly under the school name in the navigation bar and footer.
+        description: Shown subtly under the school name in the navbar and footer.
+
+      - name: theme
+        label: Theme & Color Palette
+        type: object
+        fields:
+          - name: palette
+            label: Color Palette Preset
+            type: select
+            default: sunshine
+            description: Choose a cheerful color preset (includes both Light and Dark mode variants).
+            options:
+              values:
+                - sunshine
+                - ocean
+                - mint
+                - berry
+                - sunset
+                - forest
+          - name: customPrimary
+            label: Optional Custom Primary Hex (#RRGGBB)
+            type: string
+            description: 'Leave blank to use preset. Example: #FFB703'
+            pattern:
+              regex: '^$|^#[0-9A-Fa-f]{6}$'
+              message: 'Enter a valid 6-digit hex color like #FFB703 or leave blank.'
+          - name: customSecondary
+            label: Optional Custom Secondary Hex (#RRGGBB)
+            type: string
+            description: 'Leave blank to use preset. Example: #219EBC'
+            pattern:
+              regex: '^$|^#[0-9A-Fa-f]{6}$'
+              message: 'Enter a valid 6-digit hex color like #219EBC or leave blank.'
+          - name: customAccent
+            label: Optional Custom Accent Hex (#RRGGBB)
+            type: string
+            description: 'Leave blank to use preset. Example: #FF6B6B'
+            pattern:
+              regex: '^$|^#[0-9A-Fa-f]{6}$'
+              message: 'Enter a valid 6-digit hex color like #FF6B6B or leave blank.'
 
       - name: announcement
         label: Top Announcement Banner
@@ -36,15 +75,16 @@ content:
             description: 'Example: "Admissions Open" or "New"'
           - name: text
             label: Banner Message
-            type: string
+            type: text
             required: true
           - name: linkText
-            label: Button / Link Text
+            label: Banner Link Text
             type: string
+            description: 'Example: "See Admissions"'
           - name: linkUrl
-            label: Button / Link URL
+            label: Banner Link URL
             type: string
-            description: Use #admissions, #contact, or a full Google Form URL.
+            description: 'Use #admissions, #contact, or a full URL.'
 
       - name: hero
         label: Hero Section
@@ -53,7 +93,6 @@ content:
           - name: badge
             label: Highlight Badge
             type: string
-            description: 'Example: "Nursery to Class 5 • State Board"'
           - name: heading
             label: Main School Title
             type: string
@@ -63,32 +102,67 @@ content:
             type: text
             required: true
           - name: subtext
-            label: Short Supporting Line
+            label: Supporting Introduction
             type: text
           - name: image
             label: Hero Image
             type: image
           - name: imageAlt
-            label: Hero Image Description (Alt Text)
+            label: Hero Image Alt Text
             type: string
           - name: primaryButtonText
             label: Primary Button Text
             type: string
-            default: Apply for Admission
           - name: secondaryButtonText
             label: Secondary Button Text
             type: string
-            default: Chat on WhatsApp
+          - name: feeButtonText
+            label: Fee Structure Button Text
+            type: string
           - name: quickStats
             label: Hero Quick Highlights
             type: object
-            list: true
+            list:
+              collapsible:
+                collapsed: true
+                summary: '{title} — {subtitle}'
             fields:
               - name: title
                 label: Highlight Title
                 type: string
+                required: true
               - name: subtitle
                 label: Highlight Subtitle
+                type: string
+
+      - name: slideshow
+        label: Campus Highlights Slideshow
+        type: object
+        fields:
+          - name: heading
+            label: Section Heading
+            type: string
+          - name: subtitle
+            label: Section Subtitle
+            type: text
+          - name: slides
+            label: Slides
+            type: object
+            list:
+              collapsible:
+                collapsed: true
+                summary: '{index}. {caption}'
+            fields:
+              - name: image
+                label: Slide Image
+                type: image
+                required: true
+              - name: caption
+                label: Slide Caption
+                type: string
+                required: true
+              - name: alt
+                label: Image Alt Text
                 type: string
 
       - name: noticeBoard
@@ -102,16 +176,19 @@ content:
             label: Section Subtitle
             type: text
           - name: notices
-            label: Recent Notices & Dates
+            label: Notices & Dates
             type: object
-            list: true
+            list:
+              collapsible:
+                collapsed: true
+                summary: '{date} — {title}'
             fields:
               - name: date
                 label: Date Label
                 type: string
-                description: 'Example: "Dec 2026" or "15 Jan 2027"'
-              - name: category
-                label: Category Tag
+                required: true
+              - name: tag
+                label: Tag
                 type: select
                 options:
                   values:
@@ -124,13 +201,20 @@ content:
                 label: Notice Title
                 type: string
                 required: true
-              - name: description
-                label: Notice Details
+              - name: summary
+                label: Notice Summary
                 type: text
                 required: true
+              - name: actionLabel
+                label: Optional Action Button Text
+                type: string
+                description: 'Example: "Book a Visit on WhatsApp"'
+              - name: actionUrl
+                label: Optional Action Link URL
+                type: string
 
       - name: about
-        label: About & Academics
+        label: About, English Medium & Languages
         type: object
         fields:
           - name: eyebrow
@@ -140,28 +224,98 @@ content:
             label: Section Heading
             type: string
           - name: description
-            label: Main Introduction
+            label: First Paragraph
             type: text
           - name: secondParagraph
             label: Second Paragraph
             type: text
           - name: curriculumBadge
-            label: Curriculum Highlight
+            label: Curriculum & Languages Badge
             type: string
           - name: programs
             label: Academic Groups
             type: object
-            list: true
+            list:
+              collapsible:
+                collapsed: true
+                summary: '{title} ({grades})'
             fields:
               - name: title
                 label: Group Name
                 type: string
+                required: true
               - name: grades
                 label: Classes Covered
                 type: string
+                required: true
               - name: description
                 label: Description
                 type: text
+
+      - name: founder
+        label: Founder & Principal Welcome Note
+        type: object
+        fields:
+          - name: eyebrow
+            label: Small Label
+            type: string
+          - name: heading
+            label: Section Heading
+            type: string
+          - name: portrait
+            label: Portrait Image (Optional)
+            type: image
+          - name: portraitAlt
+            label: Portrait Alt Text
+            type: string
+          - name: name
+            label: Name
+            type: string
+          - name: role
+            label: Role / Title
+            type: string
+          - name: quote
+            label: Highlight Quote
+            type: string
+          - name: message
+            label: Welcome Message
+            type: text
+
+      - name: safety
+        label: Safety & Caregiver Credentials
+        type: object
+        fields:
+          - name: heading
+            label: Section Heading
+            type: string
+          - name: subtitle
+            label: Section Subtitle
+            type: text
+          - name: items
+            label: Trust Badges
+            type: object
+            list:
+              collapsible:
+                collapsed: true
+                summary: '{title}'
+            fields:
+              - name: icon
+                label: Icon
+                type: select
+                options:
+                  values:
+                    - cctv
+                    - ratio
+                    - firstaid
+                    - verified
+                    - pickup
+              - name: title
+                label: Credential Title
+                type: string
+                required: true
+              - name: detail
+                label: Short Detail
+                type: string
 
       - name: facilities
         label: Facilities & Highlights
@@ -176,7 +330,10 @@ content:
           - name: items
             label: Facility Cards
             type: object
-            list: true
+            list:
+              collapsible:
+                collapsed: true
+                summary: '{title}'
             fields:
               - name: icon
                 label: Icon Name
@@ -200,8 +357,63 @@ content:
                 type: text
                 required: true
 
+      - name: timetable
+        label: Daily Timetables
+        type: object
+        fields:
+          - name: heading
+            label: Section Heading
+            type: string
+          - name: subtitle
+            label: Section Subtitle
+            type: text
+          - name: tabs
+            label: Class Group Tabs
+            type: object
+            list:
+              collapsible:
+                collapsed: true
+                summary: '{label}'
+            fields:
+              - name: id
+                label: Tab ID (no spaces)
+                type: string
+                required: true
+              - name: label
+                label: Tab Label
+                type: string
+                required: true
+              - name: note
+                label: Short Note for Group
+                type: text
+              - name: rows
+                label: Daily Periods
+                type: object
+                list:
+                  collapsible:
+                    collapsed: true
+                    summary: '{time} — {subject}'
+                fields:
+                  - name: time
+                    label: Time Slot
+                    type: string
+                    required: true
+                  - name: subject
+                    label: Subject / Activity
+                    type: string
+                    required: true
+                  - name: type
+                    label: Badge Type
+                    type: select
+                    options:
+                      values:
+                        - Academics
+                        - Activity / Play
+                        - Break / Lunch
+                        - Assembly
+
       - name: gallery
-        label: Photo Gallery
+        label: Campus Photo Gallery
         type: object
         fields:
           - name: heading
@@ -213,7 +425,10 @@ content:
           - name: items
             label: Gallery Photos
             type: object
-            list: true
+            list:
+              collapsible:
+                collapsed: true
+                summary: '{index}. {caption}'
             fields:
               - name: image
                 label: Photo
@@ -224,8 +439,44 @@ content:
                 type: string
                 required: true
               - name: alt
-                label: Accessibility Description (Alt Text)
+                label: Image Alt Text
                 type: string
+
+      - name: calendar
+        label: Academic Calendar & Holidays
+        type: object
+        fields:
+          - name: heading
+            label: Section Heading
+            type: string
+          - name: subtitle
+            label: Section Subtitle
+            type: text
+          - name: items
+            label: Key Dates & Holidays
+            type: object
+            list:
+              collapsible:
+                collapsed: true
+                summary: '{date} — {title}'
+            fields:
+              - name: date
+                label: Date Label
+                type: string
+                required: true
+              - name: title
+                label: Event / Holiday Title
+                type: string
+                required: true
+              - name: type
+                label: Type
+                type: select
+                options:
+                  values:
+                    - School Date
+                    - Celebration
+                    - Event
+                    - Holiday
 
       - name: timings
         label: School Timings
@@ -234,18 +485,105 @@ content:
           - name: days
             label: School Days
             type: string
-            description: 'Example: "Monday to Saturday"'
           - name: hours
             label: School Hours
             type: string
-            description: 'Example: "9:00 AM – 4:00 PM"'
           - name: officeHours
             label: Admissions Office Hours
             type: string
-            description: 'Example: "9:00 AM – 3:30 PM (Mon – Sat)"'
           - name: note
-            label: Additional Timings Note
+            label: Additional Note
+            type: text
+
+      - name: feeStructure
+        label: Fee Structure Pop-up Modal
+        type: object
+        fields:
+          - name: modalTitle
+            label: Modal Title
             type: string
+          - name: disclaimer
+            label: Disclaimer Badge
+            type: string
+          - name: currencySymbol
+            label: Currency Symbol
+            type: string
+            default: '₹'
+          - name: termLabels
+            label: 3-Term Split Label
+            type: string
+          - name: tuitionRows
+            label: Tuition & Annual Fees (Nursery–Class 5)
+            type: object
+            list:
+              collapsible:
+                collapsed: true
+                summary: '{grade} — Annual Tuition: {annualTuition}'
+            fields:
+              - name: grade
+                label: Class / Grade
+                type: string
+                required: true
+              - name: admissionFee
+                label: One-Time Admission Fee
+                type: number
+                required: true
+              - name: annualTuition
+                label: Annual Tuition Fee
+                type: number
+                required: true
+              - name: booksUniform
+                label: Books & Uniform Estimate
+                type: number
+                required: true
+              - name: activityFee
+                label: Annual Activity Fee
+                type: number
+                required: true
+          - name: transportTitle
+            label: Transport Section Title
+            type: string
+          - name: transportSlabs
+            label: Transport Distance Slabs
+            type: object
+            list:
+              collapsible:
+                collapsed: true
+                summary: '{distance} — {monthly}'
+            fields:
+              - name: distance
+                label: Distance Radius
+                type: string
+                required: true
+              - name: monthly
+                label: Monthly Estimate
+                type: string
+                required: true
+              - name: annual
+                label: Annual Estimate
+                type: string
+          - name: notes
+            label: Fee & Discount Notes
+            type: string
+            list: true
+
+      - name: ageCalculator
+        label: Admission Age Calculator
+        type: object
+        fields:
+          - name: heading
+            label: Calculator Title
+            type: string
+          - name: subtitle
+            label: Short Instructions
+            type: text
+          - name: cutoffDate
+            label: Age Cutoff Date (YYYY-MM-DD)
+            type: string
+            description: 'Example: 2027-03-31'
+          - name: cutoffNote
+            label: Disclaimer Note
+            type: text
 
       - name: admissions
         label: Admissions Section
@@ -258,15 +596,21 @@ content:
             label: Section Subtitle
             type: text
           - name: badge
-            label: Admissions Status Badge
+            label: Status Badge
             type: string
           - name: ctaText
-            label: Form Button Text
+            label: Google Form Button Text
+            type: string
+          - name: feeBtnText
+            label: Fee Modal Button Text
             type: string
           - name: steps
             label: How to Apply Steps
             type: object
-            list: true
+            list:
+              collapsible:
+                collapsed: true
+                summary: '{index}. {title}'
             fields:
               - name: title
                 label: Step Title
@@ -277,8 +621,35 @@ content:
                 type: text
                 required: true
           - name: eligibilityNote
-            label: Classes & Documents Note
+            label: Required Documents Note
             type: text
+
+      - name: faqs
+        label: Parent FAQs
+        type: object
+        fields:
+          - name: heading
+            label: Section Heading
+            type: string
+          - name: subtitle
+            label: Section Subtitle
+            type: text
+          - name: items
+            label: FAQ Questions
+            type: object
+            list:
+              collapsible:
+                collapsed: true
+                summary: '{index}. {question}'
+            fields:
+              - name: question
+                label: Question
+                type: string
+                required: true
+              - name: answer
+                label: Answer
+                type: text
+                required: true
 
       - name: contact
         label: Contact & Location
@@ -295,22 +666,20 @@ content:
             type: string
             required: true
           - name: phoneHref
-            label: Phone Number (Dial Link, digits & +)
+            label: Phone Number (Dial Link)
             type: string
-            description: 'Example: "+919876543210"'
           - name: whatsappNumber
-            label: WhatsApp Number (Country code + digits, no + or spaces)
+            label: WhatsApp Number (Digits only with country code)
             type: string
-            description: 'Example: "919876543210"'
           - name: whatsappMessage
             label: Pre-filled WhatsApp Message
-            type: string
+            type: text
           - name: email
             label: School Email
             type: string
             required: true
           - name: formUrl
-            label: Google Form Admission Link
+            label: Admission Google Form URL
             type: string
             required: true
           - name: addressLine1
@@ -322,9 +691,8 @@ content:
           - name: mapEmbedUrl
             label: Google Maps Embed URL
             type: string
-            description: Paste only the src URL from Google Maps iframe embed code.
           - name: mapDirectionsUrl
-            label: Google Maps Directions Link
+            label: Google Maps Directions URL
             type: string
 
       - name: footer
@@ -334,6 +702,7 @@ content:
           - name: summary
             label: Short Footer Description
             type: text
-          - name: copyright
-            label: Copyright Text
+          - name: copyrightHolder
+            label: Copyright Text (Year auto-prepended)
             type: string
+            description: 'Example: "Meta Minds Primary School, Tirupati. All rights reserved."'
