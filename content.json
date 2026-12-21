@@ -1,0 +1,195 @@
+{
+  "schoolName": "Meta Minds",
+  "taglineShort": "Primary School • Tirupati",
+  "announcement": {
+    "enabled": true,
+    "label": "Admissions Open",
+    "text": "Enrollments are now open for Nursery to Class 5 (Academic Year 2026–27) — Limited seats per class!",
+    "linkText": "Apply Now",
+    "linkUrl": "#admissions"
+  },
+  "hero": {
+    "badge": "Nursery to Class 5 • State Board",
+    "heading": "Meta Minds",
+    "tagline": "Where Curious Little Minds Grow Bright, Confident & Happy.",
+    "subtext": "A warm, joyful, and safe new primary school in Tirupati blending strong State Board foundations with playful discovery and caring mentorship.",
+    "image": "./images/hero-learning.jpg",
+    "imageAlt": "Smiling young children learning together with their teacher in a bright Meta Minds classroom",
+    "primaryButtonText": "Apply for Admission",
+    "secondaryButtonText": "Chat on WhatsApp",
+    "quickStats": [
+      {
+        "title": "Nursery – Class 5",
+        "subtitle": "State Board Curriculum"
+      },
+      {
+        "title": "9:00 AM – 4:00 PM",
+        "subtitle": "Monday to Saturday"
+      },
+      {
+        "title": "Tirupati, AP",
+        "subtitle": "Safe CCTV Campus"
+      }
+    ]
+  },
+  "noticeBoard": {
+    "heading": "Notice Board & Updates",
+    "subtitle": "Stay up to date with our latest school dates, campus tours, and admission announcements.",
+    "notices": [
+      {
+        "date": "22 Dec 2026",
+        "category": "Admissions",
+        "title": "Admissions Open for 2026–27 Academic Year",
+        "description": "Applications are now open for Nursery, LKG, UKG, and Classes 1 to 5. Submit your interest online or visit our school office."
+      },
+      {
+        "date": "05 Jan 2027",
+        "category": "Event",
+        "title": "Parent Campus Walk-Through & Open House",
+        "description": "Meet our caring teachers, explore the smart classrooms and play area, and learn about our daily routine between 10:00 AM and 1:00 PM."
+      },
+      {
+        "date": "18 Jan 2027",
+        "category": "Update",
+        "title": "Founding Batch Early Inquiry Window",
+        "description": "Parents inquiring early receive priority scheduling for friendly student interactions and seat confirmation."
+      }
+    ]
+  },
+  "about": {
+    "eyebrow": "About Meta Minds",
+    "heading": "A Caring Beginning for Lifelong Learning",
+    "description": "Meta Minds is a newly established primary school in Tirupati created with one simple promise: every child deserves to feel safe, noticed, and excited to walk into school every morning.",
+    "secondParagraph": "Following the Andhra Pradesh State Board curriculum from Nursery through Class 5, we combine strong reading, writing, and numeracy foundations with storytelling, creative activities, hands-on smart learning, and everyday values.",
+    "curriculumBadge": "Andhra Pradesh State Board • Activity-Rich Primary Learning",
+    "programs": [
+      {
+        "title": "Early Years",
+        "grades": "Nursery, LKG & UKG",
+        "description": "Play-based phonics, early numbers, rhymes, motor skills, and gentle social confidence in a cozy, joyful setting."
+      },
+      {
+        "title": "Foundational Primary",
+        "grades": "Classes 1 & 2",
+        "description": "Building fluent reading, expressive language, core mathematics, curiosity about nature, and happy classroom habits."
+      },
+      {
+        "title": "Upper Primary",
+        "grades": "Classes 3, 4 & 5",
+        "description": "Strong State Board concepts across subjects, smart board visuals, creative projects, teamwork, and clear communication."
+      }
+    ]
+  },
+  "facilities": {
+    "heading": "Facilities & Highlights",
+    "subtitle": "Thoughtfully designed spaces and caring people that help young learners thrive every day.",
+    "items": [
+      {
+        "icon": "cctv",
+        "title": "CCTV-Monitored Campus",
+        "description": "Round-the-clock camera coverage across entry gates, corridors, and common zones for complete peace of mind."
+      },
+      {
+        "icon": "playground",
+        "title": "Dedicated Play Area",
+        "description": "A clean, child-safe outdoor play zone that builds strength, balance, friendships, and joyful daily movement."
+      },
+      {
+        "icon": "teachers",
+        "title": "Experienced & Caring Teachers",
+        "description": "Warm, patient educators who give personal attention and celebrate every small milestone your child achieves."
+      },
+      {
+        "icon": "smartboard",
+        "title": "Smart Classrooms",
+        "description": "Interactive digital lessons paired with hands-on activities so State Board topics feel vivid and easy to remember."
+      },
+      {
+        "icon": "water",
+        "title": "Safe Drinking Water",
+        "description": "Clean, purified RO drinking water available at child-friendly stations throughout the school day."
+      }
+    ]
+  },
+  "gallery": {
+    "heading": "Campus & Activities Gallery",
+    "subtitle": "Take a peek inside our cheerful learning rooms, play spaces, and joyful school moments.",
+    "items": [
+      {
+        "image": "./images/gallery-classroom.jpg",
+        "caption": "Bright & Cheerful Classrooms",
+        "alt": "Sunlit primary school classroom with rounded wooden desks and colorful yellow and blue chairs"
+      },
+      {
+        "image": "./images/gallery-play-area.jpg",
+        "caption": "Safe Dedicated Play Area",
+        "alt": "Safe outdoor school play area with soft green turf, slide, and swings under a shaded canopy"
+      },
+      {
+        "image": "./images/gallery-art-activities.jpg",
+        "caption": "Creative Art & Craft Activities",
+        "alt": "Young children happily painting and crafting colorful art projects with their teacher"
+      },
+      {
+        "image": "./images/gallery-smart-board.jpg",
+        "caption": "Interactive Smart Board Learning",
+        "alt": "Smiling teacher presenting colorful lessons on an interactive digital smart board to engaged students"
+      },
+      {
+        "image": "./images/gallery-reading-corner.jpg",
+        "caption": "Cozy Story & Reading Corner",
+        "alt": "Warm reading corner with low bookshelves, picture books, soft cushions, and a circular rug"
+      },
+      {
+        "image": "./images/gallery-campus.jpg",
+        "caption": "Welcoming Tirupati Campus",
+        "alt": "Exterior view of the clean Meta Minds school building with sunshine-yellow and sky-blue accents in Tirupati"
+      }
+    ]
+  },
+  "timings": {
+    "days": "Monday to Saturday",
+    "hours": "9:00 AM – 4:00 PM",
+    "officeHours": "9:00 AM – 3:30 PM (Monday to Saturday)",
+    "note": "Closed on Sundays and declared State Government public holidays."
+  },
+  "admissions": {
+    "heading": "Admissions & School Timings",
+    "subtitle": "Joining the Meta Minds family is simple, friendly, and transparent. Start your child's application online in under two minutes.",
+    "badge": "Now Enrolling • Nursery to Class 5",
+    "ctaText": "Fill Admission Google Form",
+    "steps": [
+      {
+        "title": "Submit Online Inquiry",
+        "description": "Click the button below to share basic student and parent details through our quick Google Form."
+      },
+      {
+        "title": "Campus Visit & Friendly Chat",
+        "description": "Our admissions team calls to invite you for a relaxed tour of our classrooms, play area, and facilities."
+      },
+      {
+        "title": "Confirm Enrollment",
+        "description": "Complete simple documentation and welcome your child to Meta Minds for an exciting year ahead."
+      }
+    ],
+    "eligibilityNote": "Required documents at enrollment: Child's Birth Certificate, Aadhaar copy (if available), Passport-size photos, and previous school Transfer Certificate for Classes 1–5."
+  },
+  "contact": {
+    "heading": "Contact & Location",
+    "subtitle": "Have a question about classes, admissions, or school timings? Call us, drop a message on WhatsApp, or visit our campus in Tirupati.",
+    "phoneDisplay": "+91 98765 43210",
+    "phoneHref": "+919876543210",
+    "whatsappNumber": "919876543210",
+    "whatsappMessage": "Hello Meta Minds! I would like to know more about admissions for Nursery to Class 5.",
+    "email": "admissions@metamindsschool.example",
+    "formUrl": "https://docs.google.com/forms/d/e/1FAIpQLSfExampleMetaMindsAdmissionForm/viewform",
+    "addressLine1": "Plot No. 12, Near Main Road (Replace with Exact Landmark)",
+    "addressLine2": "Tirupati, Andhra Pradesh 517501",
+    "mapEmbedUrl": "https://maps.google.com/maps?q=Tirupati,%20Andhra%20Pradesh,%20India&t=&z=13&ie=UTF8&iwloc=&output=embed",
+    "mapDirectionsUrl": "https://www.google.com/maps/search/?api=1&query=Tirupati,+Andhra+Pradesh,+India"
+  },
+  "footer": {
+    "summary": "A warm, joyful, and safe State Board primary school in Tirupati nurturing curious learners from Nursery to Class 5.",
+    "copyright": "© 2026 Meta Minds Primary School, Tirupati. All rights reserved."
+  }
+}
