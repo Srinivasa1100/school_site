@@ -286,7 +286,7 @@ const FALLBACK_CONTENT = {
     modalTitle: 'Fee Structure (2027–28)',
     disclaimer: 'Illustrative Demo Figures — Final fees confirmed at the school office',
     currencySymbol: '₹',
-    termLabels: 'Term 1 (Jun) / Term 2 (Oct) / Term 3 (Jan)',
+    termLabels: 'Jun / Oct / Jan',
     tuitionRows: [
       { grade: 'Nursery', admissionFee: 5000, annualTuition: 18000, booksUniform: 4500, activityFee: 1500 },
       { grade: 'LKG', admissionFee: 5000, annualTuition: 21000, booksUniform: 5000, activityFee: 1800 },
@@ -641,7 +641,7 @@ function renderSlideshow(slideshowCfg) {
     const img = document.createElement('img');
     img.src = normalizeMediaPath(s.image);
     img.alt = s.alt || s.caption || 'Meta Minds campus highlight';
-    img.loading = idx === 0 ? 'eager' : 'lazy';
+    img.loading = 'eager';
     fig.appendChild(img);
     if (s.caption) fig.appendChild(createEl('figcaption', 'carousel-caption glass-caption', s.caption));
     track.appendChild(fig);
@@ -979,13 +979,31 @@ function openAdmissionModal(trigger) {
   }
   const backupLink = document.getElementById('adm-backup-form-link');
   if (backupLink) {
-    if (contact.formUrl && /^https?:\/\//i.test(contact.formUrl)) {
-      backupLink.href = contact.formUrl;
+    if (contact.formUrl && /^https?:\/\//i.test(contact.formUrl.trim())) {
+      backupLink.setAttribute('href', contact.formUrl.trim());
+      backupLink.setAttribute('target', '_blank');
+      backupLink.setAttribute('rel', 'noopener noreferrer');
       backupLink.hidden = false;
     } else {
+      backupLink.removeAttribute('href');
+      backupLink.removeAttribute('target');
+      backupLink.removeAttribute('rel');
       backupLink.hidden = true;
     }
   }
+
+  // Always reset to fresh empty form if reopening after a prior submission
+  const form = document.getElementById('admission-form');
+  const success = document.getElementById('adm-success');
+  const errBox = document.getElementById('adm-form-error');
+  const dobHint = document.getElementById('adm-dob-hint');
+  if (success && !success.hidden && form) {
+    form.reset();
+    if (dobHint) dobHint.textContent = '';
+    success.hidden = true;
+    form.hidden = false;
+  }
+  if (errBox) { errBox.hidden = true; errBox.textContent = ''; }
 
   modal.hidden = false;
   document.body.style.overflow = 'hidden';
@@ -1050,6 +1068,15 @@ function setupAdmissionModal() {
         errBox.textContent = 'Please complete Student Name, Date of Birth, Applying Class, Parent Name, and a valid 10-digit Phone Number.';
         errBox.hidden = false;
       }
+      return;
+    }
+    const dobCheck = suggestGradeForDob(data.dob);
+    if (dobCheck && dobCheck.error) {
+      if (errBox) {
+        errBox.textContent = dobCheck.error;
+        errBox.hidden = false;
+      }
+      document.getElementById('adm-dob')?.focus();
       return;
     }
 
@@ -1613,6 +1640,19 @@ function observeReveals() {
   els.forEach((el) => { if (!el.classList.contains('is-visible')) revealObserver.observe(el); });
 }
 
+function setupAnchorRevealFix() {
+  document.addEventListener('click', (e) => {
+    const link = e.target.closest('a[href^="#"]');
+    if (!link) return;
+    const id = link.getAttribute('href').slice(1);
+    if (!id || id === 'apply') return;
+    const target = document.getElementById(id);
+    if (!target) return;
+    target.querySelectorAll('.reveal').forEach((el) => el.classList.add('is-visible'));
+    if (target.classList.contains('reveal')) target.classList.add('is-visible');
+  });
+}
+
 async function loadSiteContent() {
   try {
     const res = await fetch('./content.json', { cache: 'no-store' });
@@ -1637,5 +1677,6 @@ document.addEventListener('DOMContentLoaded', () => {
   setupAdmissionModal();
   setupAgeCalculator();
   setupLightbox();
+  setupAnchorRevealFix();
   loadSiteContent();
 });
