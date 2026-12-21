@@ -1,18 +1,157 @@
 /* =========================================================
-   Meta Minds Primary School — Upgraded Interactive Script
+   Meta Minds Primary School — Interactive Script
    • Loads ./content.json (with full FALLBACK_CONTENT for file://)
-   • CMS Color Palettes (6 presets + optional custom hex overrides)
-   • System-aware Dark Mode + Sun/Moon Toggle (localStorage)
-   • Gemini-inspired 0.8s Splash Loader (once/session, reduced-motion safe)
-   • Swipeable Campus Highlights Carousel (5s auto-advance + pause)
-   • Tabbed Daily Timetable, Academic Calendar, Safety Strip, Founder Note
-   • In-Page Fee Structure Modal (auto-calculated ₹ totals, 2 tabs)
-   • Interactive Admission Age Calculator (editable cutoff date)
-   • Accessible Gallery Lightbox & Parent FAQ Accordion
+   • Gemini-Style Shimmer Loader on Images (No Initial Splash!)
+   • 6 CMS Color Palettes + Optional Hex Overrides + Dark Mode
+   • Swipeable Campus Highlights Carousel (5s auto-advance)
+   • 8 Separate Grade Weekly Timetable Tables (Nursery–Class 5)
+   • Real Downloads: Fee Sheet (CSV / PDF) & Timetables (CSV / PDF)
+   • In-Page Admission Form -> Private Google Sheet (Apps Script) + WhatsApp + CSV
+   • In-Page Fee Structure Modal (2 tabs, auto ₹ totals)
+   • Interactive Admission Age Calculator & FAQ Accordion
    ========================================================= */
 
 const VALID_PALETTES = ['sunshine', 'ocean', 'mint', 'berry', 'sunset', 'forest'];
 const HEX_REGEX = /^#[0-9A-Fa-f]{6}$/;
+
+const FALLBACK_TIMETABLE_GRADES = [
+  {
+    id: 'nursery',
+    label: 'Nursery',
+    note: 'Gentle play-based English Medium schedule with rhymes, sensory play, storytelling, extra snacks, and joyful routines.',
+    rows: [
+      { time: '9:00 – 9:20 AM', type: 'Assembly', mon: 'Welcome & Prayer', tue: 'Action Songs', wed: 'Welcome & Prayer', thu: 'Good Habits Talk', fri: 'Action Songs', sat: 'Cheerful Assembly' },
+      { time: '9:20 – 10:10 AM', type: 'Academics', mon: 'Circle Time & ABC', tue: 'English Rhymes', wed: 'Alphabet Tracing', thu: 'Picture Talk', fri: 'Phonics Sounds', sat: 'Story & Show-Tell' },
+      { time: '10:10 – 10:35 AM', type: 'Break', mon: 'Fruit Snack Break', tue: 'Fruit Snack Break', wed: 'Fruit Snack Break', thu: 'Fruit Snack Break', fri: 'Fruit Snack Break', sat: 'Fruit Snack Break' },
+      { time: '10:35 – 11:25 AM', type: 'Academics', mon: 'Shapes & Colors', tue: 'Counting 1–10', wed: 'Big / Small Play', thu: 'Number Rhymes', fri: 'Sorting Beads', sat: 'Puzzle Corner' },
+      { time: '11:25 – 12:15 PM', type: 'Activity', mon: 'Outdoor Play', tue: 'Music & Dance', wed: 'Outdoor Play', thu: 'Yoga Stretches', fri: 'Outdoor Play', sat: 'Fun Games' },
+      { time: '12:15 – 1:05 PM', type: 'Break', mon: 'Lunch & Quiet Time', tue: 'Lunch & Quiet Time', wed: 'Lunch & Quiet Time', thu: 'Lunch & Quiet Time', fri: 'Lunch & Quiet Time', sat: 'Lunch & Quiet Time' },
+      { time: '1:05 – 1:55 PM', type: 'Activity', mon: 'Clay Modeling', tue: 'Finger Painting', wed: 'Paper Tearing', thu: 'Crayon Coloring', fri: 'Craft Activity', sat: 'Puppet Show' },
+      { time: '1:55 – 2:45 PM', type: 'Language', mon: 'Telugu Oral Rhymes', tue: 'Story Corner', wed: 'Telugu Oral Words', thu: 'English Flashcards', fri: 'Story Corner', sat: 'Moral Story' },
+      { time: '2:45 – 3:05 PM', type: 'Break', mon: 'Snack & Water', tue: 'Snack & Water', wed: 'Snack & Water', thu: 'Snack & Water', fri: 'Snack & Water', sat: 'Snack & Water' },
+      { time: '3:05 – 4:00 PM', type: 'Activity', mon: 'Smart Board Videos', tue: 'Free Toy Play', wed: 'Smart Board Songs', thu: 'Blocks & Building', fri: 'Nature Walk', sat: 'Pack-Up & Games' },
+    ],
+  },
+  {
+    id: 'lkg',
+    label: 'LKG',
+    note: 'Building early English phonics, pre-writing strokes, numbers, and joyful Telugu oral vocabulary.',
+    rows: [
+      { time: '9:00 – 9:20 AM', type: 'Assembly', mon: 'Morning Assembly', tue: 'Rhyme & Rhythm', wed: 'Morning Assembly', thu: 'Good Manners', fri: 'Morning Assembly', sat: 'Talent Circle' },
+      { time: '9:20 – 10:15 AM', type: 'Academics', mon: 'English Phonics', tue: 'Letter Writing', wed: 'English Reading', thu: 'Rhymes & Speaking', fri: 'Sight Words', sat: 'English Fun Quiz' },
+      { time: '10:15 – 10:35 AM', type: 'Break', mon: 'Fruit & Water Break', tue: 'Fruit & Water Break', wed: 'Fruit & Water Break', thu: 'Fruit & Water Break', fri: 'Fruit & Water Break', sat: 'Fruit & Water Break' },
+      { time: '10:35 – 11:30 AM', type: 'Academics', mon: 'Numbers 1–50', tue: 'Shapes & Patterns', wed: 'Number Writing', thu: 'Counting Objects', fri: 'Math Games', sat: 'Number Puzzles' },
+      { time: '11:30 – 12:15 PM', type: 'Language', mon: 'Telugu Oral & Song', tue: 'Telugu Letters', wed: 'Telugu Oral & Song', thu: 'Hindi Oral Rhymes', fri: 'Telugu Words', sat: 'Reading Corner' },
+      { time: '12:15 – 1:05 PM', type: 'Break', mon: 'Lunch Break', tue: 'Lunch Break', wed: 'Lunch Break', thu: 'Lunch Break', fri: 'Lunch Break', sat: 'Lunch Break' },
+      { time: '1:05 – 1:55 PM', type: 'Academics', mon: 'My World (EVS)', tue: 'Animals & Birds', wed: 'Colors & Seasons', thu: 'Smart Board EVS', fri: 'Good Habits', sat: 'Nature Observation' },
+      { time: '1:55 – 2:45 PM', type: 'Activity', mon: 'Art & Coloring', tue: 'Outdoor Play', wed: 'Clay & Craft', thu: 'Outdoor Play', fri: 'Music & Dance', sat: 'Group Games' },
+      { time: '2:45 – 3:05 PM', type: 'Break', mon: 'Afternoon Break', tue: 'Afternoon Break', wed: 'Afternoon Break', thu: 'Afternoon Break', fri: 'Afternoon Break', sat: 'Afternoon Break' },
+      { time: '3:05 – 4:00 PM', type: 'Activity', mon: 'Storytelling', tue: 'Smart Board Fun', wed: 'Building Blocks', thu: 'Action Games', fri: 'Craft Showcase', sat: 'Weekly Recap' },
+    ],
+  },
+  {
+    id: 'ukg',
+    label: 'UKG',
+    note: 'Strong bridge from Early Years into Class 1 with reading fluency, simple addition, Telugu & introductory Hindi.',
+    rows: [
+      { time: '9:00 – 9:20 AM', type: 'Assembly', mon: 'Assembly & Pledge', tue: 'Thought of Day', wed: 'Assembly & Pledge', thu: 'Values Story', fri: 'Assembly & Pledge', sat: 'Show & Tell' },
+      { time: '9:20 – 10:15 AM', type: 'Academics', mon: 'English Phonics', tue: '3-Letter Words', wed: 'Sentence Reading', thu: 'Cursive Practice', fri: 'Dictation & Story', sat: 'Spoken English' },
+      { time: '10:15 – 10:35 AM', type: 'Break', mon: 'Snack Break', tue: 'Snack Break', wed: 'Snack Break', thu: 'Snack Break', fri: 'Snack Break', sat: 'Snack Break' },
+      { time: '10:35 – 11:30 AM', type: 'Academics', mon: 'Numbers 1–100', tue: 'Simple Addition', wed: 'Simple Subtraction', thu: 'Time & Coins', fri: 'Shapes & Sizes', sat: 'Math Worksheets' },
+      { time: '11:30 – 12:20 PM', type: 'Language', mon: 'Telugu Achulu', tue: 'Telugu Hallulu', wed: 'Hindi Swar Intro', thu: 'Telugu Reading', fri: 'Hindi Oral Words', sat: 'Library Stories' },
+      { time: '12:20 – 1:10 PM', type: 'Break', mon: 'Lunch Break', tue: 'Lunch Break', wed: 'Lunch Break', thu: 'Lunch Break', fri: 'Lunch Break', sat: 'Lunch Break' },
+      { time: '1:10 – 2:00 PM', type: 'Academics', mon: 'EVS: My Family', tue: 'EVS: Plants', wed: 'Smart Board Quiz', thu: 'EVS: Helpers', fri: 'EVS: Cleanliness', sat: 'Project Corner' },
+      { time: '2:00 – 2:45 PM', type: 'Activity', mon: 'Drawing & Craft', tue: 'Music & Dance', wed: 'Outdoor Play', thu: 'Yoga & Balance', fri: 'Origami Craft', sat: 'Team Play' },
+      { time: '2:45 – 3:05 PM', type: 'Break', mon: 'Water & Rest', tue: 'Water & Rest', wed: 'Water & Rest', thu: 'Water & Rest', fri: 'Water & Rest', sat: 'Water & Rest' },
+      { time: '3:05 – 4:00 PM', type: 'Activity', mon: 'Guided Play', tue: 'Flashcard Games', wed: 'Reading Circle', thu: 'Outdoor Sports', fri: 'Smart Board Story', sat: 'Diary & Revision' },
+    ],
+  },
+  {
+    id: 'class-1',
+    label: 'Class 1',
+    note: 'English Medium AP State Board foundation building fluent reading, writing, arithmetic, Telugu & Hindi basics.',
+    rows: [
+      { time: '9:00 – 9:25 AM', type: 'Assembly', mon: 'Prayer & News', tue: 'Prayer & Values', wed: 'Prayer & News', thu: 'English Poem', fri: 'Prayer & Values', sat: 'Student Assembly' },
+      { time: '9:25 – 10:15 AM', type: 'Academics', mon: 'English Literature', tue: 'English Grammar', wed: 'English Reading', thu: 'English Writing', fri: 'English Speaking', sat: 'Spellings & Quiz' },
+      { time: '10:15 – 10:35 AM', type: 'Break', mon: 'Morning Break', tue: 'Morning Break', wed: 'Morning Break', thu: 'Morning Break', fri: 'Morning Break', sat: 'Morning Break' },
+      { time: '10:35 – 11:25 AM', type: 'Academics', mon: 'Mathematics', tue: 'Mathematics', wed: 'Mental Math', thu: 'Mathematics', fri: 'Math Activity', sat: 'Number Lab' },
+      { time: '11:25 – 12:15 PM', type: 'Language', mon: 'Telugu', tue: 'Telugu', wed: 'Hindi', thu: 'Telugu', fri: 'Hindi', sat: 'Telugu Stories' },
+      { time: '12:15 – 1:05 PM', type: 'Break', mon: 'Lunch Break', tue: 'Lunch Break', wed: 'Lunch Break', thu: 'Lunch Break', fri: 'Lunch Break', sat: 'Lunch Break' },
+      { time: '1:05 – 1:55 PM', type: 'Academics', mon: 'EVS', tue: 'EVS (Smart Board)', wed: 'EVS', thu: 'EVS Activity', fri: 'General Knowledge', sat: 'Art & Craft' },
+      { time: '1:55 – 2:45 PM', type: 'Language', mon: 'Handwriting', tue: 'Hindi Basics', wed: 'Reading Corner', thu: 'Spoken English', fri: 'Library', sat: 'Music / Dance' },
+      { time: '2:45 – 3:00 PM', type: 'Break', mon: 'Water & Rest', tue: 'Water & Rest', wed: 'Water & Rest', thu: 'Water & Rest', fri: 'Water & Rest', sat: 'Water & Rest' },
+      { time: '3:00 – 4:00 PM', type: 'Activity', mon: 'Sports & Play', tue: 'Drawing & Craft', wed: 'Smart Board Fun', thu: 'Sports & Yoga', fri: 'Club Activities', sat: 'Weekly Revision' },
+    ],
+  },
+  {
+    id: 'class-2',
+    label: 'Class 2',
+    note: 'Strengthening comprehension, core math operations, AP State Board EVS, Telugu writing & Hindi conversation.',
+    rows: [
+      { time: '9:00 – 9:25 AM', type: 'Assembly', mon: 'Prayer & Pledge', tue: 'Prayer & Thought', wed: 'Prayer & News', thu: 'Telugu Song', fri: 'Prayer & Pledge', sat: 'Class Showcase' },
+      { time: '9:25 – 10:15 AM', type: 'Academics', mon: 'Mathematics', tue: 'Mathematics', wed: 'Mathematics', thu: 'Mental Math', fri: 'Mathematics', sat: 'Math Puzzles' },
+      { time: '10:15 – 10:35 AM', type: 'Break', mon: 'Morning Break', tue: 'Morning Break', wed: 'Morning Break', thu: 'Morning Break', fri: 'Morning Break', sat: 'Morning Break' },
+      { time: '10:35 – 11:25 AM', type: 'Academics', mon: 'English Prose', tue: 'English Grammar', wed: 'English Reading', thu: 'English Poem', fri: 'Spoken English', sat: 'Story Writing' },
+      { time: '11:25 – 12:15 PM', type: 'Language', mon: 'Telugu', tue: 'Hindi', wed: 'Telugu', thu: 'Hindi', fri: 'Telugu', sat: 'Hindi Rhymes' },
+      { time: '12:15 – 1:05 PM', type: 'Break', mon: 'Lunch Break', tue: 'Lunch Break', wed: 'Lunch Break', thu: 'Lunch Break', fri: 'Lunch Break', sat: 'Lunch Break' },
+      { time: '1:05 – 1:55 PM', type: 'Academics', mon: 'EVS', tue: 'EVS', wed: 'EVS (Smart Board)', thu: 'EVS Notebook', fri: 'GK & Values', sat: 'Science Fun' },
+      { time: '1:55 – 2:45 PM', type: 'Activity', mon: 'Computer Intro', tue: 'Art & Craft', wed: 'Reading Corner', thu: 'Music & Dance', fri: 'Handwriting', sat: 'Library' },
+      { time: '2:45 – 3:00 PM', type: 'Break', mon: 'Water & Rest', tue: 'Water & Rest', wed: 'Water & Rest', thu: 'Water & Rest', fri: 'Water & Rest', sat: 'Water & Rest' },
+      { time: '3:00 – 4:00 PM', type: 'Activity', mon: 'Outdoor Games', tue: 'Yoga & Drills', wed: 'Creative Club', thu: 'Outdoor Games', fri: 'Smart Board Quiz', sat: 'Revision & Diary' },
+    ],
+  },
+  {
+    id: 'class-3',
+    label: 'Class 3',
+    note: 'Concept-rich AP State Board subjects across English, Telugu, Hindi, Math, EVS & interactive Smart Board modules.',
+    rows: [
+      { time: '9:00 – 9:25 AM', type: 'Assembly', mon: 'Assembly & News', tue: 'Assembly & Values', wed: 'Assembly & News', thu: 'Quiz Morning', fri: 'Assembly & Pledge', sat: 'Talent Spot' },
+      { time: '9:25 – 10:15 AM', type: 'Academics', mon: 'English', tue: 'English Grammar', wed: 'English', thu: 'English Comp.', fri: 'English', sat: 'Reading & Debate' },
+      { time: '10:15 – 10:30 AM', type: 'Break', mon: 'Short Break', tue: 'Short Break', wed: 'Short Break', thu: 'Short Break', fri: 'Short Break', sat: 'Short Break' },
+      { time: '10:30 – 11:25 AM', type: 'Academics', mon: 'Mathematics', tue: 'Mathematics', wed: 'Mathematics', thu: 'Math Lab', fri: 'Mathematics', sat: 'Olympiad Math' },
+      { time: '11:25 – 12:20 PM', type: 'Academics', mon: 'EVS (Smart Board)', tue: 'EVS', wed: 'EVS', thu: 'EVS Project', fri: 'EVS', sat: 'GK & Current' },
+      { time: '12:20 – 1:05 PM', type: 'Break', mon: 'Lunch Break', tue: 'Lunch Break', wed: 'Lunch Break', thu: 'Lunch Break', fri: 'Lunch Break', sat: 'Lunch Break' },
+      { time: '1:05 – 1:55 PM', type: 'Language', mon: 'Telugu', tue: 'Telugu', wed: 'Telugu Grammar', thu: 'Telugu', fri: 'Telugu', sat: 'Telugu Reading' },
+      { time: '1:55 – 2:45 PM', type: 'Language', mon: 'Hindi', tue: 'Hindi', wed: 'Hindi', thu: 'Hindi', fri: 'Spoken English', sat: 'Art & Craft' },
+      { time: '2:45 – 3:00 PM', type: 'Break', mon: 'Afternoon Break', tue: 'Afternoon Break', wed: 'Afternoon Break', thu: 'Afternoon Break', fri: 'Afternoon Break', sat: 'Afternoon Break' },
+      { time: '3:00 – 4:00 PM', type: 'Activity', mon: 'Sports & PT', tue: 'Computer Basics', wed: 'Library', thu: 'Sports & Yoga', fri: 'Activity Club', sat: 'Weekly Revision' },
+    ],
+  },
+  {
+    id: 'class-4',
+    label: 'Class 4',
+    note: 'Deepening AP State Board problem-solving, Science/EVS experiments, fluent trilingual skills & teamwork.',
+    rows: [
+      { time: '9:00 – 9:25 AM', type: 'Assembly', mon: 'Assembly & News', tue: 'Values & Thought', wed: 'Assembly & News', thu: 'Science Fact', fri: 'Assembly & Pledge', sat: 'Open Stage' },
+      { time: '9:25 – 10:15 AM', type: 'Academics', mon: 'Mathematics', tue: 'Mathematics', wed: 'Mathematics', thu: 'Mathematics', fri: 'Math Practice', sat: 'Problem Lab' },
+      { time: '10:15 – 10:30 AM', type: 'Break', mon: 'Short Break', tue: 'Short Break', wed: 'Short Break', thu: 'Short Break', fri: 'Short Break', sat: 'Short Break' },
+      { time: '10:30 – 11:25 AM', type: 'Academics', mon: 'Science / EVS', tue: 'EVS (Smart Board)', wed: 'Science / EVS', thu: 'Science Activity', fri: 'Social Studies', sat: 'Map & Atlas Fun' },
+      { time: '11:25 – 12:20 PM', type: 'Academics', mon: 'English', tue: 'English Grammar', wed: 'English Reading', thu: 'English', fri: 'English Writing', sat: 'Spoken English' },
+      { time: '12:20 – 1:05 PM', type: 'Break', mon: 'Lunch Break', tue: 'Lunch Break', wed: 'Lunch Break', thu: 'Lunch Break', fri: 'Lunch Break', sat: 'Lunch Break' },
+      { time: '1:05 – 1:55 PM', type: 'Language', mon: 'Telugu', tue: 'Telugu Grammar', wed: 'Telugu', thu: 'Telugu', fri: 'Telugu', sat: 'Hindi Story' },
+      { time: '1:55 – 2:45 PM', type: 'Language', mon: 'Hindi', tue: 'Hindi', wed: 'Hindi Grammar', thu: 'Hindi', fri: 'GK & Quiz', sat: 'Art & Design' },
+      { time: '2:45 – 3:00 PM', type: 'Break', mon: 'Afternoon Break', tue: 'Afternoon Break', wed: 'Afternoon Break', thu: 'Afternoon Break', fri: 'Afternoon Break', sat: 'Afternoon Break' },
+      { time: '3:00 – 4:00 PM', type: 'Activity', mon: 'Computer Lab', tue: 'Sports & PT', wed: 'Library & Notes', thu: 'Music / Club', fri: 'Sports & Yoga', sat: 'Weekly Test Prep' },
+    ],
+  },
+  {
+    id: 'class-5',
+    label: 'Class 5',
+    note: 'Preparing confident English Medium scholars for upper school with strong AP State Board mastery and study skills.',
+    rows: [
+      { time: '9:00 – 9:25 AM', type: 'Assembly', mon: 'Assembly & News', tue: 'Values & Speech', wed: 'Assembly & News', thu: 'GK Spotlight', fri: 'Assembly & Pledge', sat: 'Student Forum' },
+      { time: '9:25 – 10:15 AM', type: 'Academics', mon: 'Mathematics', tue: 'Mathematics', wed: 'Mathematics', thu: 'Geometry / Lab', fri: 'Mathematics', sat: 'Math Reasoning' },
+      { time: '10:15 – 10:30 AM', type: 'Break', mon: 'Short Break', tue: 'Short Break', wed: 'Short Break', thu: 'Short Break', fri: 'Short Break', sat: 'Short Break' },
+      { time: '10:30 – 11:25 AM', type: 'Academics', mon: 'English Literature', tue: 'English Grammar', wed: 'Comprehension', thu: 'English Essay', fri: 'English', sat: 'Debate & Speech' },
+      { time: '11:25 – 12:20 PM', type: 'Academics', mon: 'Science / EVS', tue: 'Social / Map Work', wed: 'Smart Board Sci.', thu: 'Science / EVS', fri: 'Project Work', sat: 'GK & Current' },
+      { time: '12:20 – 1:05 PM', type: 'Break', mon: 'Lunch Break', tue: 'Lunch Break', wed: 'Lunch Break', thu: 'Lunch Break', fri: 'Lunch Break', sat: 'Lunch Break' },
+      { time: '1:05 – 1:55 PM', type: 'Language', mon: 'Telugu', tue: 'Telugu', wed: 'Telugu Grammar', thu: 'Telugu', fri: 'Telugu', sat: 'Telugu Essay' },
+      { time: '1:55 – 2:45 PM', type: 'Language', mon: 'Hindi', tue: 'Hindi Grammar', wed: 'Hindi', thu: 'Hindi', fri: 'Computer / Tech', sat: 'Art & Craft' },
+      { time: '2:45 – 3:00 PM', type: 'Break', mon: 'Afternoon Break', tue: 'Afternoon Break', wed: 'Afternoon Break', thu: 'Afternoon Break', fri: 'Afternoon Break', sat: 'Afternoon Break' },
+      { time: '3:00 – 4:00 PM', type: 'Activity', mon: 'Sports & PT', tue: 'Library & Study', wed: 'Sports & Yoga', thu: 'Science / Art Club', fri: 'Sports & Games', sat: 'Weekly Revision' },
+    ],
+  },
+];
 
 const FALLBACK_CONTENT = {
   schoolName: 'Meta Minds',
@@ -20,7 +159,7 @@ const FALLBACK_CONTENT = {
   theme: { palette: 'sunshine', customPrimary: '', customSecondary: '', customAccent: '' },
   announcement: {
     enabled: true,
-    label: 'Admissions Open',
+    label: 'Admissions Open soon',
     text: 'Enrollments open for Academic Year 2027–28 — English Medium • Nursery to Class 5 (Limited seats per class)!',
     linkText: 'See Admissions',
     linkUrl: '#admissions',
@@ -29,8 +168,7 @@ const FALLBACK_CONTENT = {
     badge: 'English Medium • AP State Board • Nursery to Class 5',
     heading: 'Meta Minds',
     tagline: 'Where Curious Little Minds Grow Bright, Confident & Happy.',
-    subtext:
-      'A warm, joyful, and safe English Medium primary school in Tirupati blending strong Andhra Pradesh State Board foundations with Telugu & Hindi, playful discovery, and caring mentorship.',
+    subtext: 'A warm, joyful, and safe English Medium primary school in Tirupati blending strong Andhra Pradesh State Board foundations with Telugu & Hindi, playful discovery, and caring mentorship.',
     image: './images/hero-learning.jpg',
     imageAlt: 'Smiling young children learning together with their teacher in a bright Meta Minds classroom',
     primaryButtonText: 'Apply for Admission',
@@ -58,39 +196,16 @@ const FALLBACK_CONTENT = {
     heading: 'Notice Board & Updates',
     subtitle: 'Stay up to date with our latest school dates, campus tours, and 2027–28 admission announcements.',
     notices: [
-      {
-        date: '22 Dec 2026',
-        tag: 'Admissions',
-        title: 'Admissions Open for 2027–28 Academic Year',
-        summary: 'English Medium applications are now open for Nursery, LKG, UKG, and Classes 1 to 5 under the AP State Board curriculum.',
-        actionLabel: 'Submit Inquiry Form',
-        actionUrl: 'https://docs.google.com/forms/d/e/1FAIpQLSfExampleMetaMindsAdmissionForm/viewform',
-      },
-      {
-        date: '09 Jan 2027',
-        tag: 'Event',
-        title: 'Parent Campus Walk-Through & Open House',
-        summary: 'Meet our caring teachers, tour the smart classrooms and play area, and review daily routines from 10:00 AM to 1:00 PM.',
-        actionLabel: 'Book a Visit on WhatsApp',
-        actionUrl: 'https://wa.me/919876543210?text=Hello%20Meta%20Minds!%20I%20would%20like%20to%20book%20a%20campus%20visit%20for%20the%202027-28%20academic%20year.',
-      },
-      {
-        date: '25 Jan 2027',
-        tag: 'Update',
-        title: 'Fee Structure & Age Eligibility Published',
-        summary: "Check illustrative 2027–28 tuition details and instantly verify your child's eligible class using our new online tools.",
-        actionLabel: 'View Admissions Tools',
-        actionUrl: '#admissions',
-      },
+      { date: '22 Dec 2026', tag: 'Admissions', title: 'Admissions Open for 2027–28 Academic Year', summary: 'English Medium applications are now open for Nursery, LKG, UKG, and Classes 1 to 5 under the AP State Board curriculum.', actionLabel: 'Open Admission Form', actionUrl: '#apply' },
+      { date: '09 Jan 2027', tag: 'Event', title: 'Parent Campus Walk-Through & Open House', summary: 'Meet our caring teachers, tour the smart classrooms and play area, and review daily routines from 10:00 AM to 1:00 PM.', actionLabel: 'Book a Visit on WhatsApp', actionUrl: 'https://wa.me/919876543210?text=Hello%20Meta%20Minds!%20I%20would%20like%20to%20book%20a%20campus%20visit%20for%20the%202027-28%20academic%20year.' },
+      { date: '25 Jan 2027', tag: 'Update', title: 'Fee Sheet & Class Timetables Available', summary: 'View or download illustrative 2027–28 fee sheets and separate Monday–Saturday timetables for every grade from Nursery to Class 5.', actionLabel: 'View Timetables', actionUrl: '#timetable' },
     ],
   },
   about: {
     eyebrow: 'About Meta Minds',
     heading: 'A Caring Beginning for Lifelong Learning',
-    description:
-      'Meta Minds is a newly established English Medium primary school in Tirupati created with one simple promise: every child deserves to feel safe, noticed, and excited to walk into school every morning.',
-    secondParagraph:
-      'Following the Andhra Pradesh State Board curriculum from Nursery through Class 5, we build strong English communication, reading, writing, and numeracy foundations alongside Telugu & Hindi language learning, storytelling, smart visuals, creative activities, and everyday values.',
+    description: 'Meta Minds is a newly established English Medium primary school in Tirupati created with one simple promise: every child deserves to feel safe, noticed, and excited to walk into school every morning.',
+    secondParagraph: 'Following the Andhra Pradesh State Board curriculum from Nursery through Class 5, we build strong English communication, reading, writing, and numeracy foundations alongside Telugu & Hindi language learning, storytelling, smart visuals, creative activities, and everyday values.',
     curriculumBadge: 'English Medium • Andhra Pradesh State Board • Telugu & Hindi Taught',
     programs: [
       { title: 'Early Years', grades: 'Nursery, LKG & UKG', description: 'Play-based English phonics, early numbers, rhymes, motor skills, gentle Telugu introductions, and happy social confidence.' },
@@ -106,8 +221,7 @@ const FALLBACK_CONTENT = {
     name: 'Mrs. Lakshmi Devi (Placeholder Name)',
     role: 'Founder & Principal, Meta Minds Primary School',
     quote: 'Every child blooms best when warmth comes first and curiosity is welcomed.',
-    message:
-      "As a parent and educator, I know choosing your child's first school is a deeply personal decision. At Meta Minds, we built a calm, sunlit campus where English Medium excellence meets strong Telugu & Hindi roots, caring attention, and joyful discovery—so your little one grows confident, kind, and truly eager to learn every single day.",
+    message: "As a parent and educator, I know choosing your child's first school is a deeply personal decision. At Meta Minds, we built a calm, sunlit campus where English Medium excellence meets strong Telugu & Hindi roots, caring attention, and joyful discovery—so your little one grows confident, kind, and truly eager to learn every single day.",
   },
   safety: {
     heading: 'Safety & Caregiver Standards',
@@ -132,61 +246,9 @@ const FALLBACK_CONTENT = {
     ],
   },
   timetable: {
-    heading: 'Daily School Timetable',
-    subtitle: 'A balanced 9:00 AM – 4:00 PM rhythm (Monday to Saturday) blending strong academics, movement, creativity, and rest.',
-    tabs: [
-      {
-        id: 'early',
-        label: 'Nursery – UKG',
-        note: 'Gentle play-first pace with extra snack breaks, rhymes, motor skills, and story time.',
-        rows: [
-          { time: '9:00 – 9:20 AM', subject: 'Morning Welcome & Prayer Assembly', type: 'Assembly' },
-          { time: '9:20 – 10:15 AM', subject: 'Circle Time, Phonics & English Rhymes', type: 'Academics' },
-          { time: '10:15 – 10:35 AM', subject: 'Short Fruit Snack & Water Break', type: 'Break / Lunch' },
-          { time: '10:35 – 11:30 AM', subject: 'Numbers, Shapes & Hands-On Sorting', type: 'Academics' },
-          { time: '11:30 – 12:15 PM', subject: 'Outdoor Play & Motor Games', type: 'Activity / Play' },
-          { time: '12:15 – 1:00 PM', subject: 'Lunch Break & Quiet Reset', type: 'Break / Lunch' },
-          { time: '1:00 – 1:50 PM', subject: 'Art, Craft, Clay & Music Time', type: 'Activity / Play' },
-          { time: '1:50 – 2:45 PM', subject: 'Storytelling, Telugu Songs & Picture Talk', type: 'Academics' },
-          { time: '2:45 – 3:05 PM', subject: 'Afternoon Break', type: 'Break / Lunch' },
-          { time: '3:05 – 4:00 PM', subject: 'Smart Board Fun & Supervised Dismissal', type: 'Activity / Play' },
-        ],
-      },
-      {
-        id: 'primary-low',
-        label: 'Classes 1 & 2',
-        note: 'Foundational AP State Board literacy and numeracy with active breaks and visual smart lessons.',
-        rows: [
-          { time: '9:00 – 9:25 AM', subject: 'Morning Assembly, Thought & Values', type: 'Assembly' },
-          { time: '9:25 – 10:20 AM', subject: 'English Reading, Phonics & Writing', type: 'Academics' },
-          { time: '10:20 – 10:40 AM', subject: 'Morning Snack & Water Break', type: 'Break / Lunch' },
-          { time: '10:40 – 11:35 AM', subject: 'Mathematics & Mental Puzzles', type: 'Academics' },
-          { time: '11:35 – 12:25 PM', subject: 'Telugu Language & Oral Expression', type: 'Academics' },
-          { time: '12:25 – 1:10 PM', subject: 'Lunch Break', type: 'Break / Lunch' },
-          { time: '1:10 – 2:00 PM', subject: 'EVS (Nature & Surroundings) + Smart Board', type: 'Academics' },
-          { time: '2:00 – 2:45 PM', subject: 'Hindi Basics / Reading Corner', type: 'Academics' },
-          { time: '2:45 – 3:00 PM', subject: 'Short Rest & Water Break', type: 'Break / Lunch' },
-          { time: '3:00 – 4:00 PM', subject: 'Games, Art & Diary Wrap-Up', type: 'Activity / Play' },
-        ],
-      },
-      {
-        id: 'primary-high',
-        label: 'Classes 3 – 5',
-        note: 'Structured English Medium AP State Board learning preparing confident, curious learners.',
-        rows: [
-          { time: '9:00 – 9:25 AM', subject: 'Morning Assembly & Current Affairs', type: 'Assembly' },
-          { time: '9:25 – 10:15 AM', subject: 'English Grammar & Comprehension', type: 'Academics' },
-          { time: '10:15 – 10:30 AM', subject: 'Short Break & Water', type: 'Break / Lunch' },
-          { time: '10:30 – 11:25 AM', subject: 'Mathematics & Problem Solving', type: 'Academics' },
-          { time: '11:25 – 12:20 PM', subject: 'Science / EVS with Smart Board Visuals', type: 'Academics' },
-          { time: '12:20 – 1:05 PM', subject: 'Lunch Break', type: 'Break / Lunch' },
-          { time: '1:05 – 1:55 PM', subject: 'Telugu Literature & Writing', type: 'Academics' },
-          { time: '1:55 – 2:45 PM', subject: 'Hindi Language & Conversation', type: 'Academics' },
-          { time: '2:45 – 3:00 PM', subject: 'Afternoon Break', type: 'Break / Lunch' },
-          { time: '3:00 – 4:00 PM', subject: 'Sports, Library, Projects & Revision', type: 'Activity / Play' },
-        ],
-      },
-    ],
+    heading: 'Class-Wise Weekly Timetable',
+    subtitle: 'Separate Monday to Saturday timetables (9:00 AM – 4:00 PM) for every grade from Nursery to Class 5. Download as CSV or print to PDF anytime.',
+    grades: FALLBACK_TIMETABLE_GRADES,
   },
   gallery: {
     heading: 'Campus & Activities Gallery',
@@ -256,12 +318,12 @@ const FALLBACK_CONTENT = {
   },
   admissions: {
     heading: 'Admissions & School Timings',
-    subtitle: "Joining the Meta Minds family for 2027–28 is simple, friendly, and transparent. Start your child's application online in under two minutes.",
+    subtitle: 'Joining the Meta Minds family for 2027–28 is simple, friendly, and transparent. Submit your inquiry right here or download the fee sheet.',
     badge: 'Now Enrolling 2027–28 • English Medium',
-    ctaText: 'Fill Admission Google Form',
+    ctaText: 'Apply for Admission',
     feeBtnText: 'View Fee Structure',
     steps: [
-      { title: 'Submit Online Inquiry', description: 'Click the button below to share basic student and parent details through our quick Google Form.' },
+      { title: 'Submit Admission Inquiry', description: 'Click Apply for Admission to enter student & parent details. Submissions save directly to our private school Google Sheet (once connected) or send via WhatsApp.' },
       { title: 'Campus Visit & Friendly Chat', description: 'Our admissions team calls to invite you for a relaxed tour of our classrooms, play area, and facilities.' },
       { title: 'Confirm Enrollment', description: 'Complete simple documentation and welcome your child to Meta Minds for an exciting 2027–28 year ahead.' },
     ],
@@ -276,7 +338,7 @@ const FALLBACK_CONTENT = {
       { question: 'How are uniforms, books, and notebooks arranged?', answer: "A neat, breathable uniform set and curriculum-aligned textbooks/workbooks are coordinated through the school office ahead of the June reopening so parents don't have to run around multiple stores." },
       { question: 'What is the daily snack and lunch routine?', answer: 'Parents pack healthy home-cooked snacks and lunch in labeled boxes. Children enjoy a short fruit/water break in the morning and a supervised, cheerful lunch break around midday with clean purified RO water available all day.' },
       { question: 'How do you keep children safe inside the campus?', answer: 'Entry gates, corridors, and common zones are CCTV-monitored. All teachers and support staff are verified, a stocked first-aid kit is always on hand, and children are released only to authorized parents or guardians.' },
-      { question: 'How does the 3-term fee payment schedule work?', answer: "Annual tuition can be paid easily across three equal installments in June, October, and January. Click 'View Fee Structure' in the Admissions section to see illustrative 2027–28 estimates." },
+      { question: 'How does the 3-term fee payment schedule work?', answer: "Annual tuition can be paid easily across three equal installments in June, October, and January. Click 'View Fee Structure' in the Admissions section to view or download illustrative 2027–28 estimates." },
     ],
   },
   contact: {
@@ -287,7 +349,8 @@ const FALLBACK_CONTENT = {
     whatsappNumber: '919876543210',
     whatsappMessage: 'Hello Meta Minds! I would like to know more about 2027–28 English Medium admissions for Nursery to Class 5.',
     email: 'admissions@metamindsschool.example',
-    formUrl: 'https://docs.google.com/forms/d/e/1FAIpQLSfExampleMetaMindsAdmissionForm/viewform',
+    admissionWebhookUrl: 'https://script.google.com/macros/s/AKfycbzSb17_-wqvcD-7kJqU68V5Nj61WBcPoqi1qig1Uv_DydRC_8QaMcbvq-CjzaNCwQYbGA/exec',
+    formUrl: '',
     addressLine1: 'Plot No. 12, Near Main Road (Replace with Exact Landmark)',
     addressLine2: 'Tirupati, Andhra Pradesh 517501',
     mapEmbedUrl: 'https://maps.google.com/maps?q=Tirupati,%20Andhra%20Pradesh,%20India&t=&z=13&ie=UTF8&iwloc=&output=embed',
@@ -312,13 +375,17 @@ const FACILITY_ICONS = {
 
 const SAFETY_EMOJIS = { cctv: '🛡️', ratio: '👩‍🏫', firstaid: '🩹', verified: '✅', pickup: '🔐' };
 
+let currentSiteContent = FALLBACK_CONTENT;
 let galleryItemsState = [];
 let activeLightboxIndex = 0;
 let lastFocusBeforeModal = null;
 let carouselState = { index: 0, count: 0, timer: null, paused: false };
+let activeGradeIndex = 0;
+let timetableGrades = FALLBACK_TIMETABLE_GRADES;
 let ageCutoffDate = '2027-03-31';
+let lastSubmittedApplication = null;
 
-/* ---------- Helpers ---------- */
+/* ---------- Core Helpers ---------- */
 function normalizeMediaPath(path) {
   if (!path || typeof path !== 'string') return '';
   const t = path.trim();
@@ -349,111 +416,171 @@ function createEl(tag, cls, text) {
   return el;
 }
 
+function escapeHtml(str) {
+  return String(str ?? '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+}
+
 function formatINR(num, symbol = '₹') {
   const n = Number(num) || 0;
   return `${symbol}${n.toLocaleString('en-IN')}`;
 }
 
-function hexToRgb(hex) {
-  const clean = hex.replace('#', '');
-  return {
-    r: parseInt(clean.slice(0, 2), 16),
-    g: parseInt(clean.slice(2, 4), 16),
-    b: parseInt(clean.slice(4, 6), 16),
-  };
+function csvCell(v) {
+  const s = String(v ?? '').replace(/\r?\n/g, ' ');
+  return /[",]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
 }
 
-function darkenHex(hex, factor = 0.16) {
+function downloadCsv(filename, rows) {
+  const csv = '\uFEFF' + rows.map((r) => r.map(csvCell).join(',')).join('\r\n');
+  const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = filename;
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
+function openPrintableSheet(title, bodyHtml, landscape = false) {
+  const win = window.open('', '_blank', 'width=1024,height=760');
+  if (!win) {
+    window.print();
+    return;
+  }
+  const school = currentSiteContent.schoolName || 'Meta Minds';
+  const contact = currentSiteContent.contact || FALLBACK_CONTENT.contact;
+  const timings = currentSiteContent.timings || FALLBACK_CONTENT.timings;
+  win.document.write(`<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><title>${escapeHtml(title)}</title>
+    <style>
+      @page { size: ${landscape ? 'A4 landscape' : 'A4 portrait'}; margin: 14mm; }
+      body { font-family: Arial, sans-serif; color: #133c55; margin: 0; padding: 12px; }
+      .head { display: flex; justify-content: space-between; align-items: center; border-bottom: 3px solid #ffb703; padding-bottom: 10px; margin-bottom: 14px; }
+      h1 { margin: 0; font-size: 20px; }
+      .sub { font-size: 12px; color: #475569; margin-top: 3px; }
+      .meta { text-align: right; font-size: 11px; color: #475569; line-height: 1.4; }
+      h2 { font-size: 15px; margin: 14px 0 8px; }
+      .badge { display: inline-block; padding: 3px 8px; background: #ffecec; color: #b91c1c; font-size: 11px; font-weight: bold; border-radius: 4px; margin-bottom: 10px; }
+      table { width: 100%; border-collapse: collapse; margin-bottom: 14px; font-size: ${landscape ? '11px' : '12px'}; }
+      th, td { border: 1px solid #cbd5e1; padding: 7px 8px; text-align: ${landscape ? 'center' : 'right'}; }
+      th:first-child, td:first-child { text-align: left; font-weight: bold; }
+      thead th { background: #133c55; color: #fff; }
+      tr.row-break td { background: #fff4d1; }
+      tr.row-activity td { background: #e4f8f5; }
+      tr.row-language td { background: #fce7f3; }
+      tr.row-assembly td { background: #f2edff; }
+      tr.row-academics td { background: #eef8fc; }
+      ul { font-size: 12px; line-height: 1.5; margin: 6px 0 0; padding-left: 18px; }
+      .print-btn { margin-bottom: 12px; padding: 8px 14px; background: #133c55; color: #fff; border: 0; border-radius: 6px; cursor: pointer; font-weight: bold; }
+      @media print { .print-btn { display: none; } }
+    </style></head><body>
+    <button class="print-btn" onclick="window.print()">Print / Save as PDF</button>
+    <div class="head">
+      <div>
+        <h1>${escapeHtml(school)} Primary School</h1>
+        <div class="sub">English Medium • Andhra Pradesh State Board • Nursery to Class 5 (Telugu &amp; Hindi Taught)</div>
+      </div>
+      <div class="meta">
+        <div>${escapeHtml(contact.phoneDisplay || '')} • ${escapeHtml(contact.email || '')}</div>
+        <div>${escapeHtml(contact.addressLine2 || 'Tirupati, Andhra Pradesh')}</div>
+        <div>Timings: ${escapeHtml(timings.hours || '9:00 AM – 4:00 PM')} (${escapeHtml(timings.days || 'Mon–Sat')})</div>
+      </div>
+    </div>
+    ${bodyHtml}
+    <script>window.addEventListener('load', function(){ setTimeout(function(){ window.print(); }, 250); });<\/script>
+  </body></html>`);
+  win.document.close();
+}
+
+/* ---------- 1. Gemini-Style Shimmer for Loading Images ---------- */
+function attachImageShimmer(root = document) {
+  const wraps = root.querySelectorAll('.img-shimmer');
+  wraps.forEach((wrap) => {
+    const img = wrap.querySelector('img');
+    if (!img) return;
+    if (wrap.dataset.shimmerBound === 'true') {
+      if (img.complete && img.naturalWidth > 0) wrap.classList.add('is-loaded');
+      return;
+    }
+    wrap.dataset.shimmerBound = 'true';
+
+    const markLoaded = () => wrap.classList.add('is-loaded');
+
+    if (img.complete && img.naturalWidth > 0) {
+      // Tiny delay so first-paint shimmer gracefully clears without flash
+      window.requestAnimationFrame(() => markLoaded());
+      return;
+    }
+
+    img.addEventListener('load', markLoaded, { once: true });
+    img.addEventListener('error', markLoaded, { once: true });
+    // Safety net: never leave an image hidden forever
+    window.setTimeout(markLoaded, 4000);
+  });
+}
+
+/* ---------- 2. Dark Mode & CMS Color Palettes ---------- */
+function hexToRgb(hex) {
+  const c = hex.replace('#', '');
+  return { r: parseInt(c.slice(0, 2), 16), g: parseInt(c.slice(2, 4), 16), b: parseInt(c.slice(4, 6), 16) };
+}
+function darkenHex(hex, f = 0.16) {
   const { r, g, b } = hexToRgb(hex);
-  const d = (v) => Math.max(0, Math.round(v * (1 - factor)));
+  const d = (v) => Math.max(0, Math.round(v * (1 - f)));
   return `#${[d(r), d(g), d(b)].map((v) => v.toString(16).padStart(2, '0')).join('')}`;
 }
-
 function contrastInk(hex) {
   const { r, g, b } = hexToRgb(hex);
-  const lum = (0.299 * r + 0.587 * g + 0.114 * b) / 255;
-  return lum > 0.62 ? '#133c55' : '#ffffff';
+  return (0.299 * r + 0.587 * g + 0.114 * b) / 255 > 0.62 ? '#133c55' : '#ffffff';
 }
-
 function softTint(hex, alpha = 0.16) {
   const { r, g, b } = hexToRgb(hex);
   return `rgba(${r}, ${g}, ${b}, ${alpha})`;
 }
 
-/* ---------- 1. Gemini-Inspired 0.8s Splash Loader ---------- */
-function runSplashLoader() {
-  const splash = document.getElementById('splash-loader');
-  if (!splash) return;
-  if (document.documentElement.classList.contains('splash-skip')) return;
-
-  try {
-    sessionStorage.setItem('mm_splash_seen', 'true');
-  } catch (_) {}
-
-  const finish = () => {
-    if (splash.classList.contains('is-done')) return;
-    splash.classList.add('is-hiding');
-    window.setTimeout(() => {
-      splash.classList.add('is-done');
-    }, 280);
-  };
-
-  window.setTimeout(finish, 800);
-  // Absolute failsafe so loader can never get stuck
-  window.setTimeout(finish, 1250);
-}
-
-/* ---------- 2. Dark Mode & CMS Color Palettes ---------- */
 function applyThemeMode(mode, persist = false) {
   const next = mode === 'dark' ? 'dark' : 'light';
   document.documentElement.setAttribute('data-theme', next);
   const btn = document.getElementById('theme-toggle');
-  if (btn) {
-    btn.setAttribute('aria-label', next === 'dark' ? 'Switch to light mode' : 'Switch to dark mode');
-  }
+  if (btn) btn.setAttribute('aria-label', next === 'dark' ? 'Switch to light mode' : 'Switch to dark mode');
   if (persist) {
-    try {
-      localStorage.setItem('mm_theme_mode', next);
-    } catch (_) {}
+    try { localStorage.setItem('mm_theme_mode', next); } catch (_) {}
   }
 }
 
 function setupThemeToggle() {
   const btn = document.getElementById('theme-toggle');
-  const current = document.documentElement.getAttribute('data-theme') || 'light';
-  applyThemeMode(current, false);
-
-  if (btn) {
-    btn.addEventListener('click', () => {
-      const now = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
-      applyThemeMode(now, true);
-    });
-  }
-
+  applyThemeMode(document.documentElement.getAttribute('data-theme') || 'light', false);
+  btn?.addEventListener('click', () => {
+    const now = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    applyThemeMode(now, true);
+  });
   if (window.matchMedia) {
     const mq = window.matchMedia('(prefers-color-scheme: dark)');
-    const listener = (e) => {
+    mq.addEventListener?.('change', (e) => {
       let saved = null;
       try { saved = localStorage.getItem('mm_theme_mode'); } catch (_) {}
       if (!saved) applyThemeMode(e.matches ? 'dark' : 'light', false);
-    };
-    if (mq.addEventListener) mq.addEventListener('change', listener);
+    });
   }
 }
 
 function applyCmsPalette(themeCfg) {
   const cfg = themeCfg || {};
-  const preset = VALID_PALETTES.includes(String(cfg.palette).toLowerCase())
-    ? String(cfg.palette).toLowerCase()
-    : 'sunshine';
+  const preset = VALID_PALETTES.includes(String(cfg.palette).toLowerCase()) ? String(cfg.palette).toLowerCase() : 'sunshine';
   document.documentElement.setAttribute('data-palette', preset);
 
   const root = document.documentElement.style;
   ['--primary', '--primary-dark', '--primary-ink', '--primary-soft', '--orb-1',
    '--secondary', '--secondary-dark', '--secondary-soft', '--orb-2',
-   '--accent', '--accent-dark', '--accent-soft', '--orb-3'].forEach((prop) => root.removeProperty(prop));
+   '--accent', '--accent-dark', '--accent-soft', '--orb-3'].forEach((p) => root.removeProperty(p));
 
-  const setColorSet = (role, hex) => {
+  const setRole = (role, hex) => {
     if (!hex || !HEX_REGEX.test(hex.trim())) return;
     const h = hex.trim();
     root.setProperty(`--${role}`, h);
@@ -462,51 +589,39 @@ function applyCmsPalette(themeCfg) {
     if (role === 'primary') {
       root.setProperty('--primary-ink', contrastInk(h));
       root.setProperty('--orb-1', softTint(h, 0.25));
-      const meta = document.getElementById('meta-theme-color');
-      if (meta) meta.setAttribute('content', h);
+      document.getElementById('meta-theme-color')?.setAttribute('content', h);
     } else if (role === 'secondary') {
       root.setProperty('--orb-2', softTint(h, 0.22));
     } else if (role === 'accent') {
       root.setProperty('--orb-3', softTint(h, 0.18));
     }
   };
-
-  setColorSet('primary', cfg.customPrimary);
-  setColorSet('secondary', cfg.customSecondary);
-  setColorSet('accent', cfg.customAccent);
+  setRole('primary', cfg.customPrimary);
+  setRole('secondary', cfg.customSecondary);
+  setRole('accent', cfg.customAccent);
 }
 
-/* ---------- 3. Carousel / Slideshow ---------- */
+/* ---------- 3. Campus Highlights Carousel ---------- */
 function goToSlide(index) {
   const track = document.getElementById('carousel-track');
   const dotsWrap = document.getElementById('carousel-dots');
   if (!track || carouselState.count === 0) return;
-
   carouselState.index = (index + carouselState.count) % carouselState.count;
   track.style.transform = `translateX(-${carouselState.index * 100}%)`;
-
-  if (dotsWrap) {
-    dotsWrap.querySelectorAll('.carousel-dot').forEach((dot, i) => {
-      dot.classList.toggle('is-active', i === carouselState.index);
-      dot.setAttribute('aria-selected', String(i === carouselState.index));
-    });
-  }
+  dotsWrap?.querySelectorAll('.carousel-dot').forEach((dot, i) => {
+    dot.classList.toggle('is-active', i === carouselState.index);
+    dot.setAttribute('aria-selected', String(i === carouselState.index));
+  });
 }
 
 function startCarouselTimer() {
-  stopCarouselTimer();
+  if (carouselState.timer) window.clearInterval(carouselState.timer);
+  carouselState.timer = null;
   if (carouselState.count <= 1) return;
-  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return;
   carouselState.timer = window.setInterval(() => {
     if (!carouselState.paused) goToSlide(carouselState.index + 1);
   }, 5000);
-}
-
-function stopCarouselTimer() {
-  if (carouselState.timer) {
-    window.clearInterval(carouselState.timer);
-    carouselState.timer = null;
-  }
 }
 
 function renderSlideshow(slideshowCfg) {
@@ -522,7 +637,7 @@ function renderSlideshow(slideshowCfg) {
   track.innerHTML = '';
   dotsWrap.innerHTML = '';
   slides.forEach((s, idx) => {
-    const fig = createEl('figure', 'carousel-slide');
+    const fig = createEl('figure', 'carousel-slide img-shimmer');
     const img = document.createElement('img');
     img.src = normalizeMediaPath(s.image);
     img.alt = s.alt || s.caption || 'Meta Minds campus highlight';
@@ -536,13 +651,11 @@ function renderSlideshow(slideshowCfg) {
     dot.setAttribute('role', 'tab');
     dot.setAttribute('aria-label', `Go to slide ${idx + 1}`);
     dot.setAttribute('aria-selected', String(idx === 0));
-    dot.addEventListener('click', () => {
-      goToSlide(idx);
-      startCarouselTimer();
-    });
+    dot.addEventListener('click', () => { goToSlide(idx); startCarouselTimer(); });
     dotsWrap.appendChild(dot);
   });
 
+  attachImageShimmer(track);
   carouselState.count = slides.length;
   carouselState.index = 0;
   goToSlide(0);
@@ -550,55 +663,78 @@ function renderSlideshow(slideshowCfg) {
 }
 
 function setupCarouselControls() {
-  const carousel = document.getElementById('carousel');
-  if (!carousel) return;
-
-  document.getElementById('carousel-prev')?.addEventListener('click', () => {
-    goToSlide(carouselState.index - 1);
-    startCarouselTimer();
-  });
-  document.getElementById('carousel-next')?.addEventListener('click', () => {
-    goToSlide(carouselState.index + 1);
-    startCarouselTimer();
-  });
-
-  carousel.addEventListener('mouseenter', () => { carouselState.paused = true; });
-  carousel.addEventListener('mouseleave', () => { carouselState.paused = false; });
-  carousel.addEventListener('focusin', () => { carouselState.paused = true; });
-  carousel.addEventListener('focusout', () => { carouselState.paused = false; });
-
-  carousel.addEventListener('keydown', (e) => {
+  const c = document.getElementById('carousel');
+  if (!c) return;
+  document.getElementById('carousel-prev')?.addEventListener('click', () => { goToSlide(carouselState.index - 1); startCarouselTimer(); });
+  document.getElementById('carousel-next')?.addEventListener('click', () => { goToSlide(carouselState.index + 1); startCarouselTimer(); });
+  c.addEventListener('mouseenter', () => { carouselState.paused = true; });
+  c.addEventListener('mouseleave', () => { carouselState.paused = false; });
+  c.addEventListener('focusin', () => { carouselState.paused = true; });
+  c.addEventListener('focusout', () => { carouselState.paused = false; });
+  c.addEventListener('keydown', (e) => {
     if (e.key === 'ArrowLeft') { goToSlide(carouselState.index - 1); startCarouselTimer(); }
     if (e.key === 'ArrowRight') { goToSlide(carouselState.index + 1); startCarouselTimer(); }
   });
-
-  // Touch swipe support
-  let startX = 0;
-  let dragging = false;
-  carousel.addEventListener('touchstart', (e) => {
-    startX = e.changedTouches[0].clientX;
-    dragging = true;
-    carouselState.paused = true;
-  }, { passive: true });
-  carousel.addEventListener('touchend', (e) => {
-    if (!dragging) return;
-    const dx = e.changedTouches[0].clientX - startX;
-    dragging = false;
-    carouselState.paused = false;
-    if (Math.abs(dx) > 42) {
-      goToSlide(carouselState.index + (dx < 0 ? 1 : -1));
-      startCarouselTimer();
-    }
+  let sx = 0, down = false;
+  c.addEventListener('touchstart', (e) => { sx = e.changedTouches[0].clientX; down = true; carouselState.paused = true; }, { passive: true });
+  c.addEventListener('touchend', (e) => {
+    if (!down) return;
+    const dx = e.changedTouches[0].clientX - sx;
+    down = false; carouselState.paused = false;
+    if (Math.abs(dx) > 42) { goToSlide(carouselState.index + (dx < 0 ? 1 : -1)); startCarouselTimer(); }
   }, { passive: true });
 }
 
-/* ---------- 4. Tabbed Daily Timetable ---------- */
-function badgeClassForType(typeStr) {
+/* ---------- 4. Separate Grade Timetable Tables (Nursery – Class 5) ---------- */
+function rowTypeClass(typeStr) {
   const t = String(typeStr || '').toLowerCase();
-  if (t.includes('activity') || t.includes('play')) return 'badge-activity';
-  if (t.includes('break') || t.includes('lunch')) return 'badge-break';
-  if (t.includes('assembly')) return 'badge-assembly';
-  return 'badge-academics';
+  if (t.includes('break') || t.includes('lunch')) return 'tt-row-break';
+  if (t.includes('activity') || t.includes('play')) return 'tt-row-activity';
+  if (t.includes('language')) return 'tt-row-language';
+  if (t.includes('assembly')) return 'tt-row-assembly';
+  return 'tt-row-academics';
+}
+
+function renderTimetableGrade(idx) {
+  activeGradeIndex = idx;
+  const tabBar = document.getElementById('timetable-tabs');
+  const noteEl = document.getElementById('timetable-note');
+  const panel = document.getElementById('timetable-panel');
+  const grade = timetableGrades[idx];
+  if (!panel || !grade) return;
+
+  tabBar?.querySelectorAll('.tab-btn').forEach((btn, i) => {
+    const sel = i === idx;
+    btn.classList.toggle('is-active', sel);
+    btn.setAttribute('aria-selected', String(sel));
+    btn.setAttribute('tabindex', sel ? '0' : '-1');
+  });
+
+  if (noteEl) noteEl.textContent = `${grade.label} (Mon–Sat, 9:00 AM – 4:00 PM) — ${grade.note || ''}`;
+
+  const wrap = createEl('div', 'tt-table-wrap');
+  const table = createEl('table', 'tt-table');
+  const thead = document.createElement('thead');
+  const hr = document.createElement('tr');
+  ['Time', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'].forEach((d) => {
+    hr.appendChild(createEl('th', '', d));
+  });
+  thead.appendChild(hr);
+  table.appendChild(thead);
+
+  const tbody = document.createElement('tbody');
+  (grade.rows || []).forEach((r) => {
+    const tr = createEl('tr', rowTypeClass(r.type));
+    tr.appendChild(createEl('td', 'tt-time-cell', r.time));
+    ['mon', 'tue', 'wed', 'thu', 'fri', 'sat'].forEach((day) => {
+      tr.appendChild(createEl('td', '', r[day] || '—'));
+    });
+    tbody.appendChild(tr);
+  });
+  table.appendChild(tbody);
+  wrap.appendChild(table);
+  panel.innerHTML = '';
+  panel.appendChild(wrap);
 }
 
 function renderTimetable(ttCfg) {
@@ -606,48 +742,63 @@ function renderTimetable(ttCfg) {
   setText('timetable-heading', cfg.heading);
   setText('timetable-subtitle', cfg.subtitle);
 
+  timetableGrades = Array.isArray(cfg.grades) && cfg.grades.length ? cfg.grades : FALLBACK_TIMETABLE_GRADES;
   const tabBar = document.getElementById('timetable-tabs');
-  const noteEl = document.getElementById('timetable-note');
-  const panel = document.getElementById('timetable-panel');
-  const tabs = Array.isArray(cfg.tabs) ? cfg.tabs : [];
-  if (!tabBar || !panel || !tabs.length) return;
-
-  const showTab = (idx) => {
-    const active = tabs[idx];
-    tabBar.querySelectorAll('.tab-btn').forEach((btn, i) => {
-      const sel = i === idx;
-      btn.classList.toggle('is-active', sel);
-      btn.setAttribute('aria-selected', String(sel));
-      btn.setAttribute('tabindex', sel ? '0' : '-1');
-    });
-    if (noteEl) noteEl.textContent = active.note || '';
-    panel.innerHTML = '';
-    const list = createEl('div', 'tt-list');
-    (active.rows || []).forEach((row) => {
-      const item = createEl('div', 'tt-row');
-      const info = createEl('div', 'tt-info');
-      info.appendChild(createEl('span', 'tt-time', row.time));
-      info.appendChild(createEl('span', 'tt-subject', row.subject));
-      item.appendChild(info);
-      item.appendChild(createEl('span', `tt-badge ${badgeClassForType(row.type)}`, row.type || 'Academics'));
-      list.appendChild(item);
-    });
-    panel.appendChild(list);
-  };
+  if (!tabBar) return;
 
   tabBar.innerHTML = '';
-  tabs.forEach((tab, idx) => {
-    const btn = createEl('button', `tab-btn${idx === 0 ? ' is-active' : ''}`, tab.label);
+  timetableGrades.forEach((g, idx) => {
+    const btn = createEl('button', `tab-btn${idx === 0 ? ' is-active' : ''}`, g.label);
     btn.type = 'button';
     btn.setAttribute('role', 'tab');
-    btn.id = `tt-tab-${tab.id || idx}`;
-    btn.addEventListener('click', () => showTab(idx));
+    btn.id = `tt-tab-${g.id || idx}`;
+    btn.addEventListener('click', () => renderTimetableGrade(idx));
     tabBar.appendChild(btn);
   });
-  showTab(0);
+  renderTimetableGrade(0);
 }
 
-/* ---------- 5. Fee Structure In-Page Modal ---------- */
+function setupTimetableDownloads() {
+  document.getElementById('tt-download-grade')?.addEventListener('click', () => {
+    const g = timetableGrades[activeGradeIndex];
+    if (!g) return;
+    const rows = [
+      [`Meta Minds Primary School — ${g.label} Weekly Timetable (2027–28)`],
+      ['Time', 'Type', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'],
+      ...(g.rows || []).map((r) => [r.time, r.type || 'Academics', r.mon, r.tue, r.wed, r.thu, r.fri, r.sat]),
+    ];
+    const slug = String(g.id || g.label).toLowerCase().replace(/\s+/g, '-');
+    downloadCsv(`meta-minds-timetable-${slug}-2027-28.csv`, rows);
+  });
+
+  document.getElementById('tt-download-all')?.addEventListener('click', () => {
+    const rows = [['Meta Minds Primary School — All Grades Timetable (Nursery to Class 5, 2027–28)'], []];
+    timetableGrades.forEach((g) => {
+      rows.push([`CLASS: ${g.label}`]);
+      rows.push(['Time', 'Type', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday']);
+      (g.rows || []).forEach((r) => rows.push([r.time, r.type || 'Academics', r.mon, r.tue, r.wed, r.thu, r.fri, r.sat]));
+      rows.push([]);
+    });
+    downloadCsv('meta-minds-all-timetables-2027-28.csv', rows);
+  });
+
+  document.getElementById('tt-print-grade')?.addEventListener('click', () => {
+    const g = timetableGrades[activeGradeIndex];
+    if (!g) return;
+    const rowsHtml = (g.rows || []).map((r) => {
+      const cls = `row-${String(r.type || 'academics').toLowerCase()}`;
+      return `<tr class="${cls}"><td>${escapeHtml(r.time)}</td><td>${escapeHtml(r.mon)}</td><td>${escapeHtml(r.tue)}</td><td>${escapeHtml(r.wed)}</td><td>${escapeHtml(r.thu)}</td><td>${escapeHtml(r.fri)}</td><td>${escapeHtml(r.sat)}</td></tr>`;
+    }).join('');
+    openPrintableSheet(
+      `Meta Minds — ${g.label} Timetable (2027–28)`,
+      `<h2>${escapeHtml(g.label)} Weekly Timetable (2027–28)</h2><div class="sub" style="margin-bottom:10px;">${escapeHtml(g.note || '')}</div>
+       <table><thead><tr><th>Time</th><th>Monday</th><th>Tuesday</th><th>Wednesday</th><th>Thursday</th><th>Friday</th><th>Saturday</th></tr></thead><tbody>${rowsHtml}</tbody></table>`,
+      true
+    );
+  });
+}
+
+/* ---------- 5. Fee Structure Modal + CSV / PDF Downloads ---------- */
 function renderFeeModal(feeCfg, contactCfg) {
   const cfg = feeCfg || FALLBACK_CONTENT.feeStructure;
   const sym = cfg.currencySymbol || '₹';
@@ -666,7 +817,6 @@ function renderFeeModal(feeCfg, contactCfg) {
       const act = Number(row.activityFee) || 0;
       const term = Math.round(tui / 3);
       const total = adm + tui + books + act;
-
       tr.appendChild(createEl('td', '', row.grade));
       tr.appendChild(createEl('td', '', formatINR(adm, sym)));
       tr.appendChild(createEl('td', '', formatINR(tui, sym)));
@@ -682,11 +832,11 @@ function renderFeeModal(feeCfg, contactCfg) {
   const slabsWrap = document.getElementById('transport-slabs');
   if (slabsWrap) {
     slabsWrap.innerHTML = '';
-    (cfg.transportSlabs || []).forEach((slab) => {
+    (cfg.transportSlabs || []).forEach((s) => {
       const card = createEl('div', 'transport-card');
-      card.appendChild(createEl('strong', '', slab.distance));
-      card.appendChild(createEl('span', 't-month', slab.monthly));
-      card.appendChild(createEl('span', 't-year', slab.annual));
+      card.appendChild(createEl('strong', '', s.distance));
+      card.appendChild(createEl('span', 't-month', s.monthly));
+      card.appendChild(createEl('span', 't-year', s.annual));
       slabsWrap.appendChild(card);
     });
   }
@@ -694,153 +844,344 @@ function renderFeeModal(feeCfg, contactCfg) {
   const notesList = document.getElementById('fee-notes-list');
   if (notesList) {
     notesList.innerHTML = '';
-    (cfg.notes || []).forEach((note) => {
-      notesList.appendChild(createEl('li', '', note));
-    });
+    (cfg.notes || []).forEach((n) => notesList.appendChild(createEl('li', '', n)));
   }
 
-  if (contactCfg?.formUrl) setHref('modal-apply-btn', contactCfg.formUrl);
-  const feeWaUrl = buildWhatsAppUrl(
-    contactCfg?.whatsappNumber,
-    'Hello Meta Minds! I have a question about the 2027–28 fee structure.'
-  );
-  setHref('modal-whatsapp-btn', feeWaUrl);
+  setHref('modal-whatsapp-btn', buildWhatsAppUrl(contactCfg?.whatsappNumber, 'Hello Meta Minds! I have a question about the 2027–28 fee structure.'));
 }
 
 function setupFeeModal() {
   const modal = document.getElementById('fee-modal');
   if (!modal) return;
 
-  const openModal = (trigger) => {
+  const open = (trigger) => {
     lastFocusBeforeModal = trigger || document.activeElement;
     modal.hidden = false;
     document.body.style.overflow = 'hidden';
     document.getElementById('fee-modal-close')?.focus();
   };
-
-  const closeModal = () => {
+  const close = () => {
     if (modal.hidden) return;
     modal.hidden = true;
     document.body.style.overflow = '';
-    if (lastFocusBeforeModal && typeof lastFocusBeforeModal.focus === 'function') {
-      lastFocusBeforeModal.focus();
-    }
+    lastFocusBeforeModal?.focus?.();
   };
 
-  document.querySelectorAll('[data-open-fee-modal]').forEach((btn) => {
-    btn.addEventListener('click', () => openModal(btn));
-  });
-  document.getElementById('fee-modal-close')?.addEventListener('click', closeModal);
-  modal.querySelectorAll('[data-close-fee-modal]').forEach((el) => {
-    el.addEventListener('click', closeModal);
-  });
+  document.querySelectorAll('[data-open-fee-modal]').forEach((b) => b.addEventListener('click', () => open(b)));
+  document.getElementById('fee-modal-close')?.addEventListener('click', close);
+  modal.querySelectorAll('[data-close-fee-modal]').forEach((el) => el.addEventListener('click', close));
 
-  // Modal tabs
   const tTab = document.getElementById('fee-tab-tuition');
   const trTab = document.getElementById('fee-tab-transport');
   const tPanel = document.getElementById('fee-panel-tuition');
   const trPanel = document.getElementById('fee-panel-transport');
-  const switchTab = (showTransport) => {
-    tTab?.classList.toggle('is-active', !showTransport);
-    trTab?.classList.toggle('is-active', showTransport);
-    tTab?.setAttribute('aria-selected', String(!showTransport));
-    trTab?.setAttribute('aria-selected', String(showTransport));
-    if (tPanel) tPanel.hidden = showTransport;
-    if (trPanel) trPanel.hidden = !showTransport;
+  const sw = (isTr) => {
+    tTab?.classList.toggle('is-active', !isTr);
+    trTab?.classList.toggle('is-active', isTr);
+    tTab?.setAttribute('aria-selected', String(!isTr));
+    trTab?.setAttribute('aria-selected', String(isTr));
+    if (tPanel) tPanel.hidden = isTr;
+    if (trPanel) trPanel.hidden = !isTr;
   };
-  tTab?.addEventListener('click', () => switchTab(false));
-  trTab?.addEventListener('click', () => switchTab(true));
+  tTab?.addEventListener('click', () => sw(false));
+  trTab?.addEventListener('click', () => sw(true));
+
+  // Download CSV
+  document.getElementById('fee-download-csv')?.addEventListener('click', () => {
+    const cfg = currentSiteContent.feeStructure || FALLBACK_CONTENT.feeStructure;
+    const sym = cfg.currencySymbol || '₹';
+    const rows = [
+      ['Meta Minds Primary School — Fee Structure (2027–28)'],
+      [cfg.disclaimer || 'Illustrative Demo Figures — Final fees confirmed at the school office'],
+      [],
+      ['Class', 'Admission Fee (One-Time)', 'Annual Tuition', `3-Term Split (${cfg.termLabels || 'Jun / Oct / Jan'})`, 'Books & Uniform', 'Activity Fee', 'Estimated 1st Year Total'],
+      ...(cfg.tuitionRows || []).map((r) => {
+        const adm = Number(r.admissionFee) || 0;
+        const tui = Number(r.annualTuition) || 0;
+        const books = Number(r.booksUniform) || 0;
+        const act = Number(r.activityFee) || 0;
+        return [r.grade, `${sym}${adm}`, `${sym}${tui}`, `${sym}${Math.round(tui / 3)} x 3`, `${sym}${books}`, `${sym}${act}`, `${sym}${adm + tui + books + act}`];
+      }),
+      [],
+      [cfg.transportTitle || 'Optional School Transport Slabs'],
+      ['Distance', 'Monthly Estimate', 'Annual Estimate'],
+      ...(cfg.transportSlabs || []).map((s) => [s.distance, s.monthly, s.annual]),
+      [],
+      ['Notes'],
+      ...(cfg.notes || []).map((n) => [n]),
+    ];
+    downloadCsv('meta-minds-fee-structure-2027-28.csv', rows);
+  });
+
+  // Print / Save PDF
+  document.getElementById('fee-print-pdf')?.addEventListener('click', () => {
+    const cfg = currentSiteContent.feeStructure || FALLBACK_CONTENT.feeStructure;
+    const sym = cfg.currencySymbol || '₹';
+    const feeRowsHtml = (cfg.tuitionRows || []).map((r) => {
+      const adm = Number(r.admissionFee) || 0;
+      const tui = Number(r.annualTuition) || 0;
+      const books = Number(r.booksUniform) || 0;
+      const act = Number(r.activityFee) || 0;
+      return `<tr><td>${escapeHtml(r.grade)}</td><td>${formatINR(adm, sym)}</td><td>${formatINR(tui, sym)}</td><td>${formatINR(Math.round(tui / 3), sym)} × 3</td><td>${formatINR(books, sym)}</td><td>${formatINR(act, sym)}</td><td><strong>${formatINR(adm + tui + books + act, sym)}</strong></td></tr>`;
+    }).join('');
+    const slabsHtml = (cfg.transportSlabs || []).map((s) => `<tr><td>${escapeHtml(s.distance)}</td><td>${escapeHtml(s.monthly)}</td><td>${escapeHtml(s.annual)}</td></tr>`).join('');
+    const notesHtml = (cfg.notes || []).map((n) => `<li>${escapeHtml(n)}</li>`).join('');
+    openPrintableSheet(
+      'Meta Minds — Fee Structure (2027–28)',
+      `<div class="badge">${escapeHtml(cfg.disclaimer || 'Illustrative Demo Figures — Final fees confirmed at the school office')}</div>
+       <h2>Tuition &amp; Annual Fees (2027–28)</h2>
+       <table><thead><tr><th>Class</th><th>Admission (One-Time)</th><th>Annual Tuition</th><th>3-Term Split</th><th>Books &amp; Uniform</th><th>Activity Fee</th><th>Est. 1st Year Total</th></tr></thead><tbody>${feeRowsHtml}</tbody></table>
+       <h2>${escapeHtml(cfg.transportTitle || 'Optional School Transport Slabs')}</h2>
+       <table><thead><tr><th>Distance</th><th>Monthly</th><th>Annual</th></tr></thead><tbody>${slabsHtml}</tbody></table>
+       <h2>Important Notes</h2><ul>${notesHtml}</ul>`,
+      false
+    );
+  });
 
   document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && !modal.hidden) closeModal();
+    if (e.key === 'Escape' && !modal.hidden) close();
   });
 }
 
-/* ---------- 6. Interactive Admission Age Calculator ---------- */
+/* ---------- 6. Admission Inquiry Modal -> Google Sheet + WhatsApp + CSV ---------- */
+function suggestGradeForDob(dobStr) {
+  if (!dobStr) return null;
+  const [by, bm, bd] = dobStr.split('-').map(Number);
+  const [cy, cm, cd] = ageCutoffDate.split('-').map(Number);
+  const dob = new Date(by, bm - 1, bd);
+  const cutoff = new Date(cy, cm - 1, cd);
+  if (dob > cutoff) return { error: 'Date of Birth is after the cutoff date.' };
+  let years = cy - by;
+  let months = cm - bm;
+  if (cd < bd) months -= 1;
+  if (months < 0) { years -= 1; months += 12; }
+  const map = { 3: 'Nursery', 4: 'LKG', 5: 'UKG', 6: 'Class 1', 7: 'Class 2', 8: 'Class 3', 9: 'Class 4', 10: 'Class 5' };
+  const cutoffLabel = cutoff.toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' });
+  return { years, months, cutoffLabel, grade: map[years] || null };
+}
+
+function openAdmissionModal(trigger) {
+  // Close Fee modal if currently open
+  const feeModal = document.getElementById('fee-modal');
+  if (feeModal && !feeModal.hidden) feeModal.hidden = true;
+
+  const modal = document.getElementById('admission-modal');
+  if (!modal) return;
+  lastFocusBeforeModal = trigger || document.activeElement;
+
+  const contact = currentSiteContent.contact || FALLBACK_CONTENT.contact;
+  const webhook = (contact.admissionWebhookUrl || '').trim();
+  const statusEl = document.getElementById('adm-backend-status');
+  if (statusEl) {
+    statusEl.textContent = webhook
+      ? 'Connected directly to the school’s private Google Sheet. Your details stay private and go straight to Admissions.'
+      : 'Submit your details below — you can immediately send them to our WhatsApp desk & download a CSV copy. (Connect a Google Sheet Web App URL in Pages CMS for automatic sheet logging — see docs/GOOGLE_SHEET_SETUP.md.)';
+  }
+  const backupLink = document.getElementById('adm-backup-form-link');
+  if (backupLink) {
+    if (contact.formUrl && /^https?:\/\//i.test(contact.formUrl)) {
+      backupLink.href = contact.formUrl;
+      backupLink.hidden = false;
+    } else {
+      backupLink.hidden = true;
+    }
+  }
+
+  modal.hidden = false;
+  document.body.style.overflow = 'hidden';
+  document.getElementById('adm-student')?.focus();
+}
+
+function closeAdmissionModal() {
+  const modal = document.getElementById('admission-modal');
+  if (!modal || modal.hidden) return;
+  modal.hidden = true;
+  document.body.style.overflow = '';
+  lastFocusBeforeModal?.focus?.();
+}
+
+function setupAdmissionModal() {
+  const modal = document.getElementById('admission-modal');
+  const form = document.getElementById('admission-form');
+  const success = document.getElementById('adm-success');
+  const errBox = document.getElementById('adm-form-error');
+  const submitBtn = document.getElementById('adm-submit-btn');
+  const dobEl = document.getElementById('adm-dob');
+  const dobHint = document.getElementById('adm-dob-hint');
+  const gradeEl = document.getElementById('adm-grade');
+  if (!modal || !form) return;
+
+  document.addEventListener('click', (e) => {
+    const trigger = e.target.closest('[data-open-admission-modal], a[href="#apply"]');
+    if (trigger) {
+      e.preventDefault();
+      openAdmissionModal(trigger);
+    }
+  });
+
+  document.getElementById('admission-modal-close')?.addEventListener('click', closeAdmissionModal);
+  modal.querySelectorAll('[data-close-admission-modal]').forEach((el) => el.addEventListener('click', closeAdmissionModal));
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && !modal.hidden) closeAdmissionModal();
+  });
+
+  dobEl?.addEventListener('change', () => {
+    const info = suggestGradeForDob(dobEl.value);
+    if (!info || info.error) {
+      if (dobHint) dobHint.textContent = info?.error || '';
+      return;
+    }
+    if (dobHint) {
+      dobHint.textContent = info.grade
+        ? `Age on ${info.cutoffLabel}: ${info.years}y ${info.months}m (Suggested: ${info.grade})`
+        : `Age on ${info.cutoffLabel}: ${info.years}y ${info.months}m`;
+    }
+    if (info.grade && gradeEl && !gradeEl.value) gradeEl.value = info.grade;
+  });
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    if (errBox) { errBox.hidden = true; errBox.textContent = ''; }
+
+    const data = Object.fromEntries(new FormData(form).entries());
+    const cleanPhone = String(data.phone || '').replace(/[^\d]/g, '');
+    if (!String(data.studentName || '').trim() || !data.dob || !data.grade || !String(data.parentName || '').trim() || cleanPhone.length < 10) {
+      if (errBox) {
+        errBox.textContent = 'Please complete Student Name, Date of Birth, Applying Class, Parent Name, and a valid 10-digit Phone Number.';
+        errBox.hidden = false;
+      }
+      return;
+    }
+
+    const payload = {
+      submittedAt: new Date().toISOString(),
+      studentName: String(data.studentName).trim(),
+      dob: data.dob,
+      grade: data.grade,
+      parentName: String(data.parentName).trim(),
+      phone: String(data.phone).trim(),
+      email: String(data.email || '').trim(),
+      locality: String(data.locality || '').trim(),
+      transport: data.transport || 'No',
+      previousSchool: String(data.previousSchool || '').trim(),
+      notes: String(data.notes || '').trim(),
+      source: 'Meta Minds Website (2027–28)',
+    };
+
+    lastSubmittedApplication = payload;
+    try {
+      const existing = JSON.parse(localStorage.getItem('mm_inquiries') || '[]');
+      existing.unshift(payload);
+      localStorage.setItem('mm_inquiries', JSON.stringify(existing.slice(0, 20)));
+    } catch (_) {}
+
+    const contact = currentSiteContent.contact || FALLBACK_CONTENT.contact;
+    const webhook = (contact.admissionWebhookUrl || '').trim();
+    let sentToSheet = false;
+
+    if (webhook && /^https:\/\/script\.google\.com\//i.test(webhook)) {
+      if (submitBtn) { submitBtn.disabled = true; submitBtn.textContent = 'Saving to Google Sheet...'; }
+      try {
+        await fetch(webhook, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify(payload),
+        });
+        sentToSheet = true;
+      } catch (err) {
+        console.warn('Webhook send warning:', err);
+      } finally {
+        if (submitBtn) { submitBtn.disabled = false; submitBtn.textContent = 'Submit Admission Inquiry →'; }
+      }
+    }
+
+    const waSummary =
+      `Hello Meta Minds! New 2027–28 Admission Inquiry:\n` +
+      `• Student: ${payload.studentName}\n` +
+      `• DOB: ${payload.dob}\n` +
+      `• Applying Class: ${payload.grade}\n` +
+      `• Parent: ${payload.parentName}\n` +
+      `• Phone: ${payload.phone}` +
+      (payload.locality ? `\n• Area: ${payload.locality}` : '') +
+      `\n• Transport: ${payload.transport}` +
+      (payload.previousSchool ? `\n• Previous School: ${payload.previousSchool}` : '') +
+      (payload.notes ? `\n• Notes: ${payload.notes}` : '');
+
+    setHref('adm-send-whatsapp', buildWhatsAppUrl(contact.whatsappNumber, waSummary));
+    setText('adm-success-title', sentToSheet ? 'Saved to School Sheet!' : 'Inquiry Ready to Send!');
+    setText(
+      'adm-success-msg',
+      sentToSheet
+        ? `Thank you, ${payload.parentName}! ${payload.studentName}'s inquiry for ${payload.grade} has been sent to our private Google Sheet. You can also send a quick WhatsApp message or download your copy below.`
+        : `Thank you, ${payload.parentName}! Your application for ${payload.studentName} (${payload.grade}) is prepared. Tap "Send Details on WhatsApp" below or download your CSV copy.`
+    );
+
+    form.hidden = true;
+    if (success) success.hidden = false;
+  });
+
+  document.getElementById('adm-download-copy')?.addEventListener('click', () => {
+    if (!lastSubmittedApplication) return;
+    const p = lastSubmittedApplication;
+    downloadCsv(`meta-minds-application-${p.studentName.toLowerCase().replace(/[^a-z0-9]+/g, '-')}.csv`, [
+      ['Submitted At', 'Student Name', 'Date of Birth', 'Applying Class', 'Parent Name', 'Phone', 'Email', 'Locality', 'Transport', 'Previous School', 'Notes'],
+      [p.submittedAt, p.studentName, p.dob, p.grade, p.parentName, p.phone, p.email, p.locality, p.transport, p.previousSchool, p.notes],
+    ]);
+  });
+
+  document.getElementById('adm-reset-btn')?.addEventListener('click', () => {
+    form.reset();
+    if (dobHint) dobHint.textContent = '';
+    if (success) success.hidden = true;
+    form.hidden = false;
+  });
+}
+
+/* ---------- 7. Age Calculator Section ---------- */
 function calculateAgeRecommendation() {
   const input = document.getElementById('child-dob');
   const result = document.getElementById('age-calc-result');
   if (!input || !result) return;
-
-  const val = input.value;
-  if (!val) {
+  if (!input.value) {
     result.hidden = false;
     result.classList.add('is-warn');
     result.innerHTML = 'Please choose your child’s <strong>Date of Birth</strong> to check eligibility.';
     return;
   }
-
-  const [by, bm, bd] = val.split('-').map(Number);
-  const [cy, cm, cd] = ageCutoffDate.split('-').map(Number);
-  const dob = new Date(by, bm - 1, bd);
-  const cutoff = new Date(cy, cm - 1, cd);
-
-  if (dob > cutoff) {
-    result.hidden = false;
+  const info = suggestGradeForDob(input.value);
+  result.hidden = false;
+  if (info.error) {
     result.classList.add('is-warn');
-    result.innerHTML = 'The selected date is after the cutoff date. Please enter a valid Date of Birth.';
+    result.textContent = info.error;
     return;
   }
-
-  let years = cy - by;
-  let months = cm - bm;
-  if (cd < bd) months -= 1;
-  if (months < 0) { years -= 1; months += 12; }
-
-  const classMap = [
-    [3, 'Nursery'],
-    [4, 'LKG'],
-    [5, 'UKG'],
-    [6, 'Class 1'],
-    [7, 'Class 2'],
-    [8, 'Class 3'],
-    [9, 'Class 4'],
-    [10, 'Class 5'],
-  ];
-
-  const cutoffLabel = cutoff.toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' });
-  result.hidden = false;
-
-  if (years < 3) {
+  if (info.years < 3) {
     result.classList.add('is-warn');
-    result.innerHTML = `Age on <strong>${cutoffLabel}</strong>: <strong>${years} yr ${months} mo</strong>. Our Nursery program typically welcomes children aged <strong>3+ years</strong>. Feel free to call our office to discuss upcoming batches!`;
-  } else if (years >= 11) {
+    result.innerHTML = `Age on <strong>${info.cutoffLabel}</strong>: <strong>${info.years} yr ${info.months} mo</strong>. Our Nursery program typically welcomes children aged <strong>3+ years</strong>.`;
+  } else if (info.years >= 11) {
     result.classList.add('is-warn');
-    result.innerHTML = `Age on <strong>${cutoffLabel}</strong>: <strong>${years} yr ${months} mo</strong>. Meta Minds currently offers classes up to <strong>Class 5</strong> (around 10–11 years). Please contact our office for guidance.`;
+    result.innerHTML = `Age on <strong>${info.cutoffLabel}</strong>: <strong>${info.years} yr ${info.months} mo</strong>. Meta Minds currently offers classes up to <strong>Class 5</strong>.`;
   } else {
-    const match = classMap.find((entry) => entry[0] === years);
-    const recommended = match ? match[1] : 'Class 5';
     result.classList.remove('is-warn');
-    result.innerHTML = `Age on <strong>${cutoffLabel}</strong>: <strong>${years} yr ${months} mo</strong> — Suggested Class: <strong>${recommended}</strong> (English Medium, 2027–28).`;
+    result.innerHTML = `Age on <strong>${info.cutoffLabel}</strong>: <strong>${info.years} yr ${info.months} mo</strong> — Suggested Class: <strong>${info.grade}</strong> (English Medium, 2027–28).`;
   }
 }
 
 function setupAgeCalculator() {
-  const form = document.getElementById('age-calc-form');
-  const input = document.getElementById('child-dob');
-  if (form) {
-    form.addEventListener('submit', (e) => {
-      e.preventDefault();
-      calculateAgeRecommendation();
-    });
-  }
-  if (input) {
-    input.addEventListener('change', () => {
-      if (input.value) calculateAgeRecommendation();
-    });
-  }
+  document.getElementById('age-calc-form')?.addEventListener('submit', (e) => { e.preventDefault(); calculateAgeRecommendation(); });
+  document.getElementById('child-dob')?.addEventListener('change', (e) => { if (e.target.value) calculateAgeRecommendation(); });
 }
 
-/* ---------- 7. Main Content Renderer ---------- */
+/* ---------- 8. Main Content Renderer ---------- */
 function renderContent(data) {
   const c = data || FALLBACK_CONTENT;
+  currentSiteContent = c;
   const contact = c.contact || FALLBACK_CONTENT.contact;
   const waUrl = buildWhatsAppUrl(contact.whatsappNumber, contact.whatsappMessage);
 
-  // Theme & CMS palette
   applyCmsPalette(c.theme);
 
-  // Title & brand
   if (c.schoolName) {
     document.title = `${c.schoolName} Primary School | English Medium • Nursery to Class 5 • Tirupati`;
     setText('nav-school-name', c.schoolName);
@@ -851,7 +1192,7 @@ function renderContent(data) {
     setText('footer-school-subtitle', c.taglineShort);
   }
 
-  // Announcement bar
+  // Announcement
   const ann = c.announcement || {};
   const bar = document.getElementById('announcement-bar');
   let dismissed = false;
@@ -868,13 +1209,8 @@ function renderContent(data) {
         if (ann.linkText && ann.linkUrl) {
           link.textContent = `${ann.linkText} →`;
           link.setAttribute('href', ann.linkUrl);
-          if (/^https?:\/\//i.test(ann.linkUrl)) {
-            link.setAttribute('target', '_blank');
-            link.setAttribute('rel', 'noopener noreferrer');
-          } else {
-            link.removeAttribute('target');
-            link.removeAttribute('rel');
-          }
+          if (/^https?:\/\//i.test(ann.linkUrl)) { link.target = '_blank'; link.rel = 'noopener noreferrer'; }
+          else { link.removeAttribute('target'); link.removeAttribute('rel'); }
           link.style.display = 'inline';
         } else {
           link.style.display = 'none';
@@ -900,24 +1236,28 @@ function renderContent(data) {
 
   const heroImg = document.getElementById('hero-image');
   if (heroImg && hero.image) {
-    heroImg.setAttribute('src', normalizeMediaPath(hero.image));
+    const nextSrc = normalizeMediaPath(hero.image);
+    if (heroImg.getAttribute('src') !== nextSrc) {
+      heroImg.parentElement?.classList.remove('is-loaded');
+      heroImg.parentElement && delete heroImg.parentElement.dataset.shimmerBound;
+      heroImg.setAttribute('src', nextSrc);
+    }
     if (hero.imageAlt) heroImg.setAttribute('alt', hero.imageAlt);
   }
 
   if (Array.isArray(hero.quickStats)) {
-    const statsWrap = document.getElementById('hero-quick-stats');
-    if (statsWrap) {
-      statsWrap.innerHTML = '';
+    const sw = document.getElementById('hero-quick-stats');
+    if (sw) {
+      sw.innerHTML = '';
       hero.quickStats.forEach((s) => {
         const chip = createEl('div', 'stat-chip glass-card-subtle');
         chip.appendChild(createEl('strong', 'stat-title', s.title));
         chip.appendChild(createEl('span', 'stat-sub', s.subtitle));
-        statsWrap.appendChild(chip);
+        sw.appendChild(chip);
       });
     }
   }
 
-  // Slideshow
   renderSlideshow(c.slideshow);
 
   // Notice Board
@@ -932,7 +1272,7 @@ function renderContent(data) {
         const card = createEl('article', 'notice-card surface-card reveal');
         const meta = createEl('div', 'notice-meta');
         meta.appendChild(createEl('span', 'notice-date', n.date));
-        const tag = String(n.tag || n.category || 'Update');
+        const tag = String(n.tag || 'Update');
         meta.appendChild(createEl('span', `notice-tag tag-${tag.toLowerCase()}`, tag));
         card.appendChild(meta);
         card.appendChild(createEl('h3', '', n.title));
@@ -940,10 +1280,8 @@ function renderContent(data) {
         if (n.actionLabel && n.actionUrl) {
           const a = createEl('a', 'notice-action', `${n.actionLabel} →`);
           a.setAttribute('href', n.actionUrl);
-          if (/^https?:\/\//i.test(n.actionUrl)) {
-            a.setAttribute('target', '_blank');
-            a.setAttribute('rel', 'noopener noreferrer');
-          }
+          if (n.actionUrl === '#apply') a.setAttribute('data-open-admission-modal', '');
+          else if (/^https?:\/\//i.test(n.actionUrl)) { a.target = '_blank'; a.rel = 'noopener noreferrer'; }
           card.appendChild(a);
         }
         grid.appendChild(card);
@@ -951,7 +1289,7 @@ function renderContent(data) {
     }
   }
 
-  // About & Academics
+  // About
   const about = c.about || {};
   setText('about-eyebrow', about.eyebrow);
   setText('about-heading', about.heading);
@@ -973,7 +1311,7 @@ function renderContent(data) {
     }
   }
 
-  // Founder's Welcome
+  // Founder
   const f = c.founder || {};
   setText('founder-eyebrow', f.eyebrow);
   setText('founder-heading', f.heading);
@@ -983,11 +1321,12 @@ function renderContent(data) {
   setText('founder-role', f.role);
   const fImg = document.getElementById('founder-portrait');
   if (fImg && f.portrait) {
-    fImg.src = normalizeMediaPath(f.portrait);
+    const nextSrc = normalizeMediaPath(f.portrait);
+    if (fImg.getAttribute('src') !== nextSrc) fImg.src = nextSrc;
     if (f.portraitAlt) fImg.alt = f.portraitAlt;
   }
 
-  // Safety Strip
+  // Safety
   const saf = c.safety || {};
   setText('safety-heading', saf.heading);
   setText('safety-subtitle', saf.subtitle);
@@ -1028,10 +1367,10 @@ function renderContent(data) {
     }
   }
 
-  // Timetable
+  // Class-wise Timetable Tables
   renderTimetable(c.timetable);
 
-  // Gallery (accessible button inside figure)
+  // Gallery
   const gal = c.gallery || {};
   setText('gallery-heading', gal.heading);
   setText('gallery-subtitle', gal.subtitle);
@@ -1049,7 +1388,7 @@ function renderContent(data) {
         const btn = createEl('button', 'gallery-card-btn');
         btn.type = 'button';
         btn.setAttribute('aria-label', `View ${item.caption}`);
-        const wrap = createEl('div', 'gallery-img-wrap');
+        const wrap = createEl('div', 'gallery-img-wrap img-shimmer');
         const img = document.createElement('img');
         img.src = item.image;
         img.alt = item.alt;
@@ -1064,7 +1403,7 @@ function renderContent(data) {
     }
   }
 
-  // Academic Calendar
+  // Calendar
   const cal = c.calendar || {};
   setText('calendar-heading', cal.heading);
   setText('calendar-subtitle', cal.subtitle);
@@ -1076,8 +1415,7 @@ function renderContent(data) {
         const card = createEl('div', 'cal-card');
         const top = createEl('div', 'cal-top');
         top.appendChild(createEl('span', 'cal-date', item.date));
-        const typeKey = String(item.type || '').toLowerCase().replace(/\s+/g, '-');
-        top.appendChild(createEl('span', `cal-pill type-${typeKey}`, item.type || 'Date'));
+        top.appendChild(createEl('span', `cal-pill type-${String(item.type || '').toLowerCase().replace(/\s+/g, '-')}`, item.type || 'Date'));
         card.appendChild(top);
         card.appendChild(createEl('h3', '', item.title));
         cg.appendChild(card);
@@ -1085,12 +1423,12 @@ function renderContent(data) {
     }
   }
 
-  // Admissions & Age Calculator
+  // Admissions & Age Calc
   const adm = c.admissions || {};
   setText('admissions-badge', adm.badge);
   setText('admissions-heading', adm.heading);
   setText('admissions-subtitle', adm.subtitle);
-  setText('admissions-cta-text', adm.ctaText || 'Fill Admission Google Form');
+  setText('admissions-cta-text', adm.ctaText || 'Apply for Admission');
   setText('admissions-fee-btn-text', adm.feeBtnText || 'View Fee Structure');
   setText('admissions-note', adm.eligibilityNote);
   if (Array.isArray(adm.steps)) {
@@ -1115,23 +1453,22 @@ function renderContent(data) {
   setText('age-calc-note', ac.cutoffNote);
   if (ac.cutoffDate && /^\d{4}-\d{2}-\d{2}$/.test(ac.cutoffDate)) {
     ageCutoffDate = ac.cutoffDate;
-    const dobInput = document.getElementById('child-dob');
-    if (dobInput) dobInput.setAttribute('max', ageCutoffDate);
+    document.getElementById('child-dob')?.setAttribute('max', ageCutoffDate);
+    document.getElementById('adm-dob')?.setAttribute('max', ageCutoffDate);
   }
 
   // Timings
-  const timings = c.timings || {};
-  setText('timings-hours', timings.hours);
-  setText('timings-days', timings.days);
-  setText('timings-office', timings.officeHours);
-  setText('timings-note', timings.note);
-  setText('footer-hours', timings.hours);
-  setText('footer-days', timings.days);
+  const t = c.timings || {};
+  setText('timings-hours', t.hours);
+  setText('timings-days', t.days);
+  setText('timings-office', t.officeHours);
+  setText('timings-note', t.note);
+  setText('footer-hours', t.hours);
+  setText('footer-days', t.days);
 
-  // Fee Modal
   renderFeeModal(c.feeStructure, contact);
 
-  // FAQ Accordion
+  // FAQs
   const faq = c.faqs || {};
   setText('faq-heading', faq.heading);
   setText('faq-subtitle', faq.subtitle);
@@ -1149,7 +1486,7 @@ function renderContent(data) {
     }
   }
 
-  // Contact & Links
+  // Contact
   setText('contact-heading', contact.heading);
   setText('contact-subtitle', contact.subtitle);
   setText('contact-phone', contact.phoneDisplay);
@@ -1159,30 +1496,23 @@ function renderContent(data) {
   setText('contact-address-1', contact.addressLine1);
   setText('contact-address-2', contact.addressLine2);
   setHref('contact-directions-link', contact.mapDirectionsUrl);
-
   const mapIframe = document.getElementById('contact-map');
   if (mapIframe && contact.mapEmbedUrl) mapIframe.setAttribute('src', contact.mapEmbedUrl);
 
-  if (contact.formUrl) {
-    setHref('nav-apply-btn', contact.formUrl);
-    setHref('hero-apply-btn', contact.formUrl);
-    setHref('admissions-apply-btn', contact.formUrl);
-  }
   setHref('hero-whatsapp-btn', waUrl);
   setHref('contact-whatsapp-btn', waUrl);
   setHref('floating-whatsapp', waUrl);
 
-  // Footer with auto-updated current year
+  // Footer
   const footer = c.footer || {};
   setText('footer-summary', footer.summary);
-  const year = new Date().getFullYear();
-  const holder = footer.copyrightHolder || 'Meta Minds Primary School, Tirupati. All rights reserved.';
-  setText('footer-copyright', `© ${year} ${holder}`);
+  setText('footer-copyright', `© ${new Date().getFullYear()} ${footer.copyrightHolder || 'Meta Minds Primary School, Tirupati. All rights reserved.'}`);
 
+  attachImageShimmer(document);
   observeReveals();
 }
 
-/* ---------- 8. Lightbox, Menu, Banner & Scroll Reveal ---------- */
+/* ---------- 9. Lightbox, Menu, Banner & Scroll Reveal ---------- */
 function openLightbox(index, trigger) {
   if (!galleryItemsState.length) return;
   lastFocusBeforeModal = trigger || document.activeElement;
@@ -1190,14 +1520,20 @@ function openLightbox(index, trigger) {
   const item = galleryItemsState[activeLightboxIndex];
   const modal = document.getElementById('lightbox');
   const img = document.getElementById('lightbox-img');
+  const fig = img?.closest('.img-shimmer');
   const cap = document.getElementById('lightbox-caption');
   if (!modal || !img || !cap) return;
 
+  if (fig) {
+    fig.classList.remove('is-loaded');
+    delete fig.dataset.shimmerBound;
+  }
   img.src = item.image;
   img.alt = item.alt;
   cap.textContent = item.caption;
   modal.hidden = false;
   document.body.style.overflow = 'hidden';
+  if (fig) attachImageShimmer(modal);
   document.getElementById('lightbox-close')?.focus();
 }
 
@@ -1206,9 +1542,7 @@ function closeLightbox() {
   if (!modal || modal.hidden) return;
   modal.hidden = true;
   document.body.style.overflow = '';
-  if (lastFocusBeforeModal && typeof lastFocusBeforeModal.focus === 'function') {
-    lastFocusBeforeModal.focus();
-  }
+  lastFocusBeforeModal?.focus?.();
 }
 
 function setupLightbox() {
@@ -1227,11 +1561,8 @@ function setupLightbox() {
 }
 
 function setupAnnouncementBanner() {
-  const btn = document.getElementById('announcement-dismiss');
-  const bar = document.getElementById('announcement-bar');
-  if (!btn || !bar) return;
-  btn.addEventListener('click', () => {
-    bar.classList.add('is-hidden');
+  document.getElementById('announcement-dismiss')?.addEventListener('click', () => {
+    document.getElementById('announcement-bar')?.classList.add('is-hidden');
     try { sessionStorage.setItem('mm_announcement_dismissed', 'true'); } catch (_) {}
   });
 }
@@ -1240,24 +1571,15 @@ function setupMobileMenu() {
   const toggle = document.getElementById('menu-toggle');
   const nav = document.getElementById('primary-nav');
   if (!toggle || !nav) return;
-
-  const close = () => {
-    toggle.setAttribute('aria-expanded', 'false');
-    nav.classList.remove('is-open');
-  };
-
+  const close = () => { toggle.setAttribute('aria-expanded', 'false'); nav.classList.remove('is-open'); };
   toggle.addEventListener('click', () => {
     const open = toggle.getAttribute('aria-expanded') !== 'true';
     toggle.setAttribute('aria-expanded', String(open));
     nav.classList.toggle('is-open', open);
   });
-  nav.querySelectorAll('a').forEach((a) => a.addEventListener('click', close));
-  document.addEventListener('click', (e) => {
-    if (!nav.contains(e.target) && !toggle.contains(e.target)) close();
-  });
-  document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape') close();
-  });
+  nav.querySelectorAll('a, button').forEach((el) => el.addEventListener('click', close));
+  document.addEventListener('click', (e) => { if (!nav.contains(e.target) && !toggle.contains(e.target)) close(); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') close(); });
 }
 
 function setupStickyHeader() {
@@ -1288,9 +1610,7 @@ function observeReveals() {
       { threshold: 0.08, rootMargin: '0px 0px -24px 0px' }
     );
   }
-  els.forEach((el) => {
-    if (!el.classList.contains('is-visible')) revealObserver.observe(el);
-  });
+  els.forEach((el) => { if (!el.classList.contains('is-visible')) revealObserver.observe(el); });
 }
 
 async function loadSiteContent() {
@@ -1306,13 +1626,15 @@ async function loadSiteContent() {
 
 document.addEventListener('DOMContentLoaded', () => {
   document.body.classList.add('js-ready');
-  runSplashLoader();
+  attachImageShimmer(document);
   setupThemeToggle();
   setupAnnouncementBanner();
   setupMobileMenu();
   setupStickyHeader();
   setupCarouselControls();
+  setupTimetableDownloads();
   setupFeeModal();
+  setupAdmissionModal();
   setupAgeCalculator();
   setupLightbox();
   loadSiteContent();

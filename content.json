@@ -84,8 +84,8 @@
         "tag": "Admissions",
         "title": "Admissions Open for 2027–28 Academic Year",
         "summary": "English Medium applications are now open for Nursery, LKG, UKG, and Classes 1 to 5 under the AP State Board curriculum.",
-        "actionLabel": "Submit Inquiry Form",
-        "actionUrl": "https://docs.google.com/forms/d/e/1FAIpQLSfExampleMetaMindsAdmissionForm/viewform"
+        "actionLabel": "Open Admission Form",
+        "actionUrl": "#apply"
       },
       {
         "date": "09 Jan 2027",
@@ -98,10 +98,10 @@
       {
         "date": "25 Jan 2027",
         "tag": "Update",
-        "title": "Fee Structure & Age Eligibility Published",
-        "summary": "Check illustrative 2027–28 tuition details and instantly verify your child's eligible class using our new online tools.",
-        "actionLabel": "View Admissions Tools",
-        "actionUrl": "#admissions"
+        "title": "Fee Sheet & Class Timetables Available",
+        "summary": "View or download illustrative 2027–28 fee sheets and separate Monday–Saturday timetables for every grade from Nursery to Class 5.",
+        "actionLabel": "View Timetables",
+        "actionUrl": "#timetable"
       }
     ]
   },
@@ -143,31 +143,11 @@
     "heading": "Safety & Caregiver Standards",
     "subtitle": "Thoughtful everyday safeguards designed for your child's comfort and your complete peace of mind.",
     "items": [
-      {
-        "icon": "cctv",
-        "title": "CCTV-Monitored Zones",
-        "detail": "Gates, corridors & common spaces"
-      },
-      {
-        "icon": "ratio",
-        "title": "Small Class Ratio",
-        "detail": "Personal attention for every child"
-      },
-      {
-        "icon": "firstaid",
-        "title": "First-Aid Readiness",
-        "detail": "Trained staff & equipped care kit"
-      },
-      {
-        "icon": "verified",
-        "title": "Verified Caring Staff",
-        "detail": "Background-checked educators & helpers"
-      },
-      {
-        "icon": "pickup",
-        "title": "Secure Pick-Up Protocol",
-        "detail": "Authorized parent ID verification"
-      }
+      { "icon": "cctv", "title": "CCTV-Monitored Zones", "detail": "Gates, corridors & common spaces" },
+      { "icon": "ratio", "title": "Small Class Ratio", "detail": "Personal attention for every child" },
+      { "icon": "firstaid", "title": "First-Aid Readiness", "detail": "Trained staff & equipped care kit" },
+      { "icon": "verified", "title": "Verified Caring Staff", "detail": "Background-checked educators & helpers" },
+      { "icon": "pickup", "title": "Secure Pick-Up Protocol", "detail": "Authorized parent ID verification" }
     ]
   },
   "facilities": {
@@ -202,58 +182,143 @@
     ]
   },
   "timetable": {
-    "heading": "Daily School Timetable",
-    "subtitle": "A balanced 9:00 AM – 4:00 PM rhythm (Monday to Saturday) blending strong academics, movement, creativity, and rest.",
-    "tabs": [
+    "heading": "Class-Wise Weekly Timetable",
+    "subtitle": "Separate Monday to Saturday timetables (9:00 AM – 4:00 PM) for every grade from Nursery to Class 5. Download as CSV or print to PDF anytime.",
+    "grades": [
       {
-        "id": "early",
-        "label": "Nursery – UKG",
-        "note": "Gentle play-first pace with extra snack breaks, rhymes, motor skills, and story time.",
+        "id": "nursery",
+        "label": "Nursery",
+        "note": "Gentle play-based English Medium schedule with rhymes, sensory play, storytelling, extra snacks, and joyful routines.",
         "rows": [
-          { "time": "9:00 – 9:20 AM", "subject": "Morning Welcome & Prayer Assembly", "type": "Assembly" },
-          { "time": "9:20 – 10:15 AM", "subject": "Circle Time, Phonics & English Rhymes", "type": "Academics" },
-          { "time": "10:15 – 10:35 AM", "subject": "Short Fruit Snack & Water Break", "type": "Break / Lunch" },
-          { "time": "10:35 – 11:30 AM", "subject": "Numbers, Shapes & Hands-On Sorting", "type": "Academics" },
-          { "time": "11:30 – 12:15 PM", "subject": "Outdoor Play & Motor Games", "type": "Activity / Play" },
-          { "time": "12:15 – 1:00 PM", "subject": "Lunch Break & Quiet Reset", "type": "Break / Lunch" },
-          { "time": "1:00 – 1:50 PM", "subject": "Art, Craft, Clay & Music Time", "type": "Activity / Play" },
-          { "time": "1:50 – 2:45 PM", "subject": "Storytelling, Telugu Songs & Picture Talk", "type": "Academics" },
-          { "time": "2:45 – 3:05 PM", "subject": "Afternoon Break", "type": "Break / Lunch" },
-          { "time": "3:05 – 4:00 PM", "subject": "Smart Board Fun & Supervised Dismissal", "type": "Activity / Play" }
+          { "time": "9:00 – 9:20 AM", "type": "Assembly", "mon": "Welcome & Prayer", "tue": "Action Songs", "wed": "Welcome & Prayer", "thu": "Good Habits Talk", "fri": "Action Songs", "sat": "Cheerful Assembly" },
+          { "time": "9:20 – 10:10 AM", "type": "Academics", "mon": "Circle Time & ABC", "tue": "English Rhymes", "wed": "Alphabet Tracing", "thu": "Picture Talk", "fri": "Phonics Sounds", "sat": "Story & Show-Tell" },
+          { "time": "10:10 – 10:35 AM", "type": "Break", "mon": "Fruit Snack Break", "tue": "Fruit Snack Break", "wed": "Fruit Snack Break", "thu": "Fruit Snack Break", "fri": "Fruit Snack Break", "sat": "Fruit Snack Break" },
+          { "time": "10:35 – 11:25 AM", "type": "Academics", "mon": "Shapes & Colors", "tue": "Counting 1–10", "wed": "Big / Small Play", "thu": "Number Rhymes", "fri": "Sorting Beads", "sat": "Puzzle Corner" },
+          { "time": "11:25 – 12:15 PM", "type": "Activity", "mon": "Outdoor Play", "tue": "Music & Dance", "wed": "Outdoor Play", "thu": "Yoga Stretches", "fri": "Outdoor Play", "sat": "Fun Games" },
+          { "time": "12:15 – 1:05 PM", "type": "Break", "mon": "Lunch & Quiet Time", "tue": "Lunch & Quiet Time", "wed": "Lunch & Quiet Time", "thu": "Lunch & Quiet Time", "fri": "Lunch & Quiet Time", "sat": "Lunch & Quiet Time" },
+          { "time": "1:05 – 1:55 PM", "type": "Activity", "mon": "Clay Modeling", "tue": "Finger Painting", "wed": "Paper Tearing", "thu": "Crayon Coloring", "fri": "Craft Activity", "sat": "Puppet Show" },
+          { "time": "1:55 – 2:45 PM", "type": "Language", "mon": "Telugu Oral Rhymes", "tue": "Story Corner", "wed": "Telugu Oral Words", "thu": "English Flashcards", "fri": "Story Corner", "sat": "Moral Story" },
+          { "time": "2:45 – 3:05 PM", "type": "Break", "mon": "Snack & Water", "tue": "Snack & Water", "wed": "Snack & Water", "thu": "Snack & Water", "fri": "Snack & Water", "sat": "Snack & Water" },
+          { "time": "3:05 – 4:00 PM", "type": "Activity", "mon": "Smart Board Videos", "tue": "Free Toy Play", "wed": "Smart Board Songs", "thu": "Blocks & Building", "fri": "Nature Walk", "sat": "Pack-Up & Games" }
         ]
       },
       {
-        "id": "primary-low",
-        "label": "Classes 1 & 2",
-        "note": "Foundational AP State Board literacy and numeracy with active breaks and visual smart lessons.",
+        "id": "lkg",
+        "label": "LKG",
+        "note": "Building early English phonics, pre-writing strokes, numbers, and joyful Telugu oral vocabulary.",
         "rows": [
-          { "time": "9:00 – 9:25 AM", "subject": "Morning Assembly, Thought & Values", "type": "Assembly" },
-          { "time": "9:25 – 10:20 AM", "subject": "English Reading, Phonics & Writing", "type": "Academics" },
-          { "time": "10:20 – 10:40 AM", "subject": "Morning Snack & Water Break", "type": "Break / Lunch" },
-          { "time": "10:40 – 11:35 AM", "subject": "Mathematics & Mental Puzzles", "type": "Academics" },
-          { "time": "11:35 – 12:25 PM", "subject": "Telugu Language & Oral Expression", "type": "Academics" },
-          { "time": "12:25 – 1:10 PM", "subject": "Lunch Break", "type": "Break / Lunch" },
-          { "time": "1:10 – 2:00 PM", "subject": "EVS (Nature & Surroundings) + Smart Board", "type": "Academics" },
-          { "time": "2:00 – 2:45 PM", "subject": "Hindi Basics / Reading Corner", "type": "Academics" },
-          { "time": "2:45 – 3:00 PM", "subject": "Short Rest & Water Break", "type": "Break / Lunch" },
-          { "time": "3:00 – 4:00 PM", "subject": "Games, Art & Diary Wrap-Up", "type": "Activity / Play" }
+          { "time": "9:00 – 9:20 AM", "type": "Assembly", "mon": "Morning Assembly", "tue": "Rhyme & Rhythm", "wed": "Morning Assembly", "thu": "Good Manners", "fri": "Morning Assembly", "sat": "Talent Circle" },
+          { "time": "9:20 – 10:15 AM", "type": "Academics", "mon": "English Phonics", "tue": "Letter Writing", "wed": "English Reading", "thu": "Rhymes & Speaking", "fri": "Sight Words", "sat": "English Fun Quiz" },
+          { "time": "10:15 – 10:35 AM", "type": "Break", "mon": "Fruit & Water Break", "tue": "Fruit & Water Break", "wed": "Fruit & Water Break", "thu": "Fruit & Water Break", "fri": "Fruit & Water Break", "sat": "Fruit & Water Break" },
+          { "time": "10:35 – 11:30 AM", "type": "Academics", "mon": "Numbers 1–50", "tue": "Shapes & Patterns", "wed": "Number Writing", "thu": "Counting Objects", "fri": "Math Games", "sat": "Number Puzzles" },
+          { "time": "11:30 – 12:15 PM", "type": "Language", "mon": "Telugu Oral & Song", "tue": "Telugu Letters", "wed": "Telugu Oral & Song", "thu": "Hindi Oral Rhymes", "fri": "Telugu Words", "sat": "Reading Corner" },
+          { "time": "12:15 – 1:05 PM", "type": "Break", "mon": "Lunch Break", "tue": "Lunch Break", "wed": "Lunch Break", "thu": "Lunch Break", "fri": "Lunch Break", "sat": "Lunch Break" },
+          { "time": "1:05 – 1:55 PM", "type": "Academics", "mon": "My World (EVS)", "tue": "Animals & Birds", "wed": "Colors & Seasons", "thu": "Smart Board EVS", "fri": "Good Habits", "sat": "Nature Observation" },
+          { "time": "1:55 – 2:45 PM", "type": "Activity", "mon": "Art & Coloring", "tue": "Outdoor Play", "wed": "Clay & Craft", "thu": "Outdoor Play", "fri": "Music & Dance", "sat": "Group Games" },
+          { "time": "2:45 – 3:05 PM", "type": "Break", "mon": "Afternoon Break", "tue": "Afternoon Break", "wed": "Afternoon Break", "thu": "Afternoon Break", "fri": "Afternoon Break", "sat": "Afternoon Break" },
+          { "time": "3:05 – 4:00 PM", "type": "Activity", "mon": "Storytelling", "tue": "Smart Board Fun", "wed": "Building Blocks", "thu": "Action Games", "fri": "Craft Showcase", "sat": "Weekly Recap" }
         ]
       },
       {
-        "id": "primary-high",
-        "label": "Classes 3 – 5",
-        "note": "Structured English Medium AP State Board learning preparing confident, curious learners.",
+        "id": "ukg",
+        "label": "UKG",
+        "note": "Strong bridge from Early Years into Class 1 with reading fluency, simple addition, Telugu & introductory Hindi.",
         "rows": [
-          { "time": "9:00 – 9:25 AM", "subject": "Morning Assembly & Current Affairs", "type": "Assembly" },
-          { "time": "9:25 – 10:15 AM", "subject": "English Grammar & Comprehension", "type": "Academics" },
-          { "time": "10:15 – 10:30 AM", "subject": "Short Break & Water", "type": "Break / Lunch" },
-          { "time": "10:30 – 11:25 AM", "subject": "Mathematics & Problem Solving", "type": "Academics" },
-          { "time": "11:25 – 12:20 PM", "subject": "Science / EVS with Smart Board Visuals", "type": "Academics" },
-          { "time": "12:20 – 1:05 PM", "subject": "Lunch Break", "type": "Break / Lunch" },
-          { "time": "1:05 – 1:55 PM", "subject": "Telugu Literature & Writing", "type": "Academics" },
-          { "time": "1:55 – 2:45 PM", "subject": "Hindi Language & Conversation", "type": "Academics" },
-          { "time": "2:45 – 3:00 PM", "subject": "Afternoon Break", "type": "Break / Lunch" },
-          { "time": "3:00 – 4:00 PM", "subject": "Sports, Library, Projects & Revision", "type": "Activity / Play" }
+          { "time": "9:00 – 9:20 AM", "type": "Assembly", "mon": "Assembly & Pledge", "tue": "Thought of Day", "wed": "Assembly & Pledge", "thu": "Values Story", "fri": "Assembly & Pledge", "sat": "Show & Tell" },
+          { "time": "9:20 – 10:15 AM", "type": "Academics", "mon": "English Phonics", "tue": "3-Letter Words", "wed": "Sentence Reading", "thu": "Cursive Practice", "fri": "Dictation & Story", "sat": "Spoken English" },
+          { "time": "10:15 – 10:35 AM", "type": "Break", "mon": "Snack Break", "tue": "Snack Break", "wed": "Snack Break", "thu": "Snack Break", "fri": "Snack Break", "sat": "Snack Break" },
+          { "time": "10:35 – 11:30 AM", "type": "Academics", "mon": "Numbers 1–100", "tue": "Simple Addition", "wed": "Simple Subtraction", "thu": "Time & Coins", "fri": "Shapes & Sizes", "sat": "Math Worksheets" },
+          { "time": "11:30 – 12:20 PM", "type": "Language", "mon": "Telugu Achulu", "tue": "Telugu Hallulu", "wed": "Hindi Swar Intro", "thu": "Telugu Reading", "fri": "Hindi Oral Words", "sat": "Library Stories" },
+          { "time": "12:20 – 1:10 PM", "type": "Break", "mon": "Lunch Break", "tue": "Lunch Break", "wed": "Lunch Break", "thu": "Lunch Break", "fri": "Lunch Break", "sat": "Lunch Break" },
+          { "time": "1:10 – 2:00 PM", "type": "Academics", "mon": "EVS: My Family", "tue": "EVS: Plants", "wed": "Smart Board Quiz", "thu": "EVS: Helpers", "fri": "EVS: Cleanliness", "sat": "Project Corner" },
+          { "time": "2:00 – 2:45 PM", "type": "Activity", "mon": "Drawing & Craft", "tue": "Music & Dance", "wed": "Outdoor Play", "thu": "Yoga & Balance", "fri": "Origami Craft", "sat": "Team Play" },
+          { "time": "2:45 – 3:05 PM", "type": "Break", "mon": "Water & Rest", "tue": "Water & Rest", "wed": "Water & Rest", "thu": "Water & Rest", "fri": "Water & Rest", "sat": "Water & Rest" },
+          { "time": "3:05 – 4:00 PM", "type": "Activity", "mon": "Guided Play", "tue": "Flashcard Games", "wed": "Reading Circle", "thu": "Outdoor Sports", "fri": "Smart Board Story", "sat": "Diary & Revision" }
+        ]
+      },
+      {
+        "id": "class-1",
+        "label": "Class 1",
+        "note": "English Medium AP State Board foundation building fluent reading, writing, arithmetic, Telugu & Hindi basics.",
+        "rows": [
+          { "time": "9:00 – 9:25 AM", "type": "Assembly", "mon": "Prayer & News", "tue": "Prayer & Values", "wed": "Prayer & News", "thu": "English Poem", "fri": "Prayer & Values", "sat": "Student Assembly" },
+          { "time": "9:25 – 10:15 AM", "type": "Academics", "mon": "English Literature", "tue": "English Grammar", "wed": "English Reading", "thu": "English Writing", "fri": "English Speaking", "sat": "Spellings & Quiz" },
+          { "time": "10:15 – 10:35 AM", "type": "Break", "mon": "Morning Break", "tue": "Morning Break", "wed": "Morning Break", "thu": "Morning Break", "fri": "Morning Break", "sat": "Morning Break" },
+          { "time": "10:35 – 11:25 AM", "type": "Academics", "mon": "Mathematics", "tue": "Mathematics", "wed": "Mental Math", "thu": "Mathematics", "fri": "Math Activity", "sat": "Number Lab" },
+          { "time": "11:25 – 12:15 PM", "type": "Language", "mon": "Telugu", "tue": "Telugu", "wed": "Hindi", "thu": "Telugu", "fri": "Hindi", "sat": "Telugu Stories" },
+          { "time": "12:15 – 1:05 PM", "type": "Break", "mon": "Lunch Break", "tue": "Lunch Break", "wed": "Lunch Break", "thu": "Lunch Break", "fri": "Lunch Break", "sat": "Lunch Break" },
+          { "time": "1:05 – 1:55 PM", "type": "Academics", "mon": "EVS", "tue": "EVS (Smart Board)", "wed": "EVS", "thu": "EVS Activity", "fri": "General Knowledge", "sat": "Art & Craft" },
+          { "time": "1:55 – 2:45 PM", "type": "Language", "mon": "Handwriting", "tue": "Hindi Basics", "wed": "Reading Corner", "thu": "Spoken English", "fri": "Library", "sat": "Music / Dance" },
+          { "time": "2:45 – 3:00 PM", "type": "Break", "mon": "Water & Rest", "tue": "Water & Rest", "wed": "Water & Rest", "thu": "Water & Rest", "fri": "Water & Rest", "sat": "Water & Rest" },
+          { "time": "3:00 – 4:00 PM", "type": "Activity", "mon": "Sports & Play", "tue": "Drawing & Craft", "wed": "Smart Board Fun", "thu": "Sports & Yoga", "fri": "Club Activities", "sat": "Weekly Revision" }
+        ]
+      },
+      {
+        "id": "class-2",
+        "label": "Class 2",
+        "note": "Strengthening comprehension, core math operations, AP State Board EVS, Telugu writing & Hindi conversation.",
+        "rows": [
+          { "time": "9:00 – 9:25 AM", "type": "Assembly", "mon": "Prayer & Pledge", "tue": "Prayer & Thought", "wed": "Prayer & News", "thu": "Telugu Song", "fri": "Prayer & Pledge", "sat": "Class Showcase" },
+          { "time": "9:25 – 10:15 AM", "type": "Academics", "mon": "Mathematics", "tue": "Mathematics", "wed": "Mathematics", "thu": "Mental Math", "fri": "Mathematics", "sat": "Math Puzzles" },
+          { "time": "10:15 – 10:35 AM", "type": "Break", "mon": "Morning Break", "tue": "Morning Break", "wed": "Morning Break", "thu": "Morning Break", "fri": "Morning Break", "sat": "Morning Break" },
+          { "time": "10:35 – 11:25 AM", "type": "Academics", "mon": "English Prose", "tue": "English Grammar", "wed": "English Reading", "thu": "English Poem", "fri": "Spoken English", "sat": "Story Writing" },
+          { "time": "11:25 – 12:15 PM", "type": "Language", "mon": "Telugu", "tue": "Hindi", "wed": "Telugu", "thu": "Hindi", "fri": "Telugu", "sat": "Hindi Rhymes" },
+          { "time": "12:15 – 1:05 PM", "type": "Break", "mon": "Lunch Break", "tue": "Lunch Break", "wed": "Lunch Break", "thu": "Lunch Break", "fri": "Lunch Break", "sat": "Lunch Break" },
+          { "time": "1:05 – 1:55 PM", "type": "Academics", "mon": "EVS", "tue": "EVS", "wed": "EVS (Smart Board)", "thu": "EVS Notebook", "fri": "GK & Values", "sat": "Science Fun" },
+          { "time": "1:55 – 2:45 PM", "type": "Activity", "mon": "Computer Intro", "tue": "Art & Craft", "wed": "Reading Corner", "thu": "Music & Dance", "fri": "Handwriting", "sat": "Library" },
+          { "time": "2:45 – 3:00 PM", "type": "Break", "mon": "Water & Rest", "tue": "Water & Rest", "wed": "Water & Rest", "thu": "Water & Rest", "fri": "Water & Rest", "sat": "Water & Rest" },
+          { "time": "3:00 – 4:00 PM", "type": "Activity", "mon": "Outdoor Games", "tue": "Yoga & Drills", "wed": "Creative Club", "thu": "Outdoor Games", "fri": "Smart Board Quiz", "sat": "Revision & Diary" }
+        ]
+      },
+      {
+        "id": "class-3",
+        "label": "Class 3",
+        "note": "Concept-rich AP State Board subjects across English, Telugu, Hindi, Math, EVS & interactive Smart Board modules.",
+        "rows": [
+          { "time": "9:00 – 9:25 AM", "type": "Assembly", "mon": "Assembly & News", "tue": "Assembly & Values", "wed": "Assembly & News", "thu": "Quiz Morning", "fri": "Assembly & Pledge", "sat": "Talent Spot" },
+          { "time": "9:25 – 10:15 AM", "type": "Academics", "mon": "English", "tue": "English Grammar", "wed": "English", "thu": "English Comp.", "fri": "English", "sat": "Reading & Debate" },
+          { "time": "10:15 – 10:30 AM", "type": "Break", "mon": "Short Break", "tue": "Short Break", "wed": "Short Break", "thu": "Short Break", "fri": "Short Break", "sat": "Short Break" },
+          { "time": "10:30 – 11:25 AM", "type": "Academics", "mon": "Mathematics", "tue": "Mathematics", "wed": "Mathematics", "thu": "Math Lab", "fri": "Mathematics", "sat": "Olympiad Math" },
+          { "time": "11:25 – 12:20 PM", "type": "Academics", "mon": "EVS (Smart Board)", "tue": "EVS", "wed": "EVS", "thu": "EVS Project", "fri": "EVS", "sat": "GK & Current" },
+          { "time": "12:20 – 1:05 PM", "type": "Break", "mon": "Lunch Break", "tue": "Lunch Break", "wed": "Lunch Break", "thu": "Lunch Break", "fri": "Lunch Break", "sat": "Lunch Break" },
+          { "time": "1:05 – 1:55 PM", "type": "Language", "mon": "Telugu", "tue": "Telugu", "wed": "Telugu Grammar", "thu": "Telugu", "fri": "Telugu", "sat": "Telugu Reading" },
+          { "time": "1:55 – 2:45 PM", "type": "Language", "mon": "Hindi", "tue": "Hindi", "wed": "Hindi", "thu": "Hindi", "fri": "Spoken English", "sat": "Art & Craft" },
+          { "time": "2:45 – 3:00 PM", "type": "Break", "mon": "Afternoon Break", "tue": "Afternoon Break", "wed": "Afternoon Break", "thu": "Afternoon Break", "fri": "Afternoon Break", "sat": "Afternoon Break" },
+          { "time": "3:00 – 4:00 PM", "type": "Activity", "mon": "Sports & PT", "tue": "Computer Basics", "wed": "Library", "thu": "Sports & Yoga", "fri": "Activity Club", "sat": "Weekly Revision" }
+        ]
+      },
+      {
+        "id": "class-4",
+        "label": "Class 4",
+        "note": "Deepening AP State Board problem-solving, Science/EVS experiments, fluent trilingual skills & teamwork.",
+        "rows": [
+          { "time": "9:00 – 9:25 AM", "type": "Assembly", "mon": "Assembly & News", "tue": "Values & Thought", "wed": "Assembly & News", "thu": "Science Fact", "fri": "Assembly & Pledge", "sat": "Open Stage" },
+          { "time": "9:25 – 10:15 AM", "type": "Academics", "mon": "Mathematics", "tue": "Mathematics", "wed": "Mathematics", "thu": "Mathematics", "fri": "Math Practice", "sat": "Problem Lab" },
+          { "time": "10:15 – 10:30 AM", "type": "Break", "mon": "Short Break", "tue": "Short Break", "wed": "Short Break", "thu": "Short Break", "fri": "Short Break", "sat": "Short Break" },
+          { "time": "10:30 – 11:25 AM", "type": "Academics", "mon": "Science / EVS", "tue": "EVS (Smart Board)", "wed": "Science / EVS", "thu": "Science Activity", "fri": "Social Studies", "sat": "Map & Atlas Fun" },
+          { "time": "11:25 – 12:20 PM", "type": "Academics", "mon": "English", "tue": "English Grammar", "wed": "English Reading", "thu": "English", "fri": "English Writing", "sat": "Spoken English" },
+          { "time": "12:20 – 1:05 PM", "type": "Break", "mon": "Lunch Break", "tue": "Lunch Break", "wed": "Lunch Break", "thu": "Lunch Break", "fri": "Lunch Break", "sat": "Lunch Break" },
+          { "time": "1:05 – 1:55 PM", "type": "Language", "mon": "Telugu", "tue": "Telugu Grammar", "wed": "Telugu", "thu": "Telugu", "fri": "Telugu", "sat": "Hindi Story" },
+          { "time": "1:55 – 2:45 PM", "type": "Language", "mon": "Hindi", "tue": "Hindi", "wed": "Hindi Grammar", "thu": "Hindi", "fri": "GK & Quiz", "sat": "Art & Design" },
+          { "time": "2:45 – 3:00 PM", "type": "Break", "mon": "Afternoon Break", "tue": "Afternoon Break", "wed": "Afternoon Break", "thu": "Afternoon Break", "fri": "Afternoon Break", "sat": "Afternoon Break" },
+          { "time": "3:00 – 4:00 PM", "type": "Activity", "mon": "Computer Lab", "tue": "Sports & PT", "wed": "Library & Notes", "thu": "Music / Club", "fri": "Sports & Yoga", "sat": "Weekly Test Prep" }
+        ]
+      },
+      {
+        "id": "class-5",
+        "label": "Class 5",
+        "note": "Preparing confident English Medium scholars for upper school with strong AP State Board mastery and study skills.",
+        "rows": [
+          { "time": "9:00 – 9:25 AM", "type": "Assembly", "mon": "Assembly & News", "tue": "Values & Speech", "wed": "Assembly & News", "thu": "GK Spotlight", "fri": "Assembly & Pledge", "sat": "Student Forum" },
+          { "time": "9:25 – 10:15 AM", "type": "Academics", "mon": "Mathematics", "tue": "Mathematics", "wed": "Mathematics", "thu": "Geometry / Lab", "fri": "Mathematics", "sat": "Math Reasoning" },
+          { "time": "10:15 – 10:30 AM", "type": "Break", "mon": "Short Break", "tue": "Short Break", "wed": "Short Break", "thu": "Short Break", "fri": "Short Break", "sat": "Short Break" },
+          { "time": "10:30 – 11:25 AM", "type": "Academics", "mon": "English Literature", "tue": "English Grammar", "wed": "Comprehension", "thu": "English Essay", "fri": "English", "sat": "Debate & Speech" },
+          { "time": "11:25 – 12:20 PM", "type": "Academics", "mon": "Science / EVS", "tue": "Social / Map Work", "wed": "Smart Board Sci.", "thu": "Science / EVS", "fri": "Project Work", "sat": "GK & Current" },
+          { "time": "12:20 – 1:05 PM", "type": "Break", "mon": "Lunch Break", "tue": "Lunch Break", "wed": "Lunch Break", "thu": "Lunch Break", "fri": "Lunch Break", "sat": "Lunch Break" },
+          { "time": "1:05 – 1:55 PM", "type": "Language", "mon": "Telugu", "tue": "Telugu", "wed": "Telugu Grammar", "thu": "Telugu", "fri": "Telugu", "sat": "Telugu Essay" },
+          { "time": "1:55 – 2:45 PM", "type": "Language", "mon": "Hindi", "tue": "Hindi Grammar", "wed": "Hindi", "thu": "Hindi", "fri": "Computer / Tech", "sat": "Art & Craft" },
+          { "time": "2:45 – 3:00 PM", "type": "Break", "mon": "Afternoon Break", "tue": "Afternoon Break", "wed": "Afternoon Break", "thu": "Afternoon Break", "fri": "Afternoon Break", "sat": "Afternoon Break" },
+          { "time": "3:00 – 4:00 PM", "type": "Activity", "mon": "Sports & PT", "tue": "Library & Study", "wed": "Sports & Yoga", "thu": "Science / Art Club", "fri": "Sports & Games", "sat": "Weekly Revision" }
         ]
       }
     ]
@@ -350,14 +415,14 @@
   },
   "admissions": {
     "heading": "Admissions & School Timings",
-    "subtitle": "Joining the Meta Minds family for 2027–28 is simple, friendly, and transparent. Start your child's application online in under two minutes.",
+    "subtitle": "Joining the Meta Minds family for 2027–28 is simple, friendly, and transparent. Submit your inquiry right here or download the fee sheet.",
     "badge": "Now Enrolling 2027–28 • English Medium",
-    "ctaText": "Fill Admission Google Form",
+    "ctaText": "Apply for Admission",
     "feeBtnText": "View Fee Structure",
     "steps": [
       {
-        "title": "Submit Online Inquiry",
-        "description": "Click the button below to share basic student and parent details through our quick Google Form."
+        "title": "Submit Admission Inquiry",
+        "description": "Click Apply for Admission to enter student & parent details. Submissions save directly to our private school Google Sheet (once connected) or send via WhatsApp."
       },
       {
         "title": "Campus Visit & Friendly Chat",
@@ -396,7 +461,7 @@
       },
       {
         "question": "How does the 3-term fee payment schedule work?",
-        "answer": "Annual tuition can be paid easily across three equal installments in June, October, and January. Click 'View Fee Structure' in the Admissions section to see illustrative 2027–28 estimates."
+        "answer": "Annual tuition can be paid easily across three equal installments in June, October, and January. Click 'View Fee Structure' in the Admissions section to view or download illustrative 2027–28 estimates."
       }
     ]
   },
@@ -408,7 +473,8 @@
     "whatsappNumber": "919876543210",
     "whatsappMessage": "Hello Meta Minds! I would like to know more about 2027–28 English Medium admissions for Nursery to Class 5.",
     "email": "admissions@metamindsschool.example",
-    "formUrl": "https://docs.google.com/forms/d/e/1FAIpQLSfExampleMetaMindsAdmissionForm/viewform",
+    "admissionWebhookUrl": "https://script.google.com/macros/s/AKfycbzSb17_-wqvcD-7kJqU68V5Nj61WBcPoqi1qig1Uv_DydRC_8QaMcbvq-CjzaNCwQYbGA/exec",
+    "formUrl": "",
     "addressLine1": "Plot No. 12, Near Main Road (Replace with Exact Landmark)",
     "addressLine2": "Tirupati, Andhra Pradesh 517501",
     "mapEmbedUrl": "https://maps.google.com/maps?q=Tirupati,%20Andhra%20Pradesh,%20India&t=&z=13&ie=UTF8&iwloc=&output=embed",

@@ -20,7 +20,6 @@ content:
       - name: taglineShort
         label: Short Logo Subtitle
         type: string
-        description: Shown subtly under the school name in the navbar and footer.
 
       - name: theme
         label: Theme & Color Palette
@@ -30,7 +29,6 @@ content:
             label: Color Palette Preset
             type: select
             default: sunshine
-            description: Choose a cheerful color preset (includes both Light and Dark mode variants).
             options:
               values:
                 - sunshine
@@ -72,7 +70,6 @@ content:
           - name: label
             label: Small Highlight Label
             type: string
-            description: 'Example: "Admissions Open" or "New"'
           - name: text
             label: Banner Message
             type: text
@@ -80,11 +77,9 @@ content:
           - name: linkText
             label: Banner Link Text
             type: string
-            description: 'Example: "See Admissions"'
           - name: linkUrl
             label: Banner Link URL
             type: string
-            description: 'Use #admissions, #contact, or a full URL.'
 
       - name: hero
         label: Hero Section
@@ -208,10 +203,10 @@ content:
               - name: actionLabel
                 label: Optional Action Button Text
                 type: string
-                description: 'Example: "Book a Visit on WhatsApp"'
               - name: actionUrl
                 label: Optional Action Link URL
                 type: string
+                description: 'Use #apply to open the Admission Form, #timetable, or a WhatsApp/external URL.'
 
       - name: about
         label: About, English Medium & Languages
@@ -358,7 +353,7 @@ content:
                 required: true
 
       - name: timetable
-        label: Daily Timetables
+        label: Class-Wise Weekly Timetables (Nursery to Class 5)
         type: object
         fields:
           - name: heading
@@ -367,8 +362,8 @@ content:
           - name: subtitle
             label: Section Subtitle
             type: text
-          - name: tabs
-            label: Class Group Tabs
+          - name: grades
+            label: Grade Timetables
             type: object
             list:
               collapsible:
@@ -376,41 +371,56 @@ content:
                 summary: '{label}'
             fields:
               - name: id
-                label: Tab ID (no spaces)
+                label: Grade ID (no spaces)
                 type: string
                 required: true
               - name: label
-                label: Tab Label
+                label: Grade Name
                 type: string
                 required: true
               - name: note
-                label: Short Note for Group
+                label: Short Note for Grade
                 type: text
               - name: rows
-                label: Daily Periods
+                label: Time Slots (Monday – Saturday)
                 type: object
                 list:
                   collapsible:
                     collapsed: true
-                    summary: '{time} — {subject}'
+                    summary: '{time} ({type})'
                 fields:
                   - name: time
                     label: Time Slot
                     type: string
                     required: true
-                  - name: subject
-                    label: Subject / Activity
-                    type: string
-                    required: true
                   - name: type
-                    label: Badge Type
+                    label: Row Color Type
                     type: select
                     options:
                       values:
                         - Academics
-                        - Activity / Play
-                        - Break / Lunch
+                        - Language
+                        - Activity
+                        - Break
                         - Assembly
+                  - name: mon
+                    label: Monday
+                    type: string
+                  - name: tue
+                    label: Tuesday
+                    type: string
+                  - name: wed
+                    label: Wednesday
+                    type: string
+                  - name: thu
+                    label: Thursday
+                    type: string
+                  - name: fri
+                    label: Friday
+                    type: string
+                  - name: sat
+                    label: Saturday
+                    type: string
 
       - name: gallery
         label: Campus Photo Gallery
@@ -599,7 +609,7 @@ content:
             label: Status Badge
             type: string
           - name: ctaText
-            label: Google Form Button Text
+            label: Apply Button Text
             type: string
           - name: feeBtnText
             label: Fee Modal Button Text
@@ -678,10 +688,14 @@ content:
             label: School Email
             type: string
             required: true
-          - name: formUrl
-            label: Admission Google Form URL
+          - name: admissionWebhookUrl
+            label: Admission Google Sheet Web App URL (Apps Script)
             type: string
-            required: true
+            description: 'Paste your deployed Apps Script /exec URL to save form submissions straight into your private Google Sheet. See docs/GOOGLE_SHEET_SETUP.md.'
+          - name: formUrl
+            label: Optional Backup Google Form URL
+            type: string
+            description: 'Leave blank to use only the built-in Admission Inquiry Form.'
           - name: addressLine1
             label: Address Line 1
             type: string
@@ -705,4 +719,3 @@ content:
           - name: copyrightHolder
             label: Copyright Text (Year auto-prepended)
             type: string
-            description: 'Example: "Meta Minds Primary School, Tirupati. All rights reserved."'
